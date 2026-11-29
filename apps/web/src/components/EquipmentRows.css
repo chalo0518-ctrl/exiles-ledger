@@ -19,7 +19,7 @@
 .market-item .affix-block:has(.equipment-row:is([data-kind="explicit"],[data-kind="crafted"],[data-kind="fractured"],[data-kind="desecrated"])) + .affix-block:has(.equipment-row:is([data-kind="explicit"],[data-kind="crafted"],[data-kind="fractured"],[data-kind="desecrated"]))::before {content:none}
 .equipped-set {color:#cbb178}
 .market-item .market-item-name {
-  font: 500 1.13em/1.08 "Microsoft JhengHei", sans-serif;
+  font: 500 22.45px/1.08 "Microsoft JhengHei", sans-serif;
   padding: 4px 50px;
 }
 .market-item .market-item-name > :is(h2,p) {
