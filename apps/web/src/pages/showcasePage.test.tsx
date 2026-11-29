@@ -144,7 +144,7 @@ describe("season BD showcase", () => {
     await user.keyboard("{/Alt}");
     expect(slotLink(/頭盔/).querySelector(".socket-stack")).toBeNull();
     await user.click(slotLink(/頭盔/));
-    expect(screen.getByRole("heading", { name: "心靈 堅城" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "心靈堅城" })).toBeInTheDocument();
     expect(screen.getByText("先祖頭冠")).toBeInTheDocument();
     expect(screen.queryByText("完美鍛鐵符文")).not.toBeInTheDocument();
     expect(screen.getByText("已汙染")).toBeInTheDocument();

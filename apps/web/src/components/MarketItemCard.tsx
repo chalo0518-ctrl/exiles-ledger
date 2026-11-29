@@ -91,7 +91,8 @@ function line(row: { textZh: string; textEn: string }, locale: UiLocale): string
 }
 
 function localizedName(gear: { nameZh: string; nameEn: string }, locale: UiLocale): string {
-  return locale === "en" ? gear.nameEn || gear.nameZh : gear.nameZh || gear.nameEn;
+  if (locale === "en" || !gear.nameZh) return gear.nameEn || gear.nameZh;
+  return gear.nameZh.replace(/(?<=\p{Script=Han})\s+(?=\p{Script=Han})/gu, "");
 }
 
 // PoE2DB: Sylvans_Effigy, introduced in 0.5. Match the recorded modifier
