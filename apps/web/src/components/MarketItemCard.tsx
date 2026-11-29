@@ -1,3 +1,4 @@
+import "@fontsource-variable/noto-sans-tc";
 import "./DuskScratchCard.css";
 import "./EquipmentRows.css";
 import { type MemorialMod, type MemorialGear, type UiLocale } from "@poe2-regex/data";
