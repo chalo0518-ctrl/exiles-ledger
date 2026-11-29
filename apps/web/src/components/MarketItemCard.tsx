@@ -28,7 +28,7 @@ export default function MarketItemCard({ gear, locale }: { gear: MemorialGear; l
   const grouped = affixes.some((mod) => mod.generation);
 
   return (
-    <article className={`market-item market-item--${gear.rarity || "normal"}`}>
+    <article lang={locale === "en" ? "en" : "zh-Hant"} className={`market-item market-item--${gear.rarity || "normal"}`}>
       <div className="market-item-copy" data-rune-frame={runeFrame || undefined} data-vaal-emblem={gear.rarity === "unique" && gear.nameEn === "Saitha's Spear" || undefined}>
         <div className="market-item-name">
           <h2>{name}</h2>

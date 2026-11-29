@@ -27,3 +27,11 @@
   letter-spacing: normal;
   margin: 0;
 }
+
+.market-item .affix-block:has([data-granted]) + .affix-block:has([data-kind="implicit"])::before {
+  content: none;
+}
+.market-item[lang="zh-Hant"] .market-item-copy,
+.market-item[lang="zh-Hant"] .market-item-name {
+  font-family: "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
