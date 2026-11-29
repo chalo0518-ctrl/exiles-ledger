@@ -1,3 +1,4 @@
+import ledgerBrandMark from "../assets/ledger-brand-mark.png";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 
 import { useLocale } from "../i18n.tsx";
@@ -14,7 +15,7 @@ export default function AppLayout() {
           <Link to="/showcase" className="ledger-brand">
             <img
               className="ledger-brand-logo"
-              src="https://cdn2.unrealengine.com/egs-pathofexile2-grindinggeargames-ic1-2-766x680-f06bc65a22ab.png?h=270&quality=medium&resize=1&w=480"
+              src={ledgerBrandMark}
               alt=""
             />
             <span lang="en">Exile’s Ledger</span>
