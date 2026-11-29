@@ -94,57 +94,50 @@
       "explicit_affixes": [
         {
           "kind": "fractured",
-          "text_en": "Gain 28% of Damage as Extra Fire Damage",
-          "text_zh": "獲得等同於傷害28%的額外火焰傷害",
-          "prefix_suffix": null
+          "text_en": "Gain 28(28-30)% of Damage as Extra Fire Damage",
+          "text_zh": "獲得等同於傷害28(28-30)%的額外火焰傷害",
+          "prefix_suffix": "prefix",
+          "verified_tier": 1
         },
         {
           "kind": "explicit",
-          "text_en": "73% increased Critical Hit Chance for Spells",
-          "text_zh": "增加73%法術暴擊率",
-          "prefix_suffix": null
+          "text_en": "Gain 28(28-30)% of Damage as Extra Lightning Damage",
+          "text_zh": "獲得等同於傷害28(28-30)%的額外閃電傷害",
+          "prefix_suffix": "prefix",
+          "verified_tier": 1
         },
         {
-          "kind": "explicit",
-          "text_en": "Gain 28% of Damage as Extra Lightning Damage",
-          "text_zh": "獲得等同於傷害28%的額外閃電傷害",
-          "prefix_suffix": null
+          "kind": "crafted",
+          "text_en": "+153(142-188) to maximum Mana\n+1 to Level of all Spell Skills",
+          "text_zh": "+153(142-188)最大魔力\n+1全部法術技能等級",
+          "prefix_suffix": "prefix"
         },
         {
           "kind": "explicit",
           "text_en": "+5 to Level of all Cold Spell Skills",
           "text_zh": "+5全部冰冷法術技能等級",
-          "prefix_suffix": null
+          "prefix_suffix": "suffix",
+          "verified_tier": 1
         },
         {
           "kind": "explicit",
-          "text_en": "39% increased Critical Spell Damage Bonus",
-          "text_zh": "增加39%法術暴擊傷害加成",
-          "prefix_suffix": null
+          "text_en": "39(35-39)% increased Critical Spell Damage Bonus",
+          "text_zh": "增加39(35-39)%法術暴擊傷害加成",
+          "prefix_suffix": "suffix",
+          "verified_tier": 1
+        },
+        {
+          "kind": "desecrated",
+          "text_en": "73(60-73)% increased Critical Hit Chance for Spells",
+          "text_zh": "增加73(60-73)%法術暴擊率",
+          "prefix_suffix": "suffix",
+          "verified_tier": 1
         },
         {
           "kind": "crafted",
-          "text_en": "+153 to maximum Mana",
-          "text_zh": "+153最大魔力",
-          "prefix_suffix": null
-        },
-        {
-          "kind": "crafted",
-          "text_en": "+1 to Level of all Spell Skills",
-          "text_zh": "+1全部法術技能等級",
-          "prefix_suffix": null
-        },
-        {
-          "kind": "crafted",
-          "text_en": "47% increased Cast Speed",
-          "text_zh": "增加47%施法速度",
-          "prefix_suffix": null
-        },
-        {
-          "kind": "crafted",
-          "text_en": "Gain 14% of Elemental Damage as Extra Cold Damage",
-          "text_zh": "獲得等同於14%元素傷害的額外冰冷傷害",
-          "prefix_suffix": null
+          "text_en": "47(39-47)% increased Cast Speed\nGain 14(11-16)% of Elemental Damage as Extra Cold Damage",
+          "text_zh": "增加47(39-47)%施法速度\n獲得等同於14(11-16)%元素傷害的額外冰冷傷害",
+          "prefix_suffix": "suffix"
         }
       ],
       "corrupted": true,
@@ -444,33 +437,33 @@
       "explicit_affixes": [
         {
           "kind": "explicit",
-          "text_en": "70% increased Energy Shield",
-          "text_zh": "增加70%能量護盾",
-          "prefix_suffix": null
-        },
-        {
-          "kind": "explicit",
-          "text_en": "+5% to Maximum Lightning Resistance",
-          "text_zh": "+5%最大閃電抗性",
-          "prefix_suffix": null
-        },
-        {
-          "kind": "explicit",
-          "text_en": "+30% to Lightning Resistance",
-          "text_zh": "+30%閃電抗性",
-          "prefix_suffix": null
-        },
-        {
-          "kind": "explicit",
-          "text_en": "40% increased Mana Regeneration Rate",
-          "text_zh": "增加40%魔力回復率",
-          "prefix_suffix": null
+          "text_en": "70(50-70)% increased Energy Shield",
+          "text_zh": "增加70(50-70)%能量護盾",
+          "prefix_suffix": "suffix"
         },
         {
           "kind": "explicit",
           "text_en": "40% increased Mana Regeneration Rate while stationary",
           "text_zh": "站立時，增加40%魔力回復率",
-          "prefix_suffix": null
+          "prefix_suffix": "suffix"
+        },
+        {
+          "kind": "explicit",
+          "text_en": "+30(20-30)% to Lightning Resistance",
+          "text_zh": "+30(20-30)%閃電抗性",
+          "prefix_suffix": "suffix"
+        },
+        {
+          "kind": "explicit",
+          "text_en": "+5% to Maximum Lightning Resistance",
+          "text_zh": "+5%最大閃電抗性",
+          "prefix_suffix": "suffix"
+        },
+        {
+          "kind": "explicit",
+          "text_en": "40% increased Mana Regeneration Rate",
+          "text_zh": "增加40%魔力回復率",
+          "prefix_suffix": "suffix"
         }
       ],
       "corrupted": true,
@@ -576,40 +569,46 @@
       },
       "explicit_affixes": [
         {
+          "kind": "explicit",
+          "text_en": "+73(61-73) to maximum Energy Shield",
+          "text_zh": "+73(61-73)最大能量護盾",
+          "prefix_suffix": "prefix",
+          "verified_tier": 1
+        },
+        {
+          "kind": "explicit",
+          "text_en": "18(16-19)% increased Rarity of Items found",
+          "text_zh": "增加18(16-19)%找到的物品稀有度",
+          "prefix_suffix": "prefix",
+          "verified_tier": 1
+        },
+        {
+          "kind": "desecrated",
+          "text_en": "96(92-100)% increased Energy Shield",
+          "text_zh": "增加96(92-100)%能量護盾",
+          "prefix_suffix": "prefix",
+          "verified_tier": 1
+        },
+        {
           "kind": "fractured",
-          "text_en": "18% increased Rarity of Items found",
-          "text_zh": "增加18%找到的物品稀有度",
-          "prefix_suffix": null
+          "text_en": "18(15-18)% increased Rarity of Items found",
+          "text_zh": "增加18(15-18)%找到的物品稀有度",
+          "prefix_suffix": "suffix",
+          "verified_tier": 1
         },
         {
           "kind": "explicit",
-          "text_en": "96% increased Energy Shield",
-          "text_zh": "增加96%能量護盾",
-          "prefix_suffix": null
+          "text_en": "+45(41-45)% to Fire Resistance",
+          "text_zh": "+45(41-45)%火焰抗性",
+          "prefix_suffix": "suffix",
+          "verified_tier": 1
         },
         {
           "kind": "explicit",
-          "text_en": "+73 to maximum Energy Shield",
-          "text_zh": "+73最大能量護盾",
-          "prefix_suffix": null
-        },
-        {
-          "kind": "explicit",
-          "text_en": "18% increased Rarity of Items found",
-          "text_zh": "增加18%找到的物品稀有度",
-          "prefix_suffix": null
-        },
-        {
-          "kind": "explicit",
-          "text_en": "+45% to Fire Resistance",
-          "text_zh": "+45%火焰抗性",
-          "prefix_suffix": null
-        },
-        {
-          "kind": "explicit",
-          "text_en": "+43% to Cold Resistance",
-          "text_zh": "+43%冰冷抗性",
-          "prefix_suffix": null
+          "text_en": "+43(41-45)% to Cold Resistance",
+          "text_zh": "+43(41-45)%冰冷抗性",
+          "prefix_suffix": "suffix",
+          "verified_tier": 1
         }
       ],
       "corrupted": true,
@@ -808,38 +807,38 @@
       "explicit_affixes": [
         {
           "kind": "explicit",
-          "text_en": "108% increased Energy Shield",
-          "text_zh": "增加108%能量護盾",
+          "text_en": "108(60-200)% increased Energy Shield",
+          "text_zh": "增加108(60-200)%能量護盾",
           "prefix_suffix": null
         },
         {
           "kind": "explicit",
-          "text_en": "54% increased Critical Hit Chance",
-          "text_zh": "增加54%暴擊率",
+          "text_en": "+21(10-20) to Intelligence",
+          "text_zh": "+21(10-20)點智慧",
           "prefix_suffix": null
         },
         {
           "kind": "explicit",
-          "text_en": "+21 to Intelligence",
-          "text_zh": "+21點智慧",
+          "text_en": "+24(20-30)% to Cold Resistance",
+          "text_zh": "+24(20-30)%冰冷抗性",
           "prefix_suffix": null
         },
         {
           "kind": "explicit",
-          "text_en": "+24% to Cold Resistance",
-          "text_zh": "+24%冰冷抗性",
+          "text_en": "Cannot Regenerate Mana if you haven't dealt a Critical Hit Recently — Fixed value",
+          "text_zh": "若你近期未造成暴擊，無法回復魔力 — 無法變動的值",
           "prefix_suffix": null
         },
         {
           "kind": "explicit",
-          "text_en": "180% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently",
-          "text_zh": "若你近期造成暴擊，增加180%魔力回復率",
+          "text_en": "180(100-150)% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently",
+          "text_zh": "若你近期造成暴擊，增加180(100-150)%魔力回復率",
           "prefix_suffix": null
         },
         {
           "kind": "explicit",
-          "text_en": "Cannot Regenerate Mana if you haven't dealt a Critical Hit Recently",
-          "text_zh": "若你近期未造成暴擊，無法回復魔力",
+          "text_en": "54(30-50)% increased Critical Hit Chance",
+          "text_zh": "增加54(30-50)%暴擊率",
           "prefix_suffix": null
         }
       ],
@@ -941,39 +940,45 @@
       "explicit_affixes": [
         {
           "kind": "fractured",
-          "text_en": "55% increased Spell Damage during any Flask Effect",
-          "text_zh": "在任意藥劑效果期間增加55%法術傷害",
-          "prefix_suffix": null
+          "text_en": "55(50-55)% increased Spell Damage during any Flask Effect",
+          "text_zh": "在任意藥劑效果期間增加55(50-55)%法術傷害",
+          "prefix_suffix": "prefix",
+          "verified_tier": 1
         },
         {
           "kind": "explicit",
-          "text_en": "+16% to Cold and Chaos Resistances",
-          "text_zh": "+16%冰冷和混沌抗性",
-          "prefix_suffix": null
+          "text_en": "36(35-40)% increased Flask Mana Recovery rate",
+          "text_zh": "增加36(35-40)%藥劑魔力恢復率",
+          "prefix_suffix": "prefix",
+          "verified_tier": 1
         },
         {
           "kind": "explicit",
-          "text_en": "+120 to maximum Mana",
-          "text_zh": "+120最大魔力",
-          "prefix_suffix": null
+          "text_en": "+120(105-124) to maximum Mana",
+          "text_zh": "+120(105-124)最大魔力",
+          "prefix_suffix": "prefix",
+          "verified_tier": 1
         },
         {
           "kind": "explicit",
-          "text_en": "36% increased Flask Mana Recovery rate",
-          "text_zh": "增加36%藥劑魔力恢復率",
-          "prefix_suffix": null
+          "text_en": "+41(41-45)% to Lightning Resistance",
+          "text_zh": "+41(41-45)%閃電抗性",
+          "prefix_suffix": "suffix",
+          "verified_tier": 1
+        },
+        {
+          "kind": "desecrated",
+          "text_en": "+16(13-17)% to Cold and Chaos Resistances",
+          "text_zh": "+16(13-17)%冰冷和混沌抗性",
+          "prefix_suffix": "suffix",
+          "verified_tier": 1
         },
         {
           "kind": "explicit",
-          "text_en": "+41% to Lightning Resistance",
-          "text_zh": "+41%閃電抗性",
-          "prefix_suffix": null
-        },
-        {
-          "kind": "crafted",
-          "text_en": "+286 to Stun Threshold",
-          "text_zh": "暈眩門檻+286",
-          "prefix_suffix": null
+          "text_en": "+286(254-304) to Stun Threshold",
+          "text_zh": "暈眩門檻+286(254-304)",
+          "prefix_suffix": "suffix",
+          "verified_tier": 1
         }
       ],
       "flavour_en": "It is our hands that join.",
@@ -1013,39 +1018,44 @@
       "explicit_affixes": [
         {
           "kind": "fractured",
-          "text_en": "+60 to maximum Energy Shield",
-          "text_zh": "+60最大能量護盾",
-          "prefix_suffix": null
-        },
-        {
-          "kind": "explicit",
-          "text_en": "100% increased Energy Shield",
-          "text_zh": "增加100%能量護盾",
-          "prefix_suffix": null
+          "text_en": "+60(48-60) to maximum Energy Shield",
+          "text_zh": "+60(48-60)最大能量護盾",
+          "prefix_suffix": "prefix",
+          "verified_tier": 1
         },
         {
           "kind": "explicit",
           "text_en": "35% increased Movement Speed",
           "text_zh": "增加35%移動速度",
-          "prefix_suffix": null
+          "prefix_suffix": "prefix",
+          "verified_tier": 1
+        },
+        {
+          "kind": "desecrated",
+          "text_en": "100(92-100)% increased Energy Shield",
+          "text_zh": "增加100(92-100)%能量護盾",
+          "prefix_suffix": "prefix",
+          "verified_tier": 1
         },
         {
           "kind": "explicit",
-          "text_en": "+42% to Fire Resistance",
-          "text_zh": "+42%火焰抗性",
-          "prefix_suffix": null
+          "text_en": "+42(41-45)% to Fire Resistance",
+          "text_zh": "+42(41-45)%火焰抗性",
+          "prefix_suffix": "suffix",
+          "verified_tier": 1
+        },
+        {
+          "kind": "explicit",
+          "text_en": "18(15-18)% increased Rarity of Items found",
+          "text_zh": "增加18(15-18)%找到的物品稀有度",
+          "prefix_suffix": "suffix",
+          "verified_tier": 1
         },
         {
           "kind": "crafted",
-          "text_en": "60% increased effect of Socketed Augment Items",
-          "text_zh": "增加60%鑲嵌的物品效果",
-          "prefix_suffix": null
-        },
-        {
-          "kind": "crafted",
-          "text_en": "18% increased Rarity of Items found",
-          "text_zh": "增加18%找到的物品稀有度",
-          "prefix_suffix": null
+          "text_en": "60% increased effect of Socketed Augment Items — Fixed value",
+          "text_zh": "增加60%鑲嵌的物品效果 — 無法變動的值",
+          "prefix_suffix": "suffix"
         }
       ],
       "corrupted": true,
@@ -1120,33 +1130,38 @@
       "explicit_affixes": [
         {
           "kind": "fractured",
-          "text_en": "+50 to Spirit",
-          "text_zh": "+50精魂",
-          "prefix_suffix": null
+          "text_en": "+50(47-50) to Spirit",
+          "text_zh": "+50(47-50)精魂",
+          "prefix_suffix": "prefix",
+          "verified_tier": 1
         },
         {
           "kind": "explicit",
-          "text_en": "36% increased Cast Speed",
-          "text_zh": "增加36%施法速度",
-          "prefix_suffix": null
+          "text_en": "+174(165-179) to maximum Mana",
+          "text_zh": "+174(165-179)最大魔力",
+          "prefix_suffix": "prefix",
+          "verified_tier": 2
         },
         {
           "kind": "explicit",
-          "text_en": "+174 to maximum Mana",
-          "text_zh": "+174最大魔力",
-          "prefix_suffix": null
+          "text_en": "19(16-19)% increased Rarity of Items found",
+          "text_zh": "增加19(16-19)%找到的物品稀有度",
+          "prefix_suffix": "prefix",
+          "verified_tier": 1
         },
         {
           "kind": "explicit",
-          "text_en": "19% increased Rarity of Items found",
-          "text_zh": "增加19%找到的物品稀有度",
-          "prefix_suffix": null
+          "text_en": "+3 to Level of all Spell Skills",
+          "text_zh": "+3全部法術技能等級",
+          "prefix_suffix": "suffix",
+          "verified_tier": 1
         },
         {
-          "kind": "explicit",
-          "text_en": "+4 to Level of all Spell Skills",
-          "text_zh": "+4全部法術技能等級",
-          "prefix_suffix": null
+          "kind": "desecrated",
+          "text_en": "26(25-28)% increased Cast Speed",
+          "text_zh": "增加26(25-28)%施法速度",
+          "prefix_suffix": "suffix",
+          "verified_tier": 1
         }
       ],
       "flavour_en": "We reach for the promises lost...",
@@ -1178,40 +1193,45 @@
       ],
       "explicit_affixes": [
         {
-          "kind": "fractured",
-          "text_en": "+16% to all Elemental Resistances",
-          "text_zh": "+16%全元素抗性",
-          "prefix_suffix": null
+          "kind": "explicit",
+          "text_en": "+162(150-164) to maximum Mana",
+          "text_zh": "+162(150-164)最大魔力",
+          "prefix_suffix": "prefix",
+          "verified_tier": 2
         },
         {
           "kind": "explicit",
-          "text_en": "+27% to Chaos Resistance",
-          "text_zh": "+27%混沌抗性",
-          "prefix_suffix": null
-        },
-        {
-          "kind": "explicit",
-          "text_en": "+226 to maximum Mana",
-          "text_zh": "+226最大魔力",
-          "prefix_suffix": null
-        },
-        {
-          "kind": "explicit",
-          "text_en": "16% increased Rarity of Items found",
-          "text_zh": "增加16%找到的物品稀有度",
-          "prefix_suffix": null
-        },
-        {
-          "kind": "explicit",
-          "text_en": "23% increased Cast Speed",
-          "text_zh": "增加23%施法速度",
-          "prefix_suffix": null
+          "text_en": "16(16-19)% increased Rarity of Items found",
+          "text_zh": "增加16(16-19)%找到的物品稀有度",
+          "prefix_suffix": "prefix",
+          "verified_tier": 1
         },
         {
           "kind": "crafted",
-          "text_en": "8% increased maximum Mana",
-          "text_zh": "增加8%最大魔力",
-          "prefix_suffix": null
+          "text_en": "6(4-6)% increased maximum Mana",
+          "text_zh": "增加6(4-6)%最大魔力",
+          "prefix_suffix": "prefix"
+        },
+        {
+          "kind": "fractured",
+          "text_en": "+16(15-16)% to all Elemental Resistances",
+          "text_zh": "+16(15-16)%全元素抗性",
+          "prefix_suffix": "suffix",
+          "verified_tier": 1
+        },
+        {
+          "kind": "explicit",
+          "text_en": "23(22-24)% increased Cast Speed",
+          "text_zh": "增加23(22-24)%施法速度",
+          "prefix_suffix": "suffix",
+          "verified_tier": 1
+        },
+        {
+          "kind": "desecrated",
+          "text_en": "+27(24-27)% to Chaos Resistance",
+          "text_zh": "+27(24-27)%混沌抗性",
+          "prefix_suffix": "suffix",
+          "verified_tier": 1
         }
       ],
       "flavour_en": "Build the mind, so that it may serve.",
@@ -1235,8 +1255,8 @@
       "explicit_affixes": [
         {
           "kind": "explicit",
-          "text_en": "Reflects opposite Ring",
-          "text_zh": "複製對側戒指效果",
+          "text_en": "Reflects opposite Ring — Fixed value",
+          "text_zh": "複製對側戒指效果 — 無法變動的值",
           "prefix_suffix": null
         }
       ],
