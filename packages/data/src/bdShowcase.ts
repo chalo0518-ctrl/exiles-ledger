@@ -47,6 +47,7 @@ export type MemorialAffix = ShowcaseText & {
 export type MemorialMod = {
   kind: string;
   verifiedTier?: number;
+  rollBounds?: [number, number][];
   generation?: MemorialAffix["generation"];
   textZh: string;
   textEn: string;
@@ -72,6 +73,9 @@ export type MemorialNotable = {
 
 /** Gear copied off a poe.ninja character. Absent slots are empty, never invented. */
 export type MemorialGear = {
+  itemClassZh?: string;
+  itemClassEn?: string;
+  weaponSet?: string;
   nameZh: string;
   nameEn: string;
   imageUrl: string;

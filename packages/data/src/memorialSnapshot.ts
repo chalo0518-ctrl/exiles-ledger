@@ -55,6 +55,8 @@ const ART: Record<string, string> = {
 type RawText = { verified_tier?: number; kind?: string; text_en?: string; text_zh?: string; prefix_suffix?: string | null };
 type RawNotable = { name_en?: string; name_zh?: string; mods?: RawText[] };
 type RawItem = {
+  slot_id?: string;
+  item_class_zh?: string;
   status?: string;
   rarity?: string | null;
   name_en?: string | null;
@@ -238,6 +240,9 @@ export function memorialGearFromRaw(item: RawItem): MemorialGear | null {
   return {
     nameEn: item.name_en,
     nameZh: item.name_zh ?? "",
+    itemClassZh: item.item_class_zh ?? "",
+    itemClassEn: item.item_class_en ?? "",
+    weaponSet: item.slot_id?.match(/^weapon_set_(II|I)_/)?.[1],
     baseEn: item.base_en ?? "",
     baseZh: item.base_zh ?? "",
     imageUrl: artFor(item.name_en, item.base_en ?? "", rarity),

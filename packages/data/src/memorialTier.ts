@@ -23,8 +23,9 @@ export function recognizeMemorialModifier(
   pools: readonly (readonly TierFamily[])[],
   itemLevel: number | null,
   side?: "prefix" | "suffix",
-): Pick<MemorialMod, "generation" | "verifiedTier"> {
+): Pick<MemorialMod, "generation" | "verifiedTier" | "rollBounds"> {
   const families = new Set<string>();
+  const ranges = new Map<string, [number, number][]>();
   const ranks = new Set<number>();
   const english = Boolean(mod.textEn.trim());
   const roll = tierText(english ? mod.textEn : mod.textZh);
@@ -42,11 +43,13 @@ export function recognizeMemorialModifier(
         if (!candidate.bounds.every(([lo, hi], index) => roll.bounds[index][0] >= lo && roll.bounds[index][1] <= hi)) continue;
         families.add(family.generation + "/" + family.family);
         ranks.add(choice.rank);
+        ranges.set(JSON.stringify(candidate.bounds), candidate.bounds);
       }
     }
   }
   return {
     generation: side ?? (sides.size === 1 ? [...sides][0] : undefined),
+    rollBounds: families.size === 1 && ranks.size === 1 && ranges.size === 1 ? [...ranges.values()][0] : undefined,
     verifiedTier: families.size === 1 && ranks.size === 1 ? [...ranks][0] : undefined,
   };
 }

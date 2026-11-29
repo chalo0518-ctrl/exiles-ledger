@@ -1,0 +1,20 @@
+.market-item .equipment-row {
+  display:grid;
+  grid-template-columns:minmax(3em,8%) minmax(0,1fr) minmax(3em,8%);
+  align-items:center;
+  line-height:1.25;
+  padding:.09em .22em;
+  color:#9896ef;
+}
+.equipment-row > span {white-space:pre-line}
+.equipment-row small {font-size:.84em;color:#a7a59f;text-align:left}
+.equipment-row small:last-child {text-align:right}
+.equipment-row img {display:inline-block;width:1.4em;height:1.4em;vertical-align:middle;margin-inline-end:.3em}
+.market-item .equipment-row:is([data-kind="crafted"],[data-kind="socket"],[data-kind="enchanted"]) {color:#aed6df}
+.market-item .equipment-row[data-kind="fractured"] {color:#b4a062}
+.market-item .equipment-row[data-kind="desecrated"] {background:#718d201c}
+.equipment-row[data-kind="desecrated"] small:last-child {color:#b1d958}
+.market-item .equipment-row[data-kind="corrupted"] {color:#ed514a}
+.equipment-row[data-granted] span {text-decoration:underline;text-underline-offset:.14em}
+.market-item .affix-block:has(.equipment-row:is([data-kind="explicit"],[data-kind="crafted"],[data-kind="fractured"],[data-kind="desecrated"])) + .affix-block:has(.equipment-row:is([data-kind="explicit"],[data-kind="crafted"],[data-kind="fractured"],[data-kind="desecrated"]))::before {content:none}
+.equipped-set {color:#cbb178}
