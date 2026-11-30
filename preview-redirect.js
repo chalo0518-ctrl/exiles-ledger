@@ -6,7 +6,9 @@ function withSlash(path) {
 function previewRedirectTarget(pathname, baseHref, search, hash) {
   var params = new URLSearchParams(search && search.charAt(0) === "?" ? search.slice(1) : search || "");
   if (params.has("spa")) return null;
-  var match = String(pathname || "").match(/^(.*\/pr-preview\/pr-\d+)(\/.*)?$/);
+  var path = String(pathname || "");
+  var match = path.match(/^(.*\/pr-preview\/pr-\d+)(\/.*)?$/);
+  if (!match) match = path.match(/^(.*\/preview)(\/.*)?$/);
   if (!match) return null;
   var previewRoot = withSlash(match[1]);
   if (withSlash(baseHref) === previewRoot) return null;
