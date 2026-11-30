@@ -26,6 +26,21 @@ function PoBSnapshotStats({ values, weaponSet }: { values: Readonly<Record<strin
   const suffix = weaponSet === 1 ? "I" : "II";
   const title = (english ? "Character stats · Weapon set " : "角色屬性 · 武器組 ") + suffix;
   const number = new Intl.NumberFormat(english ? "en-US" : "zh-TW", { maximumFractionDigits: 2 });
+  function formatStat(key: string, suffix: string) {
+    const value = key === "EffectiveMovementSpeedMod" ? (values[key] - 1) * 100
+      : key === "CritMultiplier" ? values[key] * 100 : values[key];
+    if (key === "Life" && values.LifeUnreserved != null) {
+      const unreserved = number.format(values.LifeUnreserved);
+      const reserved = number.format(Math.max(0, value - values.LifeUnreserved));
+      return english ? number.format(value) + " · " + reserved + " reserved / " + unreserved + " unreserved"
+        : number.format(value) + " · 保留 " + reserved + "／未保留 " + unreserved;
+    }
+    if (key === "TotalEHP" || key.endsWith("MaximumHitTaken") || ["AverageHit", "Speed", "CritChance", "CritMultiplier"].includes(key)) {
+      if (Math.abs(value) >= 1_000_000) return number.format(value / 1_000_000) + " Million" + suffix;
+      if (Math.abs(value) >= 1_000) return number.format(Math.round(value / 1_000)) + "K" + suffix;
+    }
+    return number.format(value) + suffix;
+  }
   const groups: { en: string; zh: string; rows: [string, string, string, string?][] }[] = [
     { en: "Character", zh: "角色", rows: [
       ["Str", "Strength", "力量"], ["Dex", "Dexterity", "敏捷"], ["Int", "Intelligence", "智慧"],
@@ -61,7 +76,7 @@ function PoBSnapshotStats({ values, weaponSet }: { values: Readonly<Record<strin
         <div key={en}>
           <h3 className="stats-section">{english ? en : zh}</h3>
           {rows.map(([key, enLabel, zhLabel, suffix = ""]) => values[key] != null &&
-            <Row key={key} label={english ? enLabel : zhLabel} value={number.format(key === "EffectiveMovementSpeedMod" ? (values[key] - 1) * 100 : key === "CritMultiplier" ? values[key] * 100 : values[key]) + suffix} />)}
+            <Row key={key} label={english ? enLabel : zhLabel} value={formatStat(key, suffix)} />)}
         </div>
       ))}
     </section>

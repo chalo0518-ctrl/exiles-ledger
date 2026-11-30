@@ -21,6 +21,7 @@ type Props = {
   tree: MemorialTree;
   weaponSet: number;
   classic: boolean;
+  exportRef?: { current: ((bounds: Pick<Props, "x" | "y" | "width" | "height">) => Promise<Blob>) | null };
   ascendancy?: { x: number; y: number; radius: number; links: string[]; marks: { x: number; y: number; radius: number }[] };
   hasKeystoneRadius: boolean;
   x: number;
@@ -32,25 +33,27 @@ type Props = {
   scale: number;
 };
 
-export default function PassiveTreeCanvas(props: Props) {
+export default function PassiveTreeCanvas(viewProps: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const atlases = useRef<HTMLImageElement[]>([]);
   const tintedFrames = useRef(new Map<string, HTMLCanvasElement>());
-  const redraw = useRef<() => void>(() => {});
-  redraw.current = () => {
-    const element = canvas.current;
+  const redraw = useRef<(target?: HTMLCanvasElement, bounds?: Pick<Props, "x" | "y" | "width" | "height">) => void>(() => {});
+  redraw.current = (target, bounds) => {
+    const element = target ?? canvas.current;
     if (!element) return;
+    const props = bounds ? { ...viewProps, ...bounds, offsetX: 0, offsetY: 0, scale: 1 } : viewProps;
     const rect = element.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
+    if (!target && (!rect.width || !rect.height)) return;
     const density = window.devicePixelRatio || 1;
-    const w = Math.round(rect.width * density);
-    const h = Math.round(rect.height * density);
+    const w = target ? target.width : Math.round(rect.width * density);
+    const h = target ? target.height : Math.round(rect.height * density);
     if (element.width !== w) element.width = w;
     if (element.height !== h) element.height = h;
     const ctx = element.getContext("2d");
     if (!ctx) return;
     ctx.resetTransform();
     ctx.clearRect(0, 0, w, h);
+    if (target) { ctx.fillStyle = "#000"; ctx.fillRect(0, 0, w, h); }
     const sx = w / props.width;
     const sy = h / props.height;
     ctx.setTransform(sx * props.scale, 0, 0, sy * props.scale, (props.offsetX - props.x) * sx, (props.offsetY - props.y) * sy);
@@ -246,9 +249,25 @@ export default function PassiveTreeCanvas(props: Props) {
       atlases.current.forEach((image) => { image.onload = null; });
     };
   }, []);
-  useEffect(() => redraw.current(), [props]);
+  const exportRef = viewProps.exportRef;
+  useEffect(() => {
+    if (!exportRef) return;
+    exportRef.current = async bounds => {
+      await Promise.all(atlases.current.map(image => image.decode()));
+      const target = document.createElement("canvas");
+      target.width = 4096;
+      target.height = Math.round(target.width * bounds.height / bounds.width);
+      redraw.current(target, bounds);
+      return new Promise((resolve, reject) => target.toBlob(blob => {
+        if (blob) resolve(blob);
+        else reject(new Error("PNG encoding failed"));
+      }));
+    };
+    return () => { exportRef.current = null; };
+  }, [exportRef]);
+  useEffect(() => redraw.current(), [viewProps]);
   return (
-    <foreignObject x={props.x} y={props.y} width={props.width} height={props.height} pointerEvents="none" aria-hidden="true">
+    <foreignObject x={viewProps.x} y={viewProps.y} width={viewProps.width} height={viewProps.height} pointerEvents="none" aria-hidden="true">
       <canvas ref={canvas} style={{ display: "block", width: "100%", height: "100%", pointerEvents: "none" }} />
     </foreignObject>
   );
