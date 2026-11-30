@@ -136,11 +136,16 @@ jobs:
         if: needs.resolve.outputs.mode == 'build' && needs.resolve.outputs.remove != 'true'
         working-directory: pr-src
         env:
-          PAGES_BASE: /poe2-regex/pr-preview/pr-${{ needs.resolve.outputs.pr }}/
+          PR_NUMBER: ${{ needs.resolve.outputs.pr }}
         run: |
           set -euo pipefail
+          repo="${GITHUB_REPOSITORY#*/}"
+          [[ "$repo" =~ ^[A-Za-z0-9._-]+$ ]]
+          [[ "$PR_NUMBER" =~ ^[0-9]+$ ]]
+          PAGES_BASE="/${repo}/pr-preview/pr-${PR_NUMBER}/"
+          export PAGES_BASE
           case "$PAGES_BASE" in
-            /poe2-regex/pr-preview/pr-[0-9]*/) ;;
+            /${repo}/pr-preview/pr-[0-9]*/) ;;
             *) echo "refusing preview base $PAGES_BASE" >&2; exit 1 ;;
           esac
           pnpm install --frozen-lockfile
@@ -163,6 +168,8 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$PR_NUMBER" =~ ^[0-9]+$ ]]
+          repo="${GITHUB_REPOSITORY#*/}"
+          [[ "$repo" =~ ^[A-Za-z0-9._-]+$ ]]
           site="site-publish"
           rm -rf "$site"
           set +e
@@ -188,15 +195,15 @@ jobs:
             else
               src="preview-dist"
             fi
-            base="/poe2-regex/pr-preview/pr-${PR_NUMBER}/"
+            base="/${repo}/pr-preview/pr-${PR_NUMBER}/"
             grep -F "base href=\"${base}\"" "$src/index.html"
             rm -rf "$site/pr-preview/pr-$PR_NUMBER"
             mkdir -p "$site/pr-preview/pr-$PR_NUMBER"
             cp -a "$src"/. "$site/pr-preview/pr-$PR_NUMBER"/
           fi
-          grep -F 'base href="/poe2-regex/"' "$site/index.html"
+          grep -F "base href=\"/${repo}/\"" "$site/index.html"
           if [[ -f "$site/pr-preview/pr-$PR_NUMBER/index.html" ]]; then
-            grep -F "base href=\"/poe2-regex/pr-preview/pr-${PR_NUMBER}/\"" "$site/pr-preview/pr-$PR_NUMBER/index.html"
+            grep -F "base href=\"/${repo}/pr-preview/pr-${PR_NUMBER}/\"" "$site/pr-preview/pr-$PR_NUMBER/index.html"
           fi
 
       - name: Remember site tree
@@ -226,8 +233,10 @@ jobs:
             const prNumber = Number(process.env.PR_NUMBER);
             const remove = process.env.PREVIEW_REMOVE === "true";
             const marker = "<!-- poe2-regex-preview -->";
-            const root = `https://chalo0518-ctrl.github.io/poe2-regex/pr-preview/pr-${prNumber}/`;
+            const repoName = context.repo.repo;
+            const root = `https://${context.repo.owner}.github.io/${repoName}/pr-preview/pr-${prNumber}/`;
             const crafting = `${root}endgame/crafting`;
+            const production = `https://${context.repo.owner}.github.io/${repoName}/`;
             const body = remove
               ? [
                   marker,
@@ -243,9 +252,9 @@ jobs:
                   "",
                   `[做裝頁 / Crafting](${crafting})`,
                   "",
-                  "同一個倉庫的 pull request 每次推送都會更新這個網址。PR 關閉後會刪掉預覽。正式站仍是 https://chalo0518-ctrl.github.io/poe2-regex/ ，base 維持 `/poe2-regex/`。",
+                  `同一個倉庫的 pull request 每次推送都會更新這個網址。PR 關閉後會刪掉預覽。正式站仍是 ${production} ，base 維持 \`/${repoName}/\`。`,
                   "",
-                  "Each push to this pull request refreshes the URL. Closing the pull request removes the preview. Production stays at `/poe2-regex/`.",
+                  `Each push to this pull request refreshes the URL. Closing the pull request removes the preview. Production stays at \`/${repoName}/\`.`,
                 ].join("\n");
             const comments = await github.paginate(github.rest.issues.listComments, {
               owner: context.repo.owner,
