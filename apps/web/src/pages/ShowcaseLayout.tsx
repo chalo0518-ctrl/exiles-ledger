@@ -10,7 +10,7 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
   seasonPreviewUrl?: string;
 }) {
   const { locale, t } = useLocale();
-  const [bookmarksOpen, setBookmarksOpen] = useState(false);
+  const [bookmarksOpen, setBookmarksOpen] = useState(true);
   const [bookmarkWidth, setBookmarkWidth] = useState(270);
   const navigate = useNavigate();
   const posterDialog = useRef<HTMLDialogElement>(null);
