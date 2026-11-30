@@ -9,7 +9,7 @@ import { fetchText as httpFetchText, FetchError } from "./http.mjs";
 
 export { FetchError } from "./http.mjs";
 
-export const UA = "Mozilla/5.0 (compatible; poe2-regex/0.1; +https://poe2db.tw)";
+export const UA = "Mozilla/5.0 (compatible; exiles-ledger/0.1; +https://poe2db.tw)";
 
 export class ParseError extends Error {
   constructor(message) {

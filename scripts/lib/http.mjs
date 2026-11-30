@@ -3,7 +3,7 @@
  * Public pages only; no cookies or login.
  */
 
-export const DEFAULT_UA = "Mozilla/5.0 (compatible; poe2-regex/0.1; +https://github.com/chalo0518-ctrl/poe2-regex)";
+export const DEFAULT_UA = "Mozilla/5.0 (compatible; exiles-ledger/0.1; +https://github.com/chalo0518-ctrl/exiles-ledger)";
 
 export class FetchError extends Error {
   /**
