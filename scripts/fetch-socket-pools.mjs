@@ -70,7 +70,7 @@ function stem(text) {
 
 async function page(locale, slug) {
   const res = await fetch(`https://poe2db.tw/${locale}/${slug}`, {
-    headers: { "user-agent": "poe2-regex-socket-pools" },
+    headers: { "user-agent": "exiles-ledger-socket-pools" },
   });
   if (!res.ok) throw new Error(`${locale}/${slug} ${res.status}`);
   return res.text();

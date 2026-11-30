@@ -1944,12 +1944,12 @@
     ]
   },
   "screenshots": [
-    "/workspace/poe2-regex-memorial-ninja-shots/equipment-panel-weapon-set-I.png",
-    "/workspace/poe2-regex-memorial-ninja-shots/equipment-panel-weapon-set-II.png",
-    "/workspace/poe2-regex-memorial-ninja-shots/character-page-weapon-set-I.png",
-    "/workspace/poe2-regex-memorial-ninja-shots/zh-tw-equipment-panel-weapon-set-I.png",
-    "/workspace/poe2-regex-memorial-ninja-shots/zh-tw-tooltip-helm-Mind-Keep.png",
-    "/workspace/poe2-regex-memorial-ninja-shots/zh-tw-tooltip-offhand-II-Eternal-Spark.png"
+    "/workspace/memorial-ninja-shots/equipment-panel-weapon-set-I.png",
+    "/workspace/memorial-ninja-shots/equipment-panel-weapon-set-II.png",
+    "/workspace/memorial-ninja-shots/character-page-weapon-set-I.png",
+    "/workspace/memorial-ninja-shots/zh-tw-equipment-panel-weapon-set-I.png",
+    "/workspace/memorial-ninja-shots/zh-tw-tooltip-helm-Mind-Keep.png",
+    "/workspace/memorial-ninja-shots/zh-tw-tooltip-offhand-II-Eternal-Spark.png"
   ],
   "notes": [
     "poe.ninja tooltips do not label affixes as prefix vs suffix. Affix kind (implicit / enchanted / fractured / explicit / crafted / poe2-mutated / corrupted) was taken from tooltip CSS color variables when available.",

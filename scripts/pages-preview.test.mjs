@@ -56,6 +56,58 @@ describe("preview redirect", () => {
     );
   });
 
+  it("sends a production 404 on a standing preview deep link to /preview/", () => {
+    const target = loadRedirect();
+    assert.equal(
+      target(
+        "/exiles-ledger/preview/endgame/crafting",
+        "/exiles-ledger/",
+        "",
+        "",
+      ),
+      "/exiles-ledger/preview/?spa=" + encodeURIComponent("/endgame/crafting"),
+    );
+  });
+
+  it("keeps the standing preview query and hash in the spa handoff", () => {
+    const target = loadRedirect();
+    assert.equal(
+      target(
+        "/exiles-ledger/preview/endgame/crafting",
+        "/exiles-ledger/",
+        "?slot=helm",
+        "#top",
+      ),
+      "/exiles-ledger/preview/?spa=" + encodeURIComponent("/endgame/crafting?slot=helm#top"),
+    );
+  });
+
+  it("does nothing when the document is already the standing preview", () => {
+    const target = loadRedirect();
+    assert.equal(
+      target(
+        "/exiles-ledger/preview/endgame/crafting",
+        "/exiles-ledger/preview/",
+        "",
+        "",
+      ),
+      null,
+    );
+  });
+
+  it("does not treat a pull request preview as the standing preview", () => {
+    const target = loadRedirect();
+    assert.equal(
+      target(
+        "/exiles-ledger/pr-preview/pr-24/endgame/crafting",
+        "/exiles-ledger/",
+        "",
+        "",
+      ),
+      "/exiles-ledger/pr-preview/pr-24/?spa=" + encodeURIComponent("/endgame/crafting"),
+    );
+  });
+
   it("is referenced by the web entry", async () => {
     const html = await readFile(join(repoRoot, "apps/web/index.html"), "utf8");
     assert.match(html, /src="%BASE_URL%preview-redirect\.js"/);

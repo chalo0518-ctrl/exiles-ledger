@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Remember the live GitHub Pages tree on the pages-site branch.
-# Production publishes the site root and keeps pr-preview/. Preview deploys
-# replace only pr-preview/pr-<number>/ and then publish the whole tree again.
+# Production publishes the site root and preview/, and keeps pr-preview/.
+# Preview deploys replace only pr-preview/pr-<number>/ and then publish the
+# whole tree again. They do not remove the standing preview/ directory.
 set -euo pipefail
 
 remote="${PAGES_SITE_REMOTE:-origin}"
