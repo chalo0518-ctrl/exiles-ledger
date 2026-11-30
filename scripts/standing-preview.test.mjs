@@ -1,0 +1,150 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
+import { placeStandingPreview } from "./place-standing-preview.mjs";
+
+const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+function sha256(value) {
+  return createHash("sha256").update(value).digest("hex");
+}
+
+async function writeSite(dir) {
+  await mkdir(join(dir, "assets"), { recursive: true });
+  await mkdir(join(dir, "pr-preview/pr-24"), { recursive: true });
+  const root = [
+    "<!doctype html>",
+    '<base href="/exiles-ledger/" />',
+    '<script src="/exiles-ledger/assets/index-official.js"></script>',
+    "<title>流放手札 · Exile’s Ledger</title>",
+  ].join("\n");
+  await writeFile(join(dir, "index.html"), root);
+  await writeFile(join(dir, "404.html"), root);
+  await writeFile(join(dir, "assets/index-official.js"), "official\n");
+  await writeFile(join(dir, "pr-preview/pr-24/index.html"), '<base href="/exiles-ledger/pr-preview/pr-24/" />\n');
+  return root;
+}
+
+function standingHtml() {
+  return [
+    "<!doctype html>",
+    '<base href="/exiles-ledger/preview/" />',
+    '<script src="/exiles-ledger/preview/assets/index-standing.js"></script>',
+    "<title>流放手札 · Exile’s Ledger</title>",
+  ].join("\n");
+}
+
+describe("placeStandingPreview", () => {
+  it("copies the standing build under preview/ and leaves official files untouched", async () => {
+    const tmp = await mkdtemp(join(tmpdir(), "standing-preview-"));
+    const site = join(tmp, "site");
+    const preview = join(tmp, "preview-build");
+    try {
+      const root = await writeSite(site);
+      await mkdir(join(preview, "assets"), { recursive: true });
+      await writeFile(join(preview, "index.html"), standingHtml());
+      await writeFile(join(preview, "404.html"), standingHtml());
+      await writeFile(join(preview, "assets/index-standing.js"), "standing\n");
+      const before = {
+        index: sha256(await readFile(join(site, "index.html"))),
+        missing: sha256(await readFile(join(site, "404.html"))),
+        asset: sha256(await readFile(join(site, "assets/index-official.js"))),
+        pr24: sha256(await readFile(join(site, "pr-preview/pr-24/index.html"))),
+      };
+
+      await placeStandingPreview(site, preview);
+
+      assert.equal(sha256(await readFile(join(site, "index.html"))), before.index);
+      assert.equal(sha256(await readFile(join(site, "404.html"))), before.missing);
+      assert.equal(sha256(await readFile(join(site, "assets/index-official.js"))), before.asset);
+      assert.equal(sha256(await readFile(join(site, "pr-preview/pr-24/index.html"))), before.pr24);
+      assert.equal(await readFile(join(site, "index.html"), "utf8"), root);
+      assert.match(await readFile(join(site, "preview/index.html"), "utf8"), /base href="\/exiles-ledger\/preview\/"/);
+      assert.equal(await readFile(join(site, "preview/assets/index-standing.js"), "utf8"), "standing\n");
+      await assert.rejects(readFile(join(site, "assets/index-standing.js")));
+    } finally {
+      await rm(tmp, { recursive: true, force: true });
+    }
+  });
+
+  it("replaces an older standing preview without rewriting the official root", async () => {
+    const tmp = await mkdtemp(join(tmpdir(), "standing-preview-"));
+    const site = join(tmp, "site");
+    const preview = join(tmp, "preview-build");
+    try {
+      await writeSite(site);
+      await mkdir(join(site, "preview/assets"), { recursive: true });
+      await writeFile(join(site, "preview/index.html"), "<base href=\"/exiles-ledger/preview/\" />\nold\n");
+      await writeFile(join(site, "preview/assets/old.js"), "old\n");
+      const official = sha256(await readFile(join(site, "index.html")));
+      await mkdir(join(preview, "assets"), { recursive: true });
+      await writeFile(join(preview, "index.html"), standingHtml());
+      await writeFile(join(preview, "assets/index-standing.js"), "next\n");
+
+      await placeStandingPreview(site, preview);
+
+      assert.equal(sha256(await readFile(join(site, "index.html"))), official);
+      assert.match(await readFile(join(site, "preview/index.html"), "utf8"), /index-standing\.js/);
+      await assert.rejects(readFile(join(site, "preview/assets/old.js")));
+    } finally {
+      await rm(tmp, { recursive: true, force: true });
+    }
+  });
+
+  it("refuses a preview build whose base is the official site", async () => {
+    const tmp = await mkdtemp(join(tmpdir(), "standing-preview-"));
+    const site = join(tmp, "site");
+    const preview = join(tmp, "preview-build");
+    try {
+      const official = await writeSite(site);
+      await mkdir(preview, { recursive: true });
+      await writeFile(join(preview, "index.html"), '<base href="/exiles-ledger/" />\n');
+      await assert.rejects(placeStandingPreview(site, preview), /standing preview base/);
+      assert.equal(await readFile(join(site, "index.html"), "utf8"), official);
+      await assert.rejects(readFile(join(site, "preview/index.html")));
+    } finally {
+      await rm(tmp, { recursive: true, force: true });
+    }
+  });
+
+  it("refuses a preview asset that would load from the official path", async () => {
+    const tmp = await mkdtemp(join(tmpdir(), "standing-preview-"));
+    const site = join(tmp, "site");
+    const preview = join(tmp, "preview-build");
+    try {
+      const official = await writeSite(site);
+      await mkdir(preview, { recursive: true });
+      await writeFile(
+        join(preview, "index.html"),
+        '<base href="/exiles-ledger/preview/" />\n<script src="/exiles-ledger/assets/index-official.js"></script>\n',
+      );
+      await assert.rejects(placeStandingPreview(site, preview), /official path/);
+      assert.equal(await readFile(join(site, "index.html"), "utf8"), official);
+    } finally {
+      await rm(tmp, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("pages workflow", () => {
+  it("builds the standing preview into preview/ after the official site", async () => {
+    const pages = await readFile(join(repoRoot, ".github/workflows/pages.yml"), "utf8");
+    assert.match(pages, /PAGES_BASE="\/\$\{repo\}\/preview\/"/);
+    assert.match(pages, /place-standing-preview\.mjs/);
+    const placeAt = pages.indexOf("place-standing-preview.mjs");
+    const overlayAt = pages.indexOf("pages-site.sh overlay");
+    const publishAt = pages.indexOf("pages-site.sh publish");
+    assert.ok(overlayAt !== -1 && placeAt > overlayAt && placeAt < publishAt);
+  });
+
+  it("keeps pull request deploys from removing the standing preview", async () => {
+    const deploy = await readFile(join(repoRoot, ".github/workflows/preview-deploy.yml"), "utf8");
+    assert.match(deploy, /rm -rf "\$site\/pr-preview\/pr-\$PR_NUMBER"/);
+    assert.match(deploy, /base href=\\"\/\$\{repo\}\/preview\/\\"/);
+    assert.doesNotMatch(deploy, /rm -rf "\$site\/preview"/);
+  });
+});

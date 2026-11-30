@@ -193,7 +193,17 @@ pnpm fetch-data:check
 - 倉庫：https://github.com/chalo0518-ctrl/<repository>
 - 正式站 / Production：https://chalo0518-ctrl.github.io/<repository>/
 
-`main` 推送後由 `.github/workflows/pages.yml` 建置 `apps/web/dist` 並部署。SPA 深連結靠 `404.html`（`index.html` 複本）。本地 `pnpm dev` 仍用 `base` `/`（`http://127.0.0.1:43127/`）。`GITHUB_PAGES=true pnpm build` 使用 `/<repository>/`：Actions 會帶入 `GITHUB_REPOSITORY`；本機沒有該變數時，用 `origin` 遠端網址的倉庫名稱。若設定 `PAGES_BASE`（絕對路徑），會覆寫上述 base；正式站工作流程不會設定它。
+`main` 推送後由 `.github/workflows/pages.yml` 建置 `apps/web/dist` 並部署。SPA 深連結靠 `404.html`（`index.html` 複本）。本地 `pnpm dev` 仍用 `base` `/`（`http://127.0.0.1:43127/`）。`GITHUB_PAGES=true pnpm build` 使用 `/<repository>/`：Actions 會帶入 `GITHUB_REPOSITORY`；本機沒有該變數時，用 `origin` 遠端網址的倉庫名稱。若設定 `PAGES_BASE`（絕對路徑），會覆寫上述 base。正式站根目錄那一次建置不會設定 `PAGES_BASE`。
+
+### 常設測試站 / Standing preview
+
+同一個 GitHub Pages 站上的固定網址，不隨 pull request 關閉而消失：
+
+`https://chalo0518-ctrl.github.io/<repository>/preview/`
+
+正式部署會再以 `PAGES_BASE=/<repository>/preview/` 建置一次，只放進 `preview/`。正式站根目錄的 `index.html`、`404.html` 與 `assets/` 維持 `/<repository>/`，測試站資源不能指回那個路徑。重新放上測試站只替換 `preview/`。PR 預覽仍在 `pr-preview/pr-<編號>/`；關閉 PR 只刪該編號目錄，不刪 `preview/`。
+
+直接打開測試站子路由時，正式站根目錄的 `404.html` 會轉到 `/<repository>/preview/?spa=...`，再把網址還原。測試站不會覆寫 `/<repository>/`。
 
 ### PR 預覽 / Pull request previews
 
@@ -207,7 +217,7 @@ pnpm fetch-data:check
 
 預覽的 Vite `base` 是 `/<repository>/pr-preview/pr-<編號>/`（由 `PAGES_BASE` 覆寫），靜態資源才載得起來。正式站維持 `/<repository>/`。PR 關閉後預覽目錄會刪掉，留言改為已移除。
 
-GitHub Pages 只認網站根目錄的 `404.html`。直接打開預覽子路由時，正式站的 `404.html` 會轉到該 PR 的 `index.html?spa=...`，再把網址還原。Production keeps `/<repository>/`. A preview never publishes its assets onto that path.
+GitHub Pages 只認網站根目錄的 `404.html`。直接打開 PR 預覽子路由時，正式站的 `404.html` 會轉到該 PR 的 `index.html?spa=...`，再把網址還原。Production keeps `/<repository>/`. A pull request preview never publishes its assets onto that path, and neither does the standing `/preview/` site.
 
 `.github/workflows/preview-build.yml` 在 PR 上建置。`.github/workflows/preview-deploy.yml` 在 `main` 上把預覽放進同一個 Pages 站並留言。`pages-site` 分支只記住目前站台檔案（含 `pr-preview/`），正式部署不會把預覽清掉。Pages 來源仍是 GitHub Actions，不必改成從分支部署。
 

@@ -40,6 +40,16 @@ describe("resolvePagesBase", () => {
     ).toBe("/poe2-regex/");
   });
 
+  it("accepts the standing preview base", () => {
+    expect(
+      resolvePagesBase({
+        PAGES_BASE: "/exiles-ledger/preview",
+        GITHUB_PAGES: "true",
+        GITHUB_REPOSITORY: "chalo0518-ctrl/exiles-ledger",
+      }),
+    ).toBe("/exiles-ledger/preview/");
+  });
+
   it("lets a pull request preview override the production base", () => {
     expect(
       resolvePagesBase({

@@ -205,6 +205,9 @@ jobs:
           if [[ -f "$site/pr-preview/pr-$PR_NUMBER/index.html" ]]; then
             grep -F "base href=\"/${repo}/pr-preview/pr-${PR_NUMBER}/\"" "$site/pr-preview/pr-$PR_NUMBER/index.html"
           fi
+          if [[ -f "$site/preview/index.html" ]]; then
+            grep -F "base href=\"/${repo}/preview/\"" "$site/preview/index.html"
+          fi
 
       - name: Remember site tree
         env:
