@@ -72,7 +72,7 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
                 </Link>
                 <div role="tablist" aria-label={t.showcaseTabsAria} className="ledger-bookmark-sections">
                   <ShowcaseTab id="showcase-tab-memorial" to={archivePath("/showcase/memorial") + "#season-build"} selected={Boolean(memorial) && location.hash !== "#season-update"} label={english ? "Season Memorial" : "賽季紀念"} />
-                  <ShowcaseTab id="showcase-tab-recommended" to={archivePath("/showcase/recommended") + "#season-build"} selected={Boolean(recommended)} label={english ? "Season Recommendations" : "賽季推薦"} />
+                  <ShowcaseTab id="showcase-tab-recommended" to={archivePath("/showcase/recommended") + "#season-build"} selected={Boolean(recommended)} label={english ? "Build Recommendations" : "構築推薦"} />
                 </div>
               </details>
             ) : null}
