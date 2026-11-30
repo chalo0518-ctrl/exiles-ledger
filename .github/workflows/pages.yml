@@ -41,20 +41,19 @@ jobs:
           grep -F "base href=\"/${repo}/\"" apps/web/dist/index.html
       - name: Keep open pull request previews
         run: bash .github/scripts/pages-site.sh overlay apps/web/dist
-      - name: Publish standing preview beside production
+      - name: Check out standing preview
+        uses: actions/checkout@v4
+        with:
+          ref: preview/site
+          path: standing-preview
+          persist-credentials: false
+      - name: Build standing preview
+        working-directory: standing-preview
         run: |
-          set -euo pipefail
-          repo="${GITHUB_REPOSITORY#*/}"
-          [[ "$repo" =~ ^[A-Za-z0-9._-]+$ ]]
-          standing="${RUNNER_TEMP}/standing-preview"
-          rm -rf "$standing" "${RUNNER_TEMP}/production-dist"
-          mv apps/web/dist "${RUNNER_TEMP}/production-dist"
-          PAGES_BASE="/${repo}/preview/" pnpm build
-          mv apps/web/dist "$standing"
-          mv "${RUNNER_TEMP}/production-dist" apps/web/dist
-          node scripts/place-standing-preview.mjs apps/web/dist "$standing"
-        env:
-          GITHUB_REPOSITORY: ${{ github.repository }}
+          pnpm install --frozen-lockfile
+          PAGES_BASE="/${GITHUB_REPOSITORY#*/}/preview/" pnpm build
+      - name: Publish standing preview beside production
+        run: node scripts/place-standing-preview.mjs apps/web/dist standing-preview/apps/web/dist
       - name: Remember site tree
         run: bash .github/scripts/pages-site.sh publish apps/web/dist
         env:
