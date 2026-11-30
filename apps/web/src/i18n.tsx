@@ -277,12 +277,12 @@ type Messages = {
 };
 
 const zhHant: Messages = {
-  brand: "流亡手札",
+  brand: "流放手札",
   navAria: "主模組",
   early: "開荒／新手",
   endgame: "終局",
   homeKicker: "PATH OF EXILE 2",
-  homeTitle: "流亡手札",
+  homeTitle: "流放手札",
   homeLead:
     "依遊玩階段選擇模組。開荒依章節提供商店裝備預設正則；終局有換界石、碑牌詞綴正則，以及做裝決策。賽季 BD 用紙娃娃紀念當下配裝，並整理同一條 BD 的推薦詞條。",
   homeEarlyBody:

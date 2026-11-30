@@ -1231,7 +1231,7 @@ header {
 }
 .ledger-app .ledger-brand span {
   color: #e5c592;
-  font-family: "Cinzel", Georgia, serif;
+  font-family: "Cinzel", "Noto Serif TC", Georgia, serif;
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: .07em;

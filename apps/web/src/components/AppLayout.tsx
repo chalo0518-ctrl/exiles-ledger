@@ -1,7 +1,7 @@
 import ledgerBrandMark from "../assets/ledger-brand-mark.png";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 
-import { useLocale } from "../i18n.tsx";
+import { MESSAGES, useLocale } from "../i18n.tsx";
 
 export default function AppLayout() {
   const { locale, t } = useLocale();
@@ -18,7 +18,11 @@ export default function AppLayout() {
               src={ledgerBrandMark}
               alt=""
             />
-            <span lang="en">Exile’s Ledger</span>
+            <span>
+              <span lang="zh-Hant">{MESSAGES["zh-Hant"].brand}</span>
+              {" · "}
+              <span lang="en">{MESSAGES.en.brand}</span>
+            </span>
           </Link>
           <nav className="ledger-module-nav" aria-label={english ? "Main sections" : "主要板塊"}>
             <NavLink to="/showcase">{english ? "Season Recap" : "賽季回顧"}</NavLink>
