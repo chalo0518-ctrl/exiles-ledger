@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import ModuleHome from "./pages/ModuleHome.tsx";
 import AppLayout from "./components/AppLayout.tsx";
 import CraftingPage from "./pages/CraftingPage.tsx";
 import ChaptersPage from "./pages/ChaptersPage.tsx";
@@ -18,7 +19,7 @@ export default function App() {
     <BrowserRouter basename={basename}>
       <Routes>
         <Route element={<AppLayout />}>
-          <Route index element={<Navigate to="/showcase" replace />} />
+          <Route index element={<ModuleHome />} />
           <Route path="campaign" element={<Navigate to="/early" replace />} />
           <Route path="early" element={<EarlyLayout />}>
             <Route index element={<Navigate to="chapters" replace />} />

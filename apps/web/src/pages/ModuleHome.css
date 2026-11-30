@@ -1,0 +1,13 @@
+.module-site { display: flex; align-items: flex-start; }
+.module-site-main { flex: 1; min-width: 0; }
+.module-bookmarks { position: sticky; top: 0; flex: 0 0 auto; padding: .8rem; background: #19140f; border-inline-end: 1px solid #80603b; }
+.module-bookmarks[data-open="true"] { width: clamp(9rem, 15vw, 13rem); }
+.module-bookmarks nav:not([hidden]) { display: grid; gap: .3rem; margin-block-start: .8rem; }
+.module-bookmarks :is(button,a) { display: block; padding: .35em .6em; color: var(--ledger-light, #e7c78c); }
+.module-bookmarks a[aria-current="page"], .module-bookmarks a:hover { background: #503a26; }
+.module-home { display: grid; gap: 1.2rem; padding: clamp(.8rem, 3vw, 2rem); }
+.module-home-card { background-size: cover; background-position: center; padding: clamp(1.2rem, 5vw, 4rem); border: 2px solid #93734c; box-shadow: inset 0 0 0 4px #22180d, 0 .4rem 1rem #0007; color: #e9d5b2; }
+.module-home-card h2 { font-family: var(--font-display); font-size: clamp(1.45rem, 3vw, 2.4rem); color: #efd39f; }
+.module-home-card p { max-width: 36ch; margin: .6rem 0 1.2rem; }
+.module-home-card a { display: inline-block; border: 1px solid #95744f; background: linear-gradient(#483523,#211610); padding: .45em .9em; color: #fae1aa; }
+.module-home-card a:hover { border-color: #eac481; }
