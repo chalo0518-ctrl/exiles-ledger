@@ -60,23 +60,17 @@ export default function MemorialTreeView({ tree, title, showOverview = false }: 
     return values.length ? [min, Math.max(...values) + 40 - min] : [0, 1];
   };
   const overview = { x: -1357, y: -1325, width: 2714, height: 2650 };
+  const imageDialog = useRef<HTMLDialogElement>(null);
+  const [imageUrl, setImageUrl] = useState("");
+  useEffect(() => () => { if (imageUrl) URL.revokeObjectURL(imageUrl); }, [imageUrl]);
+
   async function openTreeImage() {
     if (!exportTree.current) return;
     setExportError(false);
-    const tab = window.open("about:blank", "_blank");
-    if (tab) tab.opener = null;
     try {
-      const url = URL.createObjectURL(await exportTree.current(overview));
-      if (tab) tab.location.replace(url);
-      else {
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = "passive-tree.png";
-        link.click();
-      }
-      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      setImageUrl(URL.createObjectURL(await exportTree.current(overview)));
+      imageDialog.current?.showModal();
     } catch {
-      tab?.close();
       setExportError(true);
     }
   }
@@ -161,11 +155,16 @@ export default function MemorialTreeView({ tree, title, showOverview = false }: 
             {showOverview && <button type="button" aria-pressed={classic} onClick={() => setClassic((active) => !active)} className="text-gold underline">
               {english ? (classic ? "Simplified lines" : "PoB2 icons") : (classic ? "簡潔線條" : "PoB2 圖示")}
             </button>}
-            {showOverview && <button type="button" onClick={openTreeImage}>{english ? "Open full image" : "開啟全圖 PNG"}</button>}
+            {showOverview && <button type="button" onClick={openTreeImage}>{english ? "Preview full image" : "預覽全圖 PNG"}</button>}
             <button aria-label={english ? "Zoom in" : "放大"} onClick={() => setScale((value) => Math.min(5, value * 1.25))}>＋</button>
             <button aria-label={english ? "Zoom out" : "縮小"} onClick={() => setScale((value) => Math.max(.2, value / 1.25))}>−</button>
             <button onClick={() => { setPosition({ x: 0, y: 0 }); setScale(1); setFitAll(true); }}>{english ? "Reset view" : "回到全圖"}</button>
           </div>
+          {showOverview && <dialog ref={imageDialog} className="ledger-poster-dialog" aria-label={english ? "Passive tree image" : "天賦樹圖片"}
+            >
+            <form method="dialog"><button autoFocus>{english ? "Close" : "關閉"}</button></form>
+            {imageUrl && <img src={imageUrl} alt={title} />}
+          </dialog>}
           {exportError && <p role="status">{english ? "Unable to export the tree image." : "無法匯出天賦樹圖片。"}</p>}
           {showOverview && (
             <div className="memorial-tree-legend" aria-label={english ? "Tree legend" : "天賦圖例"}>
@@ -178,7 +177,6 @@ export default function MemorialTreeView({ tree, title, showOverview = false }: 
           )}
           <svg ref={viewport} viewBox={`${x} ${y} ${width} ${height}`}
             aria-label={title}
-            onContextMenu={showOverview ? event => { event.preventDefault(); void openTreeImage(); } : undefined}
             onPointerDown={(event) => {
               didPan.current = false;
               if (event.button === 0 && event.target === event.currentTarget) event.currentTarget.setPointerCapture(event.pointerId);

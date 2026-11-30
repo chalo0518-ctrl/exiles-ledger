@@ -30,10 +30,7 @@ function PoBSnapshotStats({ values, weaponSet }: { values: Readonly<Record<strin
     const value = key === "EffectiveMovementSpeedMod" ? (values[key] - 1) * 100
       : key === "CritMultiplier" ? values[key] * 100 : values[key];
     if (key === "Life" && values.LifeUnreserved != null) {
-      const unreserved = number.format(values.LifeUnreserved);
-      const reserved = number.format(Math.max(0, value - values.LifeUnreserved));
-      return english ? number.format(value) + " · " + reserved + " reserved / " + unreserved + " unreserved"
-        : number.format(value) + " · 保留 " + reserved + "／未保留 " + unreserved;
+      return number.format(values.LifeUnreserved) + " / " + number.format(value);
     }
     if (key === "TotalEHP" || key.endsWith("MaximumHitTaken") || ["AverageHit", "Speed", "CritChance", "CritMultiplier"].includes(key)) {
       if (Math.abs(value) >= 1_000_000) return number.format(value / 1_000_000) + " Million" + suffix;
