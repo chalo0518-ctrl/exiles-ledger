@@ -735,6 +735,9 @@ header {
   letter-spacing: .12em;
   text-shadow: 0 2px 5px #000;
 }
+.ledger-brand-preview {
+  white-space: nowrap;
+}
 
 .ledger-ruins { --ledger-scene-tint: #282b2b; --ledger-portal-glow: #605545; }
 .ledger-forge { --ledger-scene-tint: #2c1917; --ledger-portal-glow: #734535; }
