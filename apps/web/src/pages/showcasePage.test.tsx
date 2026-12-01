@@ -459,7 +459,10 @@ describe("season BD showcase", () => {
       "href",
       "/showcase/memorial?season=release-1-0#season-update",
     );
-    expect(screen.getByRole("link", { name: "裝備製作" })).toHaveAttribute("href", "/endgame/crafting");
+    const bookmarks = screen.getByRole("navigation", { name: "賽季書籤" });
+    expect(within(bookmarks).getAllByRole("button")).toHaveLength(3);
+    expect(within(bookmarks).queryByRole("link")).not.toBeInTheDocument();
+    expect(screen.queryByRole("navigation", { name: "書籤" })).not.toBeInTheDocument();
   });
 
   it("lists waystones and tablets in the endgame bookmarks", () => {

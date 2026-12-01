@@ -1,6 +1,6 @@
 import { SeasonBookmarkSearch } from "../components/SectionBookmarks.tsx";
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { Link, NavLink, Outlet, useLocation, useMatch, useSearchParams } from "react-router-dom";
+import { Link, Outlet, useLocation, useMatch, useSearchParams } from "react-router-dom";
 import { type BdShowcase } from "@poe2-regex/data";
 import { useLocale } from "../i18n.tsx";
 import { SHOWCASE_SEASONS, seasonHref, type ShowcaseSeason } from "./showcaseSeasons.ts";
@@ -51,18 +51,17 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
 
   return (
       <main className="ledger-page ledger-season ledger-ruins" data-in-archive={inArchive}>
-        <div className="ledger-content ledger-season-layout" data-bookmarks-open={inArchive && bookmarksOpen}
+        <div className="ledger-content ledger-season-layout" data-bookmarks-open={bookmarksOpen}
           style={{ "--bookmarks-width": `${bookmarkWidth}px` } as CSSProperties}>
-          {inArchive ? <button type="button" className="ledger-bookmarks-toggle" aria-expanded={bookmarksOpen}
+          <button type="button" className="ledger-bookmarks-toggle" aria-expanded={bookmarksOpen}
             aria-controls="season-bookmarks" onClick={() => setBookmarksOpen((open) => !open)}>
             <span className="ledger-bookmark-arrow" aria-hidden="true" />
             <span className="sr-only">{english ? (bookmarksOpen ? "Hide bookmarks" : "Show bookmarks") : (bookmarksOpen ? "收合書籤" : "展開書籤")}</span>
-          </button> : null}
-          <nav id="season-bookmarks" hidden={!inArchive || !bookmarksOpen} className="ledger-bookmarks" aria-label={english ? "Season bookmarks" : "賽季書籤"}>
+          </button>
+          <nav id="season-bookmarks" hidden={!bookmarksOpen} className="ledger-bookmarks" aria-label={english ? "Season bookmarks" : "賽季書籤"}>
             <div className="ledger-bookmark-title">
               <span>{english ? "Bookmarks" : "書籤"}</span>
             </div>
-            <Link className="ledger-bookmark" to="/showcase" state={{ bookmark: true }}><span aria-hidden="true">⌂</span>{english ? "Season selection" : "賽季選擇"}</Link>
             <SeasonBookmarkSearch availableSeasons={seasons} activeId={inArchive ? active.id : undefined}>
               <div className="ledger-bookmark-sections">
                 <Link className="ledger-bookmark ledger-bookmark-update" aria-current={location.hash === "#season-update" ? "location" : undefined} to={updatePath}>
@@ -167,14 +166,15 @@ function ShowcaseTab({
   label: string;
 }) {
   return (
-    <NavLink
+    <Link
       id={id}
       to={to}
       role="tab"
       aria-selected={selected}
+      aria-current={selected ? "page" : undefined}
       className="ledger-bookmark"
     >
       {label}
-    </NavLink>
+    </Link>
   );
 }

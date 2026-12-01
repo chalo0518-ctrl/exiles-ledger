@@ -10,7 +10,7 @@ import "./ModuleHome.css";
 const modules = [
   { path: "/showcase", zh: "賽季回顧", en: "Season Recap", art: seasonArt },
   { path: "/endgame/crafting", zh: "裝備製作", en: "Crafting", art: forgeArt },
-  { path: "/early", zh: "新手開荒", en: "Campaign", art: campaignArt },
+  { path: "/early", zh: "開荒流程", en: "Campaign", art: campaignArt },
   { path: "/endgame/waystones", zh: "終局玩法", en: "Endgame", art: endgameArt },
 ];
 

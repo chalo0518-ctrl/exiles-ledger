@@ -52,10 +52,9 @@ export default function SectionBookmarks() {
   const { locale, t } = useLocale();
   const english = locale === "en";
   const [open, setOpen] = useState(true);
-  const archive = useMatch("/showcase/:section/*");
+  const showcase = useMatch("/showcase/*");
   const early = useMatch("/early/*");
   const endgame = useMatch("/endgame/*");
-  const showcase = useMatch("/showcase");
   const [query, setQuery] = useState("");
   const entries = [
     ["/", english ? "Home" : "首頁"], ["/showcase", english ? "Season Recap" : "賽季回顧"],
@@ -63,7 +62,7 @@ export default function SectionBookmarks() {
     ...early ? [["/early/chapters", t.earlyChapters], ["/early/tips", t.earlyTips], ["/early/vendor", t.earlyVendor], ["/early/gear", t.earlyGear]] : [],
     ...endgame ? [["/endgame/waystones", t.endgameWaystones], ["/endgame/tablets", t.endgameTablets]] : [],
   ];
-  if (archive) return null;
+  if (showcase) return null;
   const matches = entries.filter(([, label]) => label.toLowerCase().includes(query.trim().toLowerCase()));
   return <aside className="section-bookmarks" data-open={open}>
     <button type="button" className="ledger-bookmarks-toggle" aria-label={english ? "Bookmarks" : "書籤"} aria-expanded={open} aria-controls="section-bookmark-links" onClick={() => setOpen(value => !value)}>
@@ -76,7 +75,6 @@ export default function SectionBookmarks() {
         {matches.map(([to, label]) => <NavLink className="ledger-bookmark" end key={to + label} to={to}>{label}</NavLink>)}
         {!matches.length && <p>{english ? "No matching bookmark." : "找不到符合的書籤。"}</p>}
       </div>
-      {showcase && <SeasonBookmarkSearch />}
     </nav>
   </aside>;
 }
