@@ -4,7 +4,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "node:path";
 import { resolvePagesBase } from "./pagesBase.ts";
-import { applyStandingPreviewTitle } from "./src/siteBrand.ts";
+import { applyPreviewTitle } from "./src/siteBrand.ts";
 
 function repositorySource(): string | undefined {
   const fromActions = process.env.GITHUB_REPOSITORY?.trim();
@@ -26,18 +26,18 @@ const pagesBase = resolvePagesBase({
   GITHUB_REPOSITORY: repositorySource(),
 });
 
-function standingPreviewTitle(base: string): Plugin {
+function previewTitle(base: string): Plugin {
   return {
-    name: "standing-preview-title",
+    name: "preview-title",
     transformIndexHtml(html) {
-      return applyStandingPreviewTitle(html, base);
+      return applyPreviewTitle(html, base);
     },
   };
 }
 
 export default defineConfig({
   base: pagesBase,
-  plugins: [react(), tailwindcss(), standingPreviewTitle(pagesBase)],
+  plugins: [react(), tailwindcss(), previewTitle(pagesBase)],
   resolve: {
     alias: {
       "@poe2-regex/regex": path.resolve(import.meta.dirname, "../../packages/regex/src/index.ts"),

@@ -129,12 +129,14 @@ describe("site brand", () => {
     expect(MESSAGES.en.homeTitle).toBe(ENGLISH_BRAND);
   });
 
-  it("leaves pull request previews on the official brand", () => {
-    renderBrand({ baseUrl: "/exiles-ledger/pr-preview/pr-24/", path: "/endgame/crafting" });
+  it("marks pull request preview titles and headers", () => {
+    renderBrand({ baseUrl: "/exiles-ledger/pr-preview/pr-28/", path: "/endgame/crafting" });
 
-    expect(document.title).toBe(BRAND_PHRASE);
-    expect(screen.getByRole("link", { name: BRAND_PHRASE })).toBeInTheDocument();
-    expect(document.body.textContent).not.toContain(PREVIEW_SUFFIX);
+    expect(document.title).toBe(PREVIEW_PHRASE);
+    expect(screen.getByRole("link", { name: PREVIEW_PHRASE })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: CHINESE_BRAND })).toBeInTheDocument();
+    expect(document.body.textContent).not.toContain(SIMPLIFIED_SUFFIX);
+    expect(document.title).not.toContain("Preview");
   });
 
   it("presents the site brand in the README without rewriting the game name", () => {

@@ -3,7 +3,7 @@ import ledgerBrandMark from "../assets/ledger-brand-mark.png";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 
 import { MESSAGES, useLocale } from "../i18n.tsx";
-import { PREVIEW_SUFFIX, isStandingPreviewBase, withPreviewMark } from "../siteBrand.ts";
+import { PREVIEW_SUFFIX, isPreviewBase, withPreviewMark } from "../siteBrand.ts";
 
 export default function AppLayout({
   baseUrl = import.meta.env.BASE_URL,
@@ -18,7 +18,7 @@ export default function AppLayout({
     `${MESSAGES["zh-Hant"].brand} \u00b7 ${MESSAGES.en.brand}`,
     baseUrl,
   );
-  const standingPreview = isStandingPreviewBase(baseUrl);
+  const previewSite = isPreviewBase(baseUrl);
 
   useEffect(() => {
     document.title = visibleBrand;
@@ -38,7 +38,7 @@ export default function AppLayout({
               <span lang="zh-Hant">{MESSAGES["zh-Hant"].brand}</span>
               {" · "}
               <span lang="en">{MESSAGES.en.brand}</span>
-              {standingPreview ? (
+              {previewSite ? (
                 <>
                   {" · "}
                   <span className="ledger-brand-preview" lang="zh-Hant">{PREVIEW_SUFFIX}</span>
