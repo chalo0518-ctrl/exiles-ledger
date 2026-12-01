@@ -130,7 +130,12 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
                     state={{ seasonEntry: true }} className="module-home-card ledger-season-card" data-art="canvas"
                     style={{ "--module-art": "linear-gradient(90deg,#09090ed9,transparent 80%),url(" + art + ")" } as CSSProperties}>
                     <div className="ledger-season-copy">
-                      <h2>{seasonName(entry.snapshot)} · {entry.version}</h2>
+                      <h2>
+                        <span style={{ fontVariantCaps: "small-caps", textTransform: "none" }}>
+                          {entry.id === "runes-of-aldur" ? "Runes of Aldur" : seasonName(entry.snapshot)}
+                        </span>
+                        {" · "}<span className="text-base">{entry.version}</span>
+                      </h2>
                       <span className="ledger-season-enter">{english ? "Open season recap" : "進入賽季回顧"}</span>
                     </div>
                   </Link>;
