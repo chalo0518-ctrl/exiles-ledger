@@ -39,6 +39,30 @@ function slotLink(name: RegExp) {
 }
 
 describe("season BD showcase", () => {
+  it("toggles individual season bookmarks with a click", async () => {
+    const user = userEvent.setup();
+    renderAt("/showcase/memorial#season-update");
+    const nav = screen.getByRole("navigation", { name: "賽季書籤" });
+    const current = within(nav).getByRole("button", { name: /Runes of Aldur/ });
+    const release = within(nav).getByRole("button", { name: /Conquerors of Wraeclast/ });
+
+    expect(within(nav).getByRole("searchbox", { name: "搜尋賽季" })).toHaveAttribute("placeholder", "Search");
+    expect(current).toHaveAttribute("aria-expanded", "true");
+    expect(release).toHaveAttribute("aria-expanded", "false");
+    expect(within(nav).queryByRole("button", { name: /Early Access|Dawn of the Hunt|The Third Edict/ })).not.toBeInTheDocument();
+
+    await user.click(release);
+    expect(release).toHaveAttribute("aria-expanded", "true");
+    expect(current).toHaveAttribute("aria-expanded", "true");
+    await user.click(current);
+    expect(current).toHaveAttribute("aria-expanded", "false");
+    expect(release).toHaveAttribute("aria-expanded", "true");
+
+    await user.click(within(nav).getByRole("link", { name: "版本更新" }));
+    expect(release).toHaveAttribute("aria-expanded", "true");
+    expect(current).toHaveAttribute("aria-expanded", "false");
+  });
+
   beforeEach(() => localStorage.clear());
   it("shows the season picker before the archive tabs", async () => {
     const user = userEvent.setup();

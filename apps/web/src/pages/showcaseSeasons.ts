@@ -15,9 +15,6 @@ export const SHOWCASE_SEASONS: readonly ShowcaseSeason[] = [
     snapshot: SEASON_BD_V1,
     updateImage: "https://cdn.mos.cms.futurecdn.net/P4uB2XdCnUnyvRC4k4GSDk.png",
   },
-  { id: "early-access", version: "0.1", updateImage: "https://p2.bahamut.com.tw/B/2KU/67/061aa5872192050701c94cb4461ryaf5.JPG", snapshot: { id: "early-access", titleZh: "搶先體驗", titleEn: "Early Access", leagueZh: "Early Access", ninjaUrl: null, memorial: null, recommended: {} } },
-  { id: "dawn-of-the-hunt", version: "0.2", updateImage: "https://cdn.mobalytics.gg/assets/poe-2/images/presskit0-2/LayeredKeyArt_HighResLOGO.jpg", snapshot: { id: "dawn-of-the-hunt", titleZh: "狩獵黎明", titleEn: "Dawn of the Hunt", leagueZh: "Dawn of the Hunt", ninjaUrl: null, memorial: null, recommended: {} } },
-  { id: "the-third-edict", version: "0.3", updateImage: "https://static.toiimg.com/photo/123570544.cms", snapshot: { id: "the-third-edict", titleZh: "第三敕令", titleEn: "The Third Edict", leagueZh: "The Third Edict", ninjaUrl: null, memorial: null, recommended: {} } },
   { id: "the-last-of-the-druids", version: "0.4", updateImage: "https://mp1st.com/wp-content/uploads/2025/12/Path-of-Exile-2-The-Last-of-the-Druids-2.png", snapshot: { id: "the-last-of-the-druids", titleZh: "最後的德魯伊", titleEn: "The Last of the Druids", leagueZh: "The Last of the Druids", ninjaUrl: null, memorial: null, recommended: {} } },
   {
     id: "release-1-0",

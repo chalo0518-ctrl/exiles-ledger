@@ -12,21 +12,38 @@ export function SeasonBookmarkSearch({ availableSeasons = SHOWCASE_SEASONS, acti
   const { locale } = useLocale();
   const [query, setQuery] = useState("");
   const english = locale === "en";
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const seasons = [...availableSeasons].sort((a, b) => Number(b.version) - Number(a.version)).filter(({ snapshot, version }) =>
     [snapshot.leagueEn, snapshot.leagueZh, snapshot.titleEn, snapshot.titleZh, version]
       .join(" ").toLowerCase().includes(query.trim().toLowerCase()));
   return <div className="section-bookmark-group">
-    <label>{english ? "Find a season" : "搜尋賽季"}
-      <input type="search" value={query} onChange={event => setQuery(event.target.value)} />
-    </label>
-    {seasons.map(({ id, snapshot, version }) =>
-      <div key={id}>
-        <Link className="ledger-bookmark" aria-expanded={activeId ? id === activeId : undefined}
-          to={seasonHref("/showcase/memorial", id) + "#season-update"} state={{ seasonEntry: true }}>
-        {snapshot.leagueEn || snapshot.titleEn} · {version}
-      </Link>
-        {id === activeId && children}
-      </div>)}
+    <input type="search" aria-label={english ? "Search seasons" : "搜尋賽季"} placeholder="Search" className="season-bookmark-search"
+      value={query} onChange={event => setQuery(event.target.value)} />
+    {seasons.map(({ id, snapshot, version }) => {
+      const isOpen = expanded[id] ?? (id === activeId);
+      const memorialPath = seasonHref("/showcase/memorial", id);
+      return <div key={id}>
+        <button type="button" className="ledger-bookmark" aria-expanded={isOpen}
+          style={{ width: "100%", textAlign: "start" }}
+          onClick={() => setExpanded(previous => ({ ...previous, [id]: !isOpen }))}>
+          <span aria-hidden="true">{isOpen ? "▾" : "▸"}</span>{" "}
+          {snapshot.leagueEn || snapshot.titleEn} · {version}
+        </button>
+        {isOpen && (id === activeId ? children : (
+          <div className="ledger-bookmark-sections">
+            <Link className="ledger-bookmark" to={memorialPath + "#season-update"} state={{ seasonEntry: true }}>
+              {english ? "Season update" : "版本更新"}
+            </Link>
+            <Link className="ledger-bookmark" to={memorialPath + "#season-build"}>
+              {english ? "Season Memorial" : "賽季紀念"}
+            </Link>
+            <Link className="ledger-bookmark" to={seasonHref("/showcase/recommended", id) + "#season-build"}>
+              {english ? "Build Recommendations" : "構築推薦"}
+            </Link>
+          </div>
+        ))}
+      </div>;
+    })}
     {!seasons.length && <p>{english ? "No matching season." : "找不到符合的賽季。"}</p>}
   </div>;
 }

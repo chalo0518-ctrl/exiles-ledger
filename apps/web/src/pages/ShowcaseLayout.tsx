@@ -50,7 +50,6 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
   const posterLabel = english ? `${seasonName(snapshot)} update overview` : `${seasonName(snapshot)} 更新總覽`;
 
   return (
-    <ShowcaseProvider key={active.id} snapshot={snapshot} storageKey={"exiles-ledger:recommendations:" + active.id + (override ? ":" + override.id : "")}>
       <main className="ledger-page ledger-season ledger-ruins" data-in-archive={inArchive}>
         <div className="ledger-content ledger-season-layout" data-bookmarks-open={inArchive && bookmarksOpen}
           style={{ "--bookmarks-width": `${bookmarkWidth}px` } as CSSProperties}>
@@ -145,14 +144,14 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
           {inArchive && !showUpdate ? (
             <>
               <div className="ledger-archive" id="season-build-panel" role="tabpanel" aria-labelledby={recommended ? "showcase-tab-recommended" : "showcase-tab-memorial"}>
-                {active.snapshot.memorial === null ? <p>{english ? "No build has been recorded for this season yet." : "本賽季尚未記錄構築。"}</p> : <Outlet />}
+                {active.snapshot.memorial === null ? <p>{english ? "No build has been recorded for this season yet." : "本賽季尚未記錄構築。"}</p> : <ShowcaseProvider key={active.id} snapshot={snapshot} storageKey={"exiles-ledger:recommendations:" + active.id + (override ? ":" + override.id : "")}><Outlet /></ShowcaseProvider>}
               </div>
             </>
           ) : null}
           </div>
         </div>
       </main>
-    </ShowcaseProvider>
+
   );
 }
 
