@@ -45,7 +45,7 @@ describe("season BD showcase", () => {
     renderAt("/showcase");
     expect(screen.queryByRole("tab")).not.toBeInTheDocument();
     const picker = screen.getByRole("region", { name: "選擇賽季" });
-    await user.click(within(picker).getByRole("link", { name: /進入賽季回顧/ }));
+    await user.click(within(picker).getByRole("link", { name: /RUNES OF ALDUR/ }));
     expect(screen.getByRole("button", { name: "放大賽季更新圖" })).toBeInTheDocument();
     expect(screen.queryByRole("tabpanel")).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "展開書籤" }));
@@ -434,7 +434,11 @@ describe("season BD showcase", () => {
   it("opens the season picker directly at the preview root", () => {
     renderAt("/");
     const picker = screen.getByRole("region", { name: "選擇賽季" });
-    expect(within(picker).getByRole("link", { name: /進入賽季回顧/ })).toHaveAttribute("href", "/showcase/memorial#season-update");
+    expect(within(picker).getByRole("link", { name: /RUNES OF ALDUR/ })).toHaveAttribute("href", "/showcase/memorial#season-update");
+    expect(within(picker).getByRole("link", { name: /Conquerors of Wraeclast/ })).toHaveAttribute(
+      "href",
+      "/showcase/memorial?season=release-1-0#season-update",
+    );
     expect(screen.getByRole("link", { name: "裝備製作" })).toHaveAttribute("href", "/endgame/crafting");
   });
 
