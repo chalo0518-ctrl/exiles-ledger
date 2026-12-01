@@ -8,7 +8,7 @@ export function SeasonBookmarkSearch() {
   const { locale } = useLocale();
   const [query, setQuery] = useState("");
   const english = locale === "en";
-  const seasons = [...SHOWCASE_SEASONS].reverse().filter(({ snapshot, version }) =>
+  const seasons = [...SHOWCASE_SEASONS].sort((a, b) => Number(b.version) - Number(a.version)).filter(({ snapshot, version }) =>
     [snapshot.leagueEn, snapshot.leagueZh, snapshot.titleEn, snapshot.titleZh, version]
       .join(" ").toLowerCase().includes(query.trim().toLowerCase()));
   return <div className="section-bookmark-group">

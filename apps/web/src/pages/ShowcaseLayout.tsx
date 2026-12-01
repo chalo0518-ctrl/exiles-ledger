@@ -125,7 +125,7 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
             <section className="ledger-season-select" aria-label={english ? "Choose a season" : "選擇賽季"}>
               <h1 className="text-2xl font-display text-gold">{english ? "Choose a season" : "選擇賽季"}</h1>
               <div className="module-home">
-                {[...seasons].reverse().map(entry => {
+                {[...seasons].sort((a, b) => Number(b.version) - Number(a.version)).map(entry => {
                   const art = entry.updateImage;
                   return <Link key={entry.id} to={seasonHref("/showcase/memorial", entry.id) + "#season-update"}
                     state={{ seasonEntry: true }} className="module-home-card ledger-season-card" data-art="canvas"
@@ -147,7 +147,7 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
           {inArchive && !showUpdate ? (
             <>
               <div className="ledger-archive" id="season-build-panel" role="tabpanel" aria-labelledby={recommended ? "showcase-tab-recommended" : "showcase-tab-memorial"}>
-                {active.id === "release-1-0" ? <p>{english ? "No build has been recorded for Season 1.0 yet." : "1.0 賽季尚未記錄構築。"}</p> : <Outlet />}
+                {active.snapshot.memorial === null ? <p>{english ? "No build has been recorded for this season yet." : "本賽季尚未記錄構築。"}</p> : <Outlet />}
               </div>
             </>
           ) : null}
