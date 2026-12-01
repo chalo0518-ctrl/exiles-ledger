@@ -110,6 +110,14 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
                   </dialog>
                 </figure>
               ) : <p>{english ? "Season poster unavailable." : "本季更新圖尚未提供。"}</p>}
+              {active.id === "release-1-0" && (
+                <div className="mt-4 space-y-2">
+                  <h2 className="text-xl text-gold">{english ? "Release highlights" : "發表重點"}</h2>
+                  <p>{english ? "Acts 5 and 6, Shadow and Duelist, four new ascendancies, and the Conquerors of Wraeclast league." : "第五、六章，暗影刺客與決鬥者，四個新昇華，以及 Conquerors of Wraeclast 聯盟。"}</p>
+                  <p>{english ? "New endgame storyline, 25+ endgame maps, 60 active skills, a reworked passive tree, and 110+ new or reworked uniques." : "新增終局劇情與 25 張以上終局地圖、60 個主動技能、重製天賦樹，以及 110 件以上新增或重製的傳奇裝備。"}</p>
+                  <a className="text-gold underline" href="https://pathofexile2.com/fullrelease">{english ? "Official release announcement" : "官方發表頁"}</a>
+                </div>
+              )}
             </section>
           )}
           {!inArchive && (
