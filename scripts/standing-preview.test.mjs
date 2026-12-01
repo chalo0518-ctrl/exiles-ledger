@@ -133,12 +133,17 @@ describe("placeStandingPreview", () => {
 describe("pages workflow", () => {
   it("builds the standing preview into preview/ after the official site", async () => {
     const pages = await readFile(join(repoRoot, ".github/workflows/pages.yml"), "utf8");
-    assert.match(pages, /PAGES_BASE="\/\$\{repo\}\/preview\/"/);
+    assert.match(pages, /PAGES_BASE="\/\$\{GITHUB_REPOSITORY#\*\/\}\/preview\/"/);
+    assert.match(
+      pages,
+      /for route in showcase early early\/chapters endgame\/waystones endgame\/tablets endgame\/crafting; do\s+mkdir -p "\$route"\s+cp index\.html "\$route\/index\.html"/,
+    );
     assert.match(pages, /place-standing-preview\.mjs/);
     const placeAt = pages.indexOf("place-standing-preview.mjs");
     const overlayAt = pages.indexOf("pages-site.sh overlay");
     const publishAt = pages.indexOf("pages-site.sh publish");
-    assert.ok(overlayAt !== -1 && placeAt > overlayAt && placeAt < publishAt);
+    const entryAt = pages.indexOf("Add preview module entry points");
+    assert.ok(overlayAt !== -1 && entryAt > overlayAt && placeAt > entryAt && placeAt < publishAt);
   });
 
   it("keeps pull request deploys from removing the standing preview", async () => {
