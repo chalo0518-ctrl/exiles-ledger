@@ -1,14 +1,18 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Link, NavLink, useMatch } from "react-router-dom";
 import { useLocale } from "../i18n.tsx";
-import { SHOWCASE_SEASONS, seasonHref } from "../pages/showcaseSeasons.ts";
+import { SHOWCASE_SEASONS, seasonHref, type ShowcaseSeason } from "../pages/showcaseSeasons.ts";
 import "./SectionBookmarks.css";
 
-export function SeasonBookmarkSearch() {
+export function SeasonBookmarkSearch({ availableSeasons = SHOWCASE_SEASONS, activeId, children }: {
+  availableSeasons?: readonly ShowcaseSeason[];
+  activeId?: string;
+  children?: ReactNode;
+} = {}) {
   const { locale } = useLocale();
   const [query, setQuery] = useState("");
   const english = locale === "en";
-  const seasons = [...SHOWCASE_SEASONS].sort((a, b) => Number(b.version) - Number(a.version)).filter(({ snapshot, version }) =>
+  const seasons = [...availableSeasons].sort((a, b) => Number(b.version) - Number(a.version)).filter(({ snapshot, version }) =>
     [snapshot.leagueEn, snapshot.leagueZh, snapshot.titleEn, snapshot.titleZh, version]
       .join(" ").toLowerCase().includes(query.trim().toLowerCase()));
   return <div className="section-bookmark-group">
@@ -16,9 +20,13 @@ export function SeasonBookmarkSearch() {
       <input type="search" value={query} onChange={event => setQuery(event.target.value)} />
     </label>
     {seasons.map(({ id, snapshot, version }) =>
-      <Link key={id} className="ledger-bookmark" to={seasonHref("/showcase/memorial", id) + "#season-update"}>
+      <div key={id}>
+        <Link className="ledger-bookmark" aria-expanded={activeId ? id === activeId : undefined}
+          to={seasonHref("/showcase/memorial", id) + "#season-update"} state={{ seasonEntry: true }}>
         {snapshot.leagueEn || snapshot.titleEn} · {version}
-      </Link>)}
+      </Link>
+        {id === activeId && children}
+      </div>)}
     {!seasons.length && <p>{english ? "No matching season." : "找不到符合的賽季。"}</p>}
   </div>;
 }

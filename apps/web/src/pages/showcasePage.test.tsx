@@ -60,8 +60,8 @@ describe("season BD showcase", () => {
     const toggle = screen.getByRole("button", { name: "收合書籤" });
     expect(toggle).toHaveAttribute("aria-expanded", "true");
     expect(within(screen.getByRole("navigation", { name: "賽季書籤" })).getByRole("link", { name: "賽季選擇" })).toHaveAttribute("href", "/showcase");
-    const memorial = screen.getByRole("tab", { name: "紀念 BD" });
-    const recommended = screen.getByRole("tab", { name: "推薦 BD" });
+    const memorial = screen.getByRole("tab", { name: "賽季紀念" });
+    const recommended = screen.getByRole("tab", { name: "構築推薦" });
     expect(screen.getAllByRole("tab", { hidden: true })).toHaveLength(2);
     expect(memorial).toHaveAttribute("aria-selected", "true");
     expect(recommended).toHaveAttribute("aria-selected", "false");
@@ -293,7 +293,7 @@ describe("season BD showcase", () => {
 
     await user.click(helmet);
     expect(screen.getAllByRole("tab", { hidden: true })).toHaveLength(2);
-    expect(screen.getByRole("tab", { name: "推薦 BD" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: "構築推薦" })).toHaveAttribute("aria-selected", "true");
     expect(screen.queryByRole("tab", { name: /編輯/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "武器組 I" })).not.toBeInTheDocument();
     expect(screen.getByText("不會寫回網站")).toBeInTheDocument();
@@ -418,11 +418,11 @@ describe("season BD showcase", () => {
     const user = userEvent.setup();
     renderAt("/showcase/memorial", "en");
     expect(screen.getByRole("button", { name: "Hide bookmarks" })).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByRole("tab", { name: "Memorial Build" })).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByRole("tab", { name: "Recommended Build" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Season Memorial" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: "Build Recommendations" })).toBeInTheDocument();
     expect(screen.getByText("Dusk Scratch")).toBeInTheDocument();
     expect(document.body.textContent).not.toContain("推荐");
-    await user.click(screen.getByRole("tab", { name: "Recommended Build" }));
+    await user.click(screen.getByRole("tab", { name: "Build Recommendations" }));
     expect(screen.getAllByText("Name not set").length).toBeGreaterThan(0);
     expect(screen.getAllByText("empty prefix").length).toBeGreaterThan(0);
   });
@@ -456,7 +456,7 @@ describe("season BD showcase", () => {
     expect(within(nav).getByRole("link", { name: "換界石" })).toHaveAttribute("href", "/endgame/waystones");
     expect(within(nav).getByRole("link", { name: "碑牌" })).toHaveAttribute("href", "/endgame/tablets");
     expect(screen.getByText("換界石頁")).toBeInTheDocument();
-    expect(screen.queryByRole("tab", { name: "紀念 BD" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("tab", { name: "賽季紀念" })).not.toBeInTheDocument();
   });
 });
 

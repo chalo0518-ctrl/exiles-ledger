@@ -64,19 +64,17 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
               <span>{english ? "Bookmarks" : "書籤"}</span>
             </div>
             <Link className="ledger-bookmark" to="/showcase" state={{ bookmark: true }}><span aria-hidden="true">⌂</span>{english ? "Season selection" : "賽季選擇"}</Link>
-            <SeasonBookmarkSearch />
-            {inArchive ? (
-              <details className="ledger-bookmark-folder" open>
-                <summary>{seasonName(snapshot)} · {active.version}</summary>
+            <SeasonBookmarkSearch availableSeasons={seasons} activeId={inArchive ? active.id : undefined}>
+              <div className="ledger-bookmark-sections">
                 <Link className="ledger-bookmark ledger-bookmark-update" aria-current={location.hash === "#season-update" ? "location" : undefined} to={updatePath}>
-                  {english ? "Season update" : <span style={{ display: "inline-block", width: "4em" }}>版本更新</span>}
+                  {english ? "Season update" : "版本更新"}
                 </Link>
-                <div role="tablist" aria-label={t.showcaseTabsAria} className="ledger-bookmark-sections">
-                  <ShowcaseTab id="showcase-tab-memorial" to={archivePath("/showcase/memorial") + "#season-build"} selected={Boolean(memorial) && location.hash !== "#season-update"} label={english ? "Memorial Build" : "紀念 BD"} />
-                  <ShowcaseTab id="showcase-tab-recommended" to={archivePath("/showcase/recommended") + "#season-build"} selected={Boolean(recommended)} label={english ? "Recommended Build" : "推薦 BD"} />
+                <div role="tablist" aria-label={t.showcaseTabsAria}>
+                  <ShowcaseTab id="showcase-tab-memorial" to={archivePath("/showcase/memorial") + "#season-build"} selected={Boolean(memorial) && location.hash !== "#season-update"} label={english ? "Season Memorial" : "賽季紀念"} />
+                  <ShowcaseTab id="showcase-tab-recommended" to={archivePath("/showcase/recommended") + "#season-build"} selected={Boolean(recommended)} label={english ? "Build Recommendations" : "構築推薦"} />
                 </div>
-              </details>
-            ) : null}
+              </div>
+            </SeasonBookmarkSearch>
             <div className="ledger-bookmark-resize" role="separator" tabIndex={0}
               aria-label={english ? "Resize bookmarks" : "調整書籤寬度"} aria-orientation="vertical"
               aria-valuemin={180} aria-valuemax={480} aria-valuenow={bookmarkWidth}
@@ -177,11 +175,7 @@ function ShowcaseTab({
       aria-selected={selected}
       className="ledger-bookmark"
     >
-      {label.endsWith(" BD") ? (
-        <span style={{ display: "inline-flex", width: "4em", justifyContent: "space-between" }}>
-          <span>{label.slice(0, -3)}</span>{" "}<span>BD</span>
-        </span>
-      ) : label}
+      {label}
     </NavLink>
   );
 }
