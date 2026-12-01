@@ -17,7 +17,7 @@ export function SeasonBookmarkSearch({ availableSeasons = SHOWCASE_SEASONS, acti
     [snapshot.leagueEn, snapshot.leagueZh, snapshot.titleEn, snapshot.titleZh, version]
       .join(" ").toLowerCase().includes(query.trim().toLowerCase()));
   return <div className="section-bookmark-group">
-    <input type="search" aria-label={english ? "Search seasons" : "搜尋賽季"} placeholder="Search" className="season-bookmark-search"
+    <input type="search" aria-label={english ? "Search seasons" : "搜尋賽季"} placeholder="Search" className="bookmark-search"
       value={query} onChange={event => setQuery(event.target.value)} />
     {seasons.map(({ id, snapshot, version }) => {
       const isOpen = expanded[id] ?? (id === activeId);
@@ -72,7 +72,7 @@ export default function SectionBookmarks() {
     <nav id="section-bookmark-links" className="ledger-bookmarks" aria-label={english ? "Bookmarks" : "書籤"} hidden={!open}>
       <div className="ledger-bookmark-title">{english ? "Bookmarks" : "書籤"}</div>
       <div className="section-bookmark-group">
-        <label>{english ? "Search bookmarks" : "搜尋書籤"}<input type="search" value={query} onChange={event => setQuery(event.target.value)} /></label>
+        <input type="search" aria-label={english ? "Search bookmarks" : "搜尋書籤"} placeholder="Search" className="bookmark-search" value={query} onChange={event => setQuery(event.target.value)} />
         {matches.map(([to, label]) => <NavLink className="ledger-bookmark" end key={to + label} to={to}>{label}</NavLink>)}
         {!matches.length && <p>{english ? "No matching bookmark." : "找不到符合的書籤。"}</p>}
       </div>
