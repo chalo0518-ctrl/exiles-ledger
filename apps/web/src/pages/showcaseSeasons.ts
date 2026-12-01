@@ -14,6 +14,18 @@ export const SHOWCASE_SEASONS: readonly ShowcaseSeason[] = [
     snapshot: SEASON_BD_V1,
     updateImage: "https://cdn.mos.cms.futurecdn.net/P4uB2XdCnUnyvRC4k4GSDk.png",
   },
+  {
+    id: "release-1-0",
+    version: "1.0",
+    snapshot: {
+      id: "release-1-0",
+      titleZh: "1.0 賽季",
+      titleEn: "Season 1.0",
+      ninjaUrl: null,
+      memorial: null,
+      recommended: {},
+    },
+  },
 ];
 
 export function seasonHref(path: string, seasonId?: string | null) {

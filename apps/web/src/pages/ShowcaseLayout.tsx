@@ -119,7 +119,7 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
                 {seasons.length > 1 && <label className="ledger-season-filter">
                   <span>{english ? "Season" : "賽季"}</span>
                   <select value={active.id} onChange={(event) => navigate(seasonHref("/showcase", event.target.value))}>
-                    {seasons.map((entry) => <option key={entry.id} value={entry.id}>{seasonName(entry.snapshot)}</option>)}
+                    {seasons.map((entry) => <option key={entry.id} value={entry.id}>{entry.version === "1.0" ? seasonName(entry.snapshot) : seasonName(entry.snapshot) + " · " + entry.version}</option>)}
                   </select>
                 </label>}
               </div>
@@ -134,7 +134,7 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
           {inArchive && !showUpdate ? (
             <>
               <div className="ledger-archive" id="season-build-panel" role="tabpanel" aria-labelledby={recommended ? "showcase-tab-recommended" : "showcase-tab-memorial"}>
-                <Outlet />
+                {active.id === "release-1-0" ? <p>{english ? "No build has been recorded for Season 1.0 yet." : "1.0 賽季尚未記錄構築。"}</p> : <Outlet />}
               </div>
             </>
           ) : null}
