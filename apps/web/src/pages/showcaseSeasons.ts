@@ -1,3 +1,4 @@
+import releaseUpdateArt from "../assets/season-1-0-update.jpg";
 import { SEASON_BD_V1, type BdShowcase } from "@poe2-regex/data";
 
 export type ShowcaseSeason = {
@@ -17,6 +18,7 @@ export const SHOWCASE_SEASONS: readonly ShowcaseSeason[] = [
   {
     id: "release-1-0",
     version: "1.0",
+    updateImage: releaseUpdateArt,
     snapshot: {
       id: "release-1-0",
       titleZh: "1.0 賽季",
