@@ -1,5 +1,6 @@
+import aldurCard from "../assets/aldur-scene-hd.webp";
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { Link, NavLink, Outlet, useLocation, useMatch, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation, useMatch, useSearchParams } from "react-router-dom";
 import { type BdShowcase } from "@poe2-regex/data";
 import { useLocale } from "../i18n.tsx";
 import { SHOWCASE_SEASONS, seasonHref, type ShowcaseSeason } from "./showcaseSeasons.ts";
@@ -12,7 +13,6 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
   const { locale, t } = useLocale();
   const [bookmarksOpen, setBookmarksOpen] = useState(false);
   const [bookmarkWidth, setBookmarkWidth] = useState(270);
-  const navigate = useNavigate();
   const posterDialog = useRef<HTMLDialogElement>(null);
   const location = useLocation();
   useLayoutEffect(() => {
@@ -114,21 +114,20 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
           )}
           {!inArchive && (
             <section className="ledger-season-select" aria-label={english ? "Choose a season" : "選擇賽季"}>
-              <div className="ledger-season-controls">
-                <h1>{english ? "Choose a season" : "選擇賽季"}</h1>
-                {seasons.length > 1 && <label className="ledger-season-filter">
-                  <span>{english ? "Season" : "賽季"}</span>
-                  <select value={active.id} onChange={(event) => navigate(seasonHref("/showcase", event.target.value))}>
-                    {seasons.map((entry) => <option key={entry.id} value={entry.id}>{entry.version === "1.0" ? seasonName(entry.snapshot) : seasonName(entry.snapshot) + " · " + entry.version}</option>)}
-                  </select>
-                </label>}
+              <h1 className="text-2xl font-display text-gold">{english ? "Choose a season" : "選擇賽季"}</h1>
+              <div className="module-home">
+                {[...seasons].reverse().map(entry => {
+                  const art = entry.id === "release-1-0" ? entry.updateImage : aldurCard;
+                  return <Link key={entry.id} to={seasonHref("/showcase/memorial", entry.id) + "#season-update"}
+                    state={{ seasonEntry: true }} className="module-home-card ledger-season-card" data-art="canvas"
+                    style={{ "--module-art": "linear-gradient(90deg,#09090ed9,transparent 80%),url(" + art + ")" } as CSSProperties}>
+                    <div className="ledger-season-copy">
+                      <h2>{seasonName(entry.snapshot)} · {entry.version}</h2>
+                      <span className="ledger-season-enter">{english ? "Open season recap" : "進入賽季回顧"}</span>
+                    </div>
+                  </Link>;
+                })}
               </div>
-              <Link to={updatePath} state={{ seasonEntry: true }} className="ledger-season-card" data-art={active.id === "runes-of-aldur" ? "canvas" : undefined}>
-                <div className="ledger-season-copy">
-                  <h2>{seasonName(snapshot)}</h2>
-                  <span className="ledger-season-enter">{english ? "Open season recap" : "進入賽季回顧"}</span>
-                </div>
-              </Link>
             </section>
           )}
           {inArchive && !showUpdate ? (
