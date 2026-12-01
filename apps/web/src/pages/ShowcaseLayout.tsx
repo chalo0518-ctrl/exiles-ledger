@@ -1,4 +1,4 @@
-import aldurCard from "../assets/aldur-scene-hd.webp";
+import { SeasonBookmarkSearch } from "../components/SectionBookmarks.tsx";
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { Link, NavLink, Outlet, useLocation, useMatch, useSearchParams } from "react-router-dom";
 import { type BdShowcase } from "@poe2-regex/data";
@@ -11,7 +11,7 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
   seasonPreviewUrl?: string;
 }) {
   const { locale, t } = useLocale();
-  const [bookmarksOpen, setBookmarksOpen] = useState(false);
+  const [bookmarksOpen, setBookmarksOpen] = useState(true);
   const [bookmarkWidth, setBookmarkWidth] = useState(270);
   const posterDialog = useRef<HTMLDialogElement>(null);
   const location = useLocation();
@@ -64,6 +64,7 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
               <span>{english ? "Bookmarks" : "書籤"}</span>
             </div>
             <Link className="ledger-bookmark" to="/showcase" state={{ bookmark: true }}><span aria-hidden="true">⌂</span>{english ? "Season selection" : "賽季選擇"}</Link>
+            <SeasonBookmarkSearch />
             {inArchive ? (
               <details className="ledger-bookmark-folder" open>
                 <summary>{seasonName(snapshot)} · {active.version}</summary>
@@ -125,7 +126,7 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
               <h1 className="text-2xl font-display text-gold">{english ? "Choose a season" : "選擇賽季"}</h1>
               <div className="module-home">
                 {[...seasons].reverse().map(entry => {
-                  const art = entry.id === "release-1-0" ? entry.updateImage : aldurCard;
+                  const art = entry.updateImage;
                   return <Link key={entry.id} to={seasonHref("/showcase/memorial", entry.id) + "#season-update"}
                     state={{ seasonEntry: true }} className="module-home-card ledger-season-card" data-art="canvas"
                     style={{ "--module-art": "linear-gradient(90deg,#09090ed9,transparent 80%),url(" + art + ")" } as CSSProperties}>
