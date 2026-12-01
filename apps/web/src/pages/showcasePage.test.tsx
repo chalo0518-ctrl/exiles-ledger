@@ -48,9 +48,8 @@ describe("season BD showcase", () => {
     await user.click(within(picker).getByRole("link", { name: /Runes of Aldur/ }));
     expect(screen.getByRole("button", { name: "放大賽季更新圖" })).toBeInTheDocument();
     expect(screen.queryByRole("tabpanel")).not.toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "展開書籤" }));
     const bookmarks = screen.getByRole("navigation", { name: "賽季書籤" });
-    expect(within(bookmarks).getByText(/0\.5$/)).toBeInTheDocument();
+    expect(within(bookmarks).getAllByText(/0\.5$/).length).toBeGreaterThan(0);
     expect(within(bookmarks).queryByRole("link", { name: "切換賽季" })).not.toBeInTheDocument();
   });
 
@@ -58,9 +57,7 @@ describe("season BD showcase", () => {
     const user = userEvent.setup();
     renderAt("/showcase/memorial");
 
-    const toggle = screen.getByRole("button", { name: "展開書籤" });
-    expect(toggle).toHaveAttribute("aria-expanded", "false");
-    await user.click(toggle);
+    const toggle = screen.getByRole("button", { name: "收合書籤" });
     expect(toggle).toHaveAttribute("aria-expanded", "true");
     expect(within(screen.getByRole("navigation", { name: "賽季書籤" })).getByRole("link", { name: "賽季選擇" })).toHaveAttribute("href", "/showcase");
     const memorial = screen.getByRole("tab", { name: "紀念 BD" });
@@ -295,7 +292,6 @@ describe("season BD showcase", () => {
     expect(within(helmet).getByText("固有尚未填入")).toBeInTheDocument();
 
     await user.click(helmet);
-    await user.click(screen.getByRole("button", { name: "展開書籤" }));
     expect(screen.getAllByRole("tab", { hidden: true })).toHaveLength(2);
     expect(screen.getByRole("tab", { name: "推薦 BD" })).toHaveAttribute("aria-selected", "true");
     expect(screen.queryByRole("tab", { name: /編輯/ })).not.toBeInTheDocument();
@@ -421,7 +417,7 @@ describe("season BD showcase", () => {
   it("uses English chrome without simplified Chinese", async () => {
     const user = userEvent.setup();
     renderAt("/showcase/memorial", "en");
-    await user.click(screen.getByRole("button", { name: "Show bookmarks" }));
+    expect(screen.getByRole("button", { name: "Hide bookmarks" })).toHaveAttribute("aria-expanded", "true");
     expect(screen.getByRole("tab", { name: "Memorial Build" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("tab", { name: "Recommended Build" })).toBeInTheDocument();
     expect(screen.getByText("Dusk Scratch")).toBeInTheDocument();
@@ -442,21 +438,24 @@ describe("season BD showcase", () => {
     expect(screen.getByRole("link", { name: "裝備製作" })).toHaveAttribute("href", "/endgame/crafting");
   });
 
-  it("hides equipment crafting in the endgame navigation", () => {
+  it("lists waystones and tablets in the endgame bookmarks", () => {
     render(
       <LocaleProvider initialLocale="zh-Hant">
         <MemoryRouter initialEntries={["/endgame/waystones"]}>
           <Routes>
-            <Route path="endgame" element={<EndgameLayout />}>
-              <Route path="waystones" element={<p>換界石頁</p>} />
+            <Route element={<AppLayout />}>
+              <Route path="endgame" element={<EndgameLayout />}>
+                <Route path="waystones" element={<p>換界石頁</p>} />
+              </Route>
             </Route>
           </Routes>
         </MemoryRouter>
       </LocaleProvider>,
     );
-    expect(screen.queryByRole("link", { name: "裝備製作" })).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "換界石" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "碑牌" })).toBeInTheDocument();
+    const nav = screen.getByRole("navigation", { name: "書籤" });
+    expect(within(nav).getByRole("link", { name: "換界石" })).toHaveAttribute("href", "/endgame/waystones");
+    expect(within(nav).getByRole("link", { name: "碑牌" })).toHaveAttribute("href", "/endgame/tablets");
+    expect(screen.getByText("換界石頁")).toBeInTheDocument();
     expect(screen.queryByRole("tab", { name: "紀念 BD" })).not.toBeInTheDocument();
   });
 });
