@@ -134,7 +134,7 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
                         <span style={{ fontVariantCaps: "small-caps", textTransform: "none" }}>
                           {entry.id === "runes-of-aldur" ? "Runes of Aldur" : seasonName(entry.snapshot)}
                         </span>
-                        {" · "}<span className="text-base">{entry.version}</span>
+                        <span className="block text-base">{entry.version}</span>
                       </h2>
                       <span className="ledger-season-enter">{english ? "Open season recap" : "進入賽季回顧"}</span>
                     </div>
