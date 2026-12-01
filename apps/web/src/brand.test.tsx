@@ -83,7 +83,7 @@ describe("site brand", () => {
 
     renderBrand({});
 
-    expect(screen.getByRole("link", { name: BRAND_PHRASE })).toHaveAttribute("href", "/showcase");
+    expect(screen.getByRole("link", { name: BRAND_PHRASE })).toHaveAttribute("href", "/");
     expect(document.title).toBe(BRAND_PHRASE);
     expect(screen.getByRole("heading", { name: CHINESE_BRAND })).toBeInTheDocument();
   });
@@ -106,7 +106,7 @@ describe("site brand", () => {
     renderBrand({ baseUrl: "/exiles-ledger/preview/", path: "/endgame/crafting" });
 
     expect(document.title).toBe(PREVIEW_PHRASE);
-    expect(screen.getByRole("link", { name: PREVIEW_PHRASE })).toHaveAttribute("href", "/showcase");
+    expect(screen.getByRole("link", { name: PREVIEW_PHRASE })).toHaveAttribute("href", "/");
     expect(document.querySelector(".ledger-brand-preview")).toHaveTextContent(PREVIEW_SUFFIX);
     expect(screen.getByRole("heading", { name: CHINESE_BRAND })).toBeInTheDocument();
     expect(document.body.textContent).not.toContain(SIMPLIFIED_SUFFIX);
