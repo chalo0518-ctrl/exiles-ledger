@@ -83,7 +83,9 @@ describe("season BD showcase", () => {
 
     const toggle = screen.getByRole("button", { name: "收合書籤" });
     expect(toggle).toHaveAttribute("aria-expanded", "true");
-    expect(within(screen.getByRole("navigation", { name: "賽季書籤" })).getByRole("link", { name: "賽季選擇" })).toHaveAttribute("href", "/showcase");
+    const bookmarks = screen.getByRole("navigation", { name: "賽季書籤" });
+    expect(within(bookmarks).queryByRole("link", { name: "賽季選擇" })).not.toBeInTheDocument();
+    expect(within(bookmarks).getByRole("button", { name: /Runes of Aldur/ })).toHaveAttribute("aria-expanded", "true");
     const memorial = screen.getByRole("tab", { name: "賽季紀念" });
     const recommended = screen.getByRole("tab", { name: "構築推薦" });
     expect(screen.getAllByRole("tab", { hidden: true })).toHaveLength(2);

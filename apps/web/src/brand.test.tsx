@@ -112,7 +112,7 @@ describe("site brand", () => {
     expect(document.body.textContent).not.toContain(SIMPLIFIED_SUFFIX);
     expect(document.title).not.toContain("Preview");
 
-    await user.click(screen.getByRole("link", { name: "開荒／新手" }));
+    await user.click(screen.getByRole("link", { name: "開荒流程" }));
 
     expect(document.title).toBe(PREVIEW_PHRASE);
     expect(screen.getByRole("link", { name: PREVIEW_PHRASE })).toBeInTheDocument();
