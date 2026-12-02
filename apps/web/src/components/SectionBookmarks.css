@@ -1,6 +1,6 @@
 .section-layout { display: flex; align-items: flex-start; }
 .section-bookmarks {
-  --section-bookmarks-width: min(16rem, 34vw);
+  --section-bookmarks-width: min(var(--default-bookmarks-width), 34vw);
   position: sticky;
   top: 0;
   flex: none;

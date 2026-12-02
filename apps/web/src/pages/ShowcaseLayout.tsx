@@ -13,7 +13,7 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
 }) {
   const { locale, t } = useLocale();
   const [bookmarksOpen, setBookmarksOpen] = useState(true);
-  const [bookmarkWidth, setBookmarkWidth] = useState(270);
+  const [bookmarkWidth, setBookmarkWidth] = useState<number>();
   const posterDialog = useRef<HTMLDialogElement>(null);
   const location = useLocation();
   useLayoutEffect(() => {
@@ -53,7 +53,7 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
   return (
       <main className="ledger-page ledger-season ledger-ruins" data-in-archive={inArchive}>
         <div className="ledger-content ledger-season-layout" data-bookmarks-open={bookmarksOpen}
-          style={{ "--bookmarks-width": `${bookmarkWidth}px` } as CSSProperties}>
+          style={bookmarkWidth === undefined ? undefined : { "--bookmarks-width": `${bookmarkWidth}px` } as CSSProperties}>
           <button type="button" className="ledger-bookmarks-toggle" aria-expanded={bookmarksOpen}
             aria-controls="season-bookmarks" onClick={() => setBookmarksOpen((open) => !open)}>
             <span className="ledger-bookmark-arrow" aria-hidden="true" />
@@ -89,7 +89,7 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
               onKeyDown={(event) => {
                 if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
                 event.preventDefault();
-                resizeBookmarks(bookmarkWidth + (event.key === "ArrowRight" ? 16 : -16));
+                resizeBookmarks((bookmarkWidth ?? event.currentTarget.parentElement?.clientWidth ?? 256) + (event.key === "ArrowRight" ? 16 : -16));
               }}
             />
           </nav>
@@ -120,13 +120,13 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
           )}
           {!inArchive && (
             <section className="ledger-season-select" aria-label={english ? "Choose a season" : "選擇賽季"}>
-              <h1 className="text-2xl font-display text-gold">{english ? "Choose a season" : "選擇賽季"}</h1>
+              <h1 className="sr-only">{english ? "Choose a season" : "選擇賽季"}</h1>
               <div className="module-home">
                 {[...seasons].sort((a, b) => Number(b.version) - Number(a.version)).map(entry => {
                   const art = entry.updateImage;
                   return <Link key={entry.id} to={seasonHref("/showcase/memorial", entry.id) + "#season-update"}
                     state={{ seasonEntry: true }} className="module-home-card ledger-season-card" data-art="canvas"
-                    style={{ "--module-art": "linear-gradient(90deg,#08090df7 0%,#08090dd1 33%,#08090d33 78%),url(" + art + ")" } as CSSProperties}>
+                    style={{ "--module-art": "url(" + art + ")" } as CSSProperties}>
                     <div className="ledger-season-copy">
                       <h2>
                         <span style={{ fontVariantCaps: "small-caps", textTransform: "none" }}>

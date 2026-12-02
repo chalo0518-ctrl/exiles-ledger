@@ -17,7 +17,7 @@ const modules = [
 export default function HomePage() {
   const english = useLocale().locale === "en";
   return <main className="module-home" aria-label={english ? "Home" : "首頁"}>
-    {modules.map(module => <section className="module-home-card ledger-season-card" data-art="canvas" key={module.path} style={{ "--module-art": "linear-gradient(90deg,#080b0eef 0%,#080b0eb8 48%,#080b0e18 100%),url(" + module.art + ")" } as CSSProperties}>
+    {modules.map(module => <section className="module-home-card ledger-season-card" data-art="canvas" key={module.path} style={{ "--module-art": "url(" + module.art + ")" } as CSSProperties}>
       <div className="ledger-season-copy"><h2>{english ? module.en : module.zh}</h2>
 
       <NavLink className="ledger-season-enter" to={module.path}>{english ? "Open " + module.en : "進入" + module.zh}</NavLink></div>
