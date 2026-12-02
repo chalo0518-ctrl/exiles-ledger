@@ -43,3 +43,21 @@
   margin-inline-start: .7rem;
   border-inline-start: 1px solid #604a35;
 }
+
+.ledger-masthead .ledger-nav-centered { justify-content: center; }
+.ledger-nav-centered .ledger-brand { min-width: 0; text-align: center; }
+
+.home-bookmark-folder > .home-bookmark-scroll {
+  --bookmark-row-height: 2.75rem;
+  display: block;
+  max-block-size: calc(4 * var(--bookmark-row-height));
+  padding-block: 0;
+  overflow-y: auto;
+}
+.home-bookmark-scroll > .ledger-bookmark {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-block-size: var(--bookmark-row-height);
+  overflow-wrap: anywhere;
+}

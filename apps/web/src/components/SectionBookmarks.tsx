@@ -19,7 +19,7 @@ export function SeasonBookmarkSearch({ availableSeasons = SHOWCASE_SEASONS, acti
   return <div className="section-bookmark-group">
     <input type="search" aria-label={english ? "Search seasons" : "搜尋賽季"} placeholder="Search" className="bookmark-search"
       value={query} onChange={event => setQuery(event.target.value)} />
-    {seasons.map(({ id, snapshot, version }) => {
+    {seasons.map(({ id, version }) => {
       const isOpen = expanded[id] ?? (id === activeId);
       const memorialPath = seasonHref("/showcase/memorial", id);
       return <div key={id}>
@@ -27,7 +27,7 @@ export function SeasonBookmarkSearch({ availableSeasons = SHOWCASE_SEASONS, acti
           style={{ width: "100%", textAlign: "start" }}
           onClick={() => setExpanded(previous => ({ ...previous, [id]: !isOpen }))}>
           <span aria-hidden="true">{isOpen ? "▾" : "▸"}</span>{" "}
-          {snapshot.leagueEn || snapshot.titleEn} · {version}
+          {version}
         </button>
         {isOpen && (id === activeId ? children : (
           <div className="ledger-bookmark-sections">
@@ -71,18 +71,17 @@ export default function SectionBookmarks() {
   const homeGroups = [
     { label: entries[1][1], links: [...SHOWCASE_SEASONS]
       .sort((a, b) => Number(b.version) - Number(a.version))
-      .map(({ id, snapshot, version }) => [seasonHref("/showcase/memorial", id) + "#season-update", (snapshot.leagueEn || snapshot.titleEn) + " · " + version]),
-      overview: ["/showcase", english ? "All seasons" : "全部賽季"] },
+      .map(({ id, snapshot, version }) => [seasonHref("/showcase/memorial", id) + "#season-update", version, snapshot.leagueEn || snapshot.titleEn]) },
     { label: t.crafting, links: [["/endgame/crafting", t.crafting]] },
     { label: t.early, links: [["/early/chapters", t.earlyChapters], ["/early/tips", t.earlyTips], ["/early/vendor", t.earlyVendor], ["/early/gear", t.earlyGear]] },
     { label: t.endgame, links: [["/endgame/waystones", t.endgameWaystones], ["/endgame/tablets", t.endgameTablets]] },
   ];
   const search = query.trim().toLowerCase();
-  const visibleGroups = homeGroups.flatMap(({ label, links, overview }) => {
+  const visibleGroups = homeGroups.flatMap(({ label, links }) => {
     const matchingLinks = label.toLowerCase().includes(search)
       ? links
-      : links.filter(([, title]) => title.toLowerCase().includes(search));
-    return matchingLinks.length ? [{ label, links: matchingLinks, overview }] : [];
+      : links.filter(([, title, searchName]) => [title, searchName].some(value => value?.toLowerCase().includes(search)));
+    return matchingLinks.length ? [{ label, links: matchingLinks }] : [];
   });
   const homeLink = ([to, label]: string[]) =>
     <Link className="ledger-bookmark" key={to} to={to}>{label}</Link>;
@@ -97,16 +96,11 @@ export default function SectionBookmarks() {
         <input type="search" aria-label={english ? "Search bookmarks" : "搜尋書籤"} placeholder="Search" className="bookmark-search" value={query} onChange={event => setQuery(event.target.value)} />
         {home ? <>
           {matches.some(([to]) => to === "/") && <NavLink className="ledger-bookmark" end to="/">{entries[0][1]}</NavLink>}
-          {visibleGroups.map(({ label, links, overview }) => {
-            const more = [...links.slice(3), ...(overview ? [overview] : [])];
+          {visibleGroups.map(({ label, links }) => {
             return <details className="home-bookmark-folder" key={label + search} open={search ? true : undefined}>
               <summary className="ledger-bookmark">{label}</summary>
-              <div className="ledger-bookmark-sections">
-                {links.slice(0, 3).map(homeLink)}
-                {more.length > 0 && <details className="home-bookmark-folder">
-                  <summary className="ledger-bookmark" aria-label={english ? "More " + label : "更多" + label}>…</summary>
-                  {more.map(homeLink)}
-                </details>}
+              <div className="ledger-bookmark-sections home-bookmark-scroll">
+                {links.map(homeLink)}
               </div>
             </details>;
           })}

@@ -25,7 +25,7 @@ export default function AppLayout({
   return (
     <div className="ledger-app min-h-svh">
       <header className="ledger-masthead">
-        <div className="ledger-nav">
+        <div className="ledger-nav ledger-nav-centered">
           <Link to="/" className="ledger-brand">
             <img
               className="ledger-brand-logo"

@@ -43,8 +43,8 @@ describe("season BD showcase", () => {
     const user = userEvent.setup();
     renderAt("/showcase/memorial#season-update");
     const nav = screen.getByRole("navigation", { name: "賽季書籤" });
-    const current = within(nav).getByRole("button", { name: /Runes of Aldur/ });
-    const release = within(nav).getByRole("button", { name: /Conquerors of Wraeclast/ });
+    const current = within(nav).getByRole("button", { name: "0.5" });
+    const release = within(nav).getByRole("button", { name: "1.0" });
 
     expect(within(nav).getByRole("searchbox", { name: "搜尋賽季" })).toHaveAttribute("placeholder", "Search");
     expect(current).toHaveAttribute("aria-expanded", "true");
@@ -85,7 +85,7 @@ describe("season BD showcase", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "true");
     const bookmarks = screen.getByRole("navigation", { name: "賽季書籤" });
     expect(within(bookmarks).queryByRole("link", { name: "賽季選擇" })).not.toBeInTheDocument();
-    expect(within(bookmarks).getByRole("button", { name: /Runes of Aldur/ })).toHaveAttribute("aria-expanded", "true");
+    expect(within(bookmarks).getByRole("button", { name: "0.5" })).toHaveAttribute("aria-expanded", "true");
     const memorial = screen.getByRole("tab", { name: "賽季紀念" });
     const recommended = screen.getByRole("tab", { name: "構築推薦" });
     expect(screen.getAllByRole("tab", { hidden: true })).toHaveLength(2);
