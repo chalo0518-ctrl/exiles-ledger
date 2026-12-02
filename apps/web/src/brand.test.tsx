@@ -112,7 +112,8 @@ describe("site brand", () => {
     expect(document.body.textContent).not.toContain(SIMPLIFIED_SUFFIX);
     expect(document.title).not.toContain("Preview");
 
-    await user.click(screen.getByRole("link", { name: "開荒流程" }));
+    await user.click(screen.getByRole("button", { name: "開荒流程" }));
+    await user.click(screen.getByRole("link", { name: MESSAGES["zh-Hant"].earlyChapters }));
 
     expect(document.title).toBe(PREVIEW_PHRASE);
     expect(screen.getByRole("link", { name: PREVIEW_PHRASE })).toBeInTheDocument();
@@ -128,7 +129,7 @@ describe("site brand", () => {
 
 
     expect(document.title).not.toContain("Preview");
-    await user.click(screen.getByText("Campaign", { selector: "summary" }));
+    await user.click(screen.getByRole("button", { name: "Campaign" }));
     expect(screen.getByRole("link", { name: MESSAGES.en.earlyChapters })).toBeInTheDocument();
     expect(MESSAGES.en.homeTitle).toBe(ENGLISH_BRAND);
   });

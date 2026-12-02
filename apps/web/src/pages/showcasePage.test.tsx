@@ -480,8 +480,8 @@ describe("season BD showcase", () => {
       "/showcase/memorial?season=release-1-0#season-update",
     );
     const bookmarks = screen.getByRole("navigation", { name: "賽季書籤" });
-    expect(within(bookmarks).getAllByRole("button")).toHaveLength(3);
-    expect(within(bookmarks).queryByRole("link")).not.toBeInTheDocument();
+    expect(within(bookmarks).getByRole("button", { name: "1.0" })).toBeInTheDocument();
+    expect(within(bookmarks).getByRole("link", { name: "首頁" })).toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: "書籤" })).not.toBeInTheDocument();
   });
 

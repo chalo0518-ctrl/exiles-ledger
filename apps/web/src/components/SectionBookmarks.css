@@ -59,3 +59,7 @@
   min-block-size: var(--bookmark-row-height);
   overflow-wrap: anywhere;
 }
+
+.bookmark-folder-toggle { inline-size: 100%; text-align: start; }
+.home-bookmark-folder > .home-bookmark-scroll[hidden] { display: none; }
+.home-bookmark-scroll > .section-bookmark-group { margin-block: 0; }
