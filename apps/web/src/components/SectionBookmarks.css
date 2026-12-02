@@ -32,3 +32,14 @@
 .section-bookmark-group input { display: block; width: 100%; box-sizing: border-box; padding: .35rem; border: 1px solid #80623d; background: #100d0a; color: #f1d9ad; }
 .section-bookmark-group a[aria-current="page"] { background: #493425; color: #ffe5b7; }
 .bookmark-search::placeholder { color: #8c857b; text-align: start; opacity: 1; }
+
+.home-bookmark-folder > summary.ledger-bookmark {
+  display: list-item;
+  list-style-position: inside;
+  cursor: pointer;
+}
+.home-bookmark-folder > summary::marker { color: #e3c491; }
+.home-bookmark-folder > .ledger-bookmark-sections {
+  margin-inline-start: .7rem;
+  border-inline-start: 1px solid #604a35;
+}

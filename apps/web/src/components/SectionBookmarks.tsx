@@ -52,7 +52,7 @@ export default function SectionBookmarks() {
   const { locale, t } = useLocale();
   const english = locale === "en";
   const home = useMatch("/");
-  const [homeOpen, setHomeOpen] = useState(false);
+  const [homeOpen, setHomeOpen] = useState(true);
   const [sectionOpen, setSectionOpen] = useState(true);
   const open = home ? homeOpen : sectionOpen;
   const setOpen = home ? setHomeOpen : setSectionOpen;
@@ -68,6 +68,25 @@ export default function SectionBookmarks() {
   ];
   if (showcase) return null;
   const matches = entries.filter(([, label]) => label.toLowerCase().includes(query.trim().toLowerCase()));
+  const homeGroups = [
+    { label: entries[1][1], links: [...SHOWCASE_SEASONS]
+      .sort((a, b) => Number(b.version) - Number(a.version))
+      .map(({ id, snapshot, version }) => [seasonHref("/showcase/memorial", id) + "#season-update", (snapshot.leagueEn || snapshot.titleEn) + " · " + version]),
+      overview: ["/showcase", english ? "All seasons" : "全部賽季"] },
+    { label: t.crafting, links: [["/endgame/crafting", t.crafting]] },
+    { label: t.early, links: [["/early/chapters", t.earlyChapters], ["/early/tips", t.earlyTips], ["/early/vendor", t.earlyVendor], ["/early/gear", t.earlyGear]] },
+    { label: t.endgame, links: [["/endgame/waystones", t.endgameWaystones], ["/endgame/tablets", t.endgameTablets]] },
+  ];
+  const search = query.trim().toLowerCase();
+  const visibleGroups = homeGroups.flatMap(({ label, links, overview }) => {
+    const matchingLinks = label.toLowerCase().includes(search)
+      ? links
+      : links.filter(([, title]) => title.toLowerCase().includes(search));
+    return matchingLinks.length ? [{ label, links: matchingLinks, overview }] : [];
+  });
+  const homeLink = ([to, label]: string[]) =>
+    <Link className="ledger-bookmark" key={to} to={to}>{label}</Link>;
+
   return <aside className="section-bookmarks" data-open={open}>
     <button type="button" className="ledger-bookmarks-toggle" aria-label={english ? "Bookmarks" : "書籤"} aria-expanded={open} aria-controls="section-bookmark-links" onClick={() => setOpen(value => !value)}>
       <span className="ledger-bookmark-arrow" aria-hidden="true" />
@@ -76,8 +95,23 @@ export default function SectionBookmarks() {
       <div className="ledger-bookmark-title">{english ? "Bookmarks" : "書籤"}</div>
       <div className="section-bookmark-group">
         <input type="search" aria-label={english ? "Search bookmarks" : "搜尋書籤"} placeholder="Search" className="bookmark-search" value={query} onChange={event => setQuery(event.target.value)} />
-        {matches.map(([to, label]) => <NavLink className="ledger-bookmark" end key={to + label} to={to}>{label}</NavLink>)}
-        {!matches.length && <p>{english ? "No matching bookmark." : "找不到符合的書籤。"}</p>}
+        {home ? <>
+          {matches.some(([to]) => to === "/") && <NavLink className="ledger-bookmark" end to="/">{entries[0][1]}</NavLink>}
+          {visibleGroups.map(({ label, links, overview }) => {
+            const more = [...links.slice(3), ...(overview ? [overview] : [])];
+            return <details className="home-bookmark-folder" key={label + search} open={search ? true : undefined}>
+              <summary className="ledger-bookmark">{label}</summary>
+              <div className="ledger-bookmark-sections">
+                {links.slice(0, 3).map(homeLink)}
+                {more.length > 0 && <details className="home-bookmark-folder">
+                  <summary className="ledger-bookmark" aria-label={english ? "More " + label : "更多" + label}>…</summary>
+                  {more.map(homeLink)}
+                </details>}
+              </div>
+            </details>;
+          })}
+        </> : matches.map(([to, label]) => <NavLink className="ledger-bookmark" end key={to + label} to={to}>{label}</NavLink>)}
+        {!(home ? visibleGroups.length || matches.some(([to]) => to === "/") : matches.length) && <p>{english ? "No matching bookmark." : "找不到符合的書籤。"}</p>}
       </div>
     </nav>
   </aside>;

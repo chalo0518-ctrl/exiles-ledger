@@ -79,6 +79,7 @@ describe("site brand", () => {
     expect(MESSAGES["zh-Hant"].brand).toBe(CHINESE_BRAND);
     expect(MESSAGES["zh-Hant"].homeTitle).toBe(CHINESE_BRAND);
     expect(MESSAGES.en.brand).toBe(ENGLISH_BRAND);
+    expect(screen.getByText("Campaign", { selector: "summary" })).toBeInTheDocument();
     expect(MESSAGES.en.homeTitle).toBe(ENGLISH_BRAND);
 
     renderBrand({});
@@ -125,9 +126,10 @@ describe("site brand", () => {
 
     expect(document.title).toBe(PREVIEW_PHRASE);
     expect(screen.getByRole("link", { name: PREVIEW_PHRASE })).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Bookmarks" }));
-    expect(screen.getByRole("link", { name: "Campaign" })).toBeInTheDocument();
+
+
     expect(document.title).not.toContain("Preview");
+    expect(screen.getByText("Campaign", { selector: "summary" })).toBeInTheDocument();
     expect(MESSAGES.en.homeTitle).toBe(ENGLISH_BRAND);
   });
 
