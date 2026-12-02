@@ -1,3 +1,4 @@
+import "./ShowcasePicker.css";
 import { SeasonBookmarkSearch } from "../components/SectionBookmarks.tsx";
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { Link, Outlet, useLocation, useMatch, useSearchParams } from "react-router-dom";
@@ -125,13 +126,13 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
                   const art = entry.updateImage;
                   return <Link key={entry.id} to={seasonHref("/showcase/memorial", entry.id) + "#season-update"}
                     state={{ seasonEntry: true }} className="module-home-card ledger-season-card" data-art="canvas"
-                    style={{ "--module-art": "linear-gradient(90deg,#09090ed9,transparent 80%),url(" + art + ")" } as CSSProperties}>
+                    style={{ "--module-art": "linear-gradient(90deg,#08090df7 0%,#08090dd1 33%,#08090d33 78%),url(" + art + ")" } as CSSProperties}>
                     <div className="ledger-season-copy">
                       <h2>
                         <span style={{ fontVariantCaps: "small-caps", textTransform: "none" }}>
                           {entry.id === "runes-of-aldur" ? "Runes of Aldur" : seasonName(entry.snapshot)}
                         </span>
-                        <span className="block text-base">{entry.version}</span>
+                        <span className="ledger-season-version">{entry.version}</span>
                       </h2>
                       <span className="ledger-season-enter">{english ? "Open season recap" : "進入賽季回顧"}</span>
                     </div>
