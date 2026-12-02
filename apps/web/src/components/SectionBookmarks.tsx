@@ -51,7 +51,11 @@ export function SeasonBookmarkSearch({ availableSeasons = SHOWCASE_SEASONS, acti
 export default function SectionBookmarks() {
   const { locale, t } = useLocale();
   const english = locale === "en";
-  const [open, setOpen] = useState(true);
+  const home = useMatch("/");
+  const [homeOpen, setHomeOpen] = useState(false);
+  const [sectionOpen, setSectionOpen] = useState(true);
+  const open = home ? homeOpen : sectionOpen;
+  const setOpen = home ? setHomeOpen : setSectionOpen;
   const showcase = useMatch("/showcase/*");
   const early = useMatch("/early/*");
   const endgame = useMatch("/endgame/*");
