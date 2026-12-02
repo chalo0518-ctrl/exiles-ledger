@@ -115,9 +115,13 @@ describe("season BD showcase", () => {
     expect(slotLink(/副手/)).toHaveStyle({ gridRow: "2 / 6" });
     expect(slotLink(/鞋子/)).toHaveStyle({ gridRow: "6 / 8" });
     expect(slotLink(/生命藥劑/)).toHaveStyle({ gridRow: "8 / 10" });
-    expect(screen.getByText("5,511")).toBeInTheDocument();
+    expect(screen.getByText("5,356")).toBeInTheDocument();
+    expect(screen.getByText("374 / 1,498")).toBeInTheDocument();
     expect(screen.getByText("恐怖之柱")).toBeInTheDocument();
-    expect(screen.getByText("15,750.99")).toBeInTheDocument();
+    expect(screen.getByText("16K")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "武器組 II", exact: true }));
+    expect(screen.getByText("5,436")).toBeInTheDocument();
+    expect(screen.getByText("378 / 1,514")).toBeInTheDocument();
     expect(document.body.textContent).not.toContain("推荐");
     expect(document.body.textContent).not.toContain("鑽嵌");
     expect(document.body.textContent).not.toContain("装备");

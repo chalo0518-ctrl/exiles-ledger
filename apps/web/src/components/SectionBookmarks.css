@@ -44,8 +44,6 @@
   border-inline-start: 1px solid #604a35;
 }
 
-.ledger-masthead .ledger-nav-centered { justify-content: center; }
-.ledger-nav-centered .ledger-brand { min-width: 0; text-align: center; }
 
 .home-bookmark-folder > .home-bookmark-scroll {
   --bookmark-row-height: 2.75rem;
