@@ -45,6 +45,7 @@ function renderBrand({
           <Route element={<AppLayout baseUrl={baseUrl} />}>
             <Route index element={child ?? <PageTitle />} />
             <Route path="early" element={child ?? <PageTitle />} />
+            <Route path="early/chapters" element={child ?? <PageTitle />} />
             <Route path="endgame/crafting" element={child ?? <PageTitle />} />
           </Route>
         </Routes>
