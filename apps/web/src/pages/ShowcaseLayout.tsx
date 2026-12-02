@@ -1,5 +1,7 @@
+import "./ShowcasePicker.css";
+import { SeasonBookmarkSearch } from "../components/SectionBookmarks.tsx";
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { Link, NavLink, Outlet, useLocation, useMatch, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, Outlet, useLocation, useMatch, useSearchParams } from "react-router-dom";
 import { type BdShowcase } from "@poe2-regex/data";
 import { useLocale } from "../i18n.tsx";
 import { SHOWCASE_SEASONS, seasonHref, type ShowcaseSeason } from "./showcaseSeasons.ts";
@@ -10,9 +12,8 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
   seasonPreviewUrl?: string;
 }) {
   const { locale, t } = useLocale();
-  const [bookmarksOpen, setBookmarksOpen] = useState(false);
+  const [bookmarksOpen, setBookmarksOpen] = useState(true);
   const [bookmarkWidth, setBookmarkWidth] = useState(270);
-  const navigate = useNavigate();
   const posterDialog = useRef<HTMLDialogElement>(null);
   const location = useLocation();
   useLayoutEffect(() => {
@@ -50,32 +51,29 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
   const posterLabel = english ? `${seasonName(snapshot)} update overview` : `${seasonName(snapshot)} 更新總覽`;
 
   return (
-    <ShowcaseProvider key={active.id} snapshot={snapshot} storageKey={"exiles-ledger:recommendations:" + active.id + (override ? ":" + override.id : "")}>
       <main className="ledger-page ledger-season ledger-ruins" data-in-archive={inArchive}>
-        <div className="ledger-content ledger-season-layout" data-bookmarks-open={inArchive && bookmarksOpen}
+        <div className="ledger-content ledger-season-layout" data-bookmarks-open={bookmarksOpen}
           style={{ "--bookmarks-width": `${bookmarkWidth}px` } as CSSProperties}>
-          {inArchive ? <button type="button" className="ledger-bookmarks-toggle" aria-expanded={bookmarksOpen}
+          <button type="button" className="ledger-bookmarks-toggle" aria-expanded={bookmarksOpen}
             aria-controls="season-bookmarks" onClick={() => setBookmarksOpen((open) => !open)}>
             <span className="ledger-bookmark-arrow" aria-hidden="true" />
             <span className="sr-only">{english ? (bookmarksOpen ? "Hide bookmarks" : "Show bookmarks") : (bookmarksOpen ? "收合書籤" : "展開書籤")}</span>
-          </button> : null}
-          <nav id="season-bookmarks" hidden={!inArchive || !bookmarksOpen} className="ledger-bookmarks" aria-label={english ? "Season bookmarks" : "賽季書籤"}>
+          </button>
+          <nav id="season-bookmarks" hidden={!bookmarksOpen} className="ledger-bookmarks" aria-label={english ? "Season bookmarks" : "賽季書籤"}>
             <div className="ledger-bookmark-title">
               <span>{english ? "Bookmarks" : "書籤"}</span>
             </div>
-            <Link className="ledger-bookmark" to="/showcase" state={{ bookmark: true }}><span aria-hidden="true">⌂</span>{english ? "Season selection" : "賽季選擇"}</Link>
-            {inArchive ? (
-              <details className="ledger-bookmark-folder" open>
-                <summary>{seasonName(snapshot)} · {active.version}</summary>
+            <SeasonBookmarkSearch availableSeasons={seasons} activeId={inArchive ? active.id : undefined}>
+              <div className="ledger-bookmark-sections">
                 <Link className="ledger-bookmark ledger-bookmark-update" aria-current={location.hash === "#season-update" ? "location" : undefined} to={updatePath}>
-                  {english ? "Season update" : <span style={{ display: "inline-block", width: "4em" }}>版本更新</span>}
+                  {english ? "Season update" : "版本更新"}
                 </Link>
-                <div role="tablist" aria-label={t.showcaseTabsAria} className="ledger-bookmark-sections">
-                  <ShowcaseTab id="showcase-tab-memorial" to={archivePath("/showcase/memorial") + "#season-build"} selected={Boolean(memorial) && location.hash !== "#season-update"} label={english ? "Memorial Build" : "紀念 BD"} />
-                  <ShowcaseTab id="showcase-tab-recommended" to={archivePath("/showcase/recommended") + "#season-build"} selected={Boolean(recommended)} label={english ? "Recommended Build" : "推薦 BD"} />
+                <div role="tablist" aria-label={t.showcaseTabsAria}>
+                  <ShowcaseTab id="showcase-tab-memorial" to={archivePath("/showcase/memorial") + "#season-build"} selected={Boolean(memorial) && location.hash !== "#season-update"} label={english ? "Season Memorial" : "賽季紀念"} />
+                  <ShowcaseTab id="showcase-tab-recommended" to={archivePath("/showcase/recommended") + "#season-build"} selected={Boolean(recommended)} label={english ? "Build Recommendations" : "構築推薦"} />
                 </div>
-              </details>
-            ) : null}
+              </div>
+            </SeasonBookmarkSearch>
             <div className="ledger-bookmark-resize" role="separator" tabIndex={0}
               aria-label={english ? "Resize bookmarks" : "調整書籤寬度"} aria-orientation="vertical"
               aria-valuemin={180} aria-valuemax={480} aria-valuenow={bookmarkWidth}
@@ -110,38 +108,50 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
                   </dialog>
                 </figure>
               ) : <p>{english ? "Season poster unavailable." : "本季更新圖尚未提供。"}</p>}
+              {active.id === "release-1-0" && (
+                <div className="mt-4 space-y-2">
+                  <h2 className="text-xl text-gold">{english ? "Release highlights" : "發表重點"}</h2>
+                  <p>{english ? "Acts 5 and 6, Shadow and Duelist, four new ascendancies, and the Conquerors of Wraeclast league." : "第五、六章，暗影刺客與決鬥者，四個新昇華，以及 Conquerors of Wraeclast 聯盟。"}</p>
+                  <p>{english ? "New endgame storyline, 25+ endgame maps, 60 active skills, a reworked passive tree, and 110+ new or reworked uniques." : "新增終局劇情與 25 張以上終局地圖、60 個主動技能、重製天賦樹，以及 110 件以上新增或重製的傳奇裝備。"}</p>
+                  <a className="text-gold underline" href="https://pathofexile2.com/fullrelease">{english ? "Official release announcement" : "官方發表頁"}</a>
+                </div>
+              )}
             </section>
           )}
           {!inArchive && (
             <section className="ledger-season-select" aria-label={english ? "Choose a season" : "選擇賽季"}>
-              <div className="ledger-season-controls">
-                <h1>{english ? "Choose a season" : "選擇賽季"}</h1>
-                {seasons.length > 1 && <label className="ledger-season-filter">
-                  <span>{english ? "Season" : "賽季"}</span>
-                  <select value={active.id} onChange={(event) => navigate(seasonHref("/showcase", event.target.value))}>
-                    {seasons.map((entry) => <option key={entry.id} value={entry.id}>{seasonName(entry.snapshot)}</option>)}
-                  </select>
-                </label>}
+              <h1 className="text-2xl font-display text-gold">{english ? "Choose a season" : "選擇賽季"}</h1>
+              <div className="module-home">
+                {[...seasons].sort((a, b) => Number(b.version) - Number(a.version)).map(entry => {
+                  const art = entry.updateImage;
+                  return <Link key={entry.id} to={seasonHref("/showcase/memorial", entry.id) + "#season-update"}
+                    state={{ seasonEntry: true }} className="module-home-card ledger-season-card" data-art="canvas"
+                    style={{ "--module-art": "linear-gradient(90deg,#08090df7 0%,#08090dd1 33%,#08090d33 78%),url(" + art + ")" } as CSSProperties}>
+                    <div className="ledger-season-copy">
+                      <h2>
+                        <span style={{ fontVariantCaps: "small-caps", textTransform: "none" }}>
+                          {entry.id === "runes-of-aldur" ? "Runes of Aldur" : seasonName(entry.snapshot)}
+                        </span>
+                        <span className="ledger-season-version">{entry.version}</span>
+                      </h2>
+                      <span className="ledger-season-enter">{english ? "Open season recap" : "進入賽季回顧"}</span>
+                    </div>
+                  </Link>;
+                })}
               </div>
-              <Link to={updatePath} state={{ seasonEntry: true }} className="ledger-season-card" data-art={active.id === "runes-of-aldur" ? "canvas" : undefined}>
-                <div className="ledger-season-copy">
-                  <h2>{seasonName(snapshot)}</h2>
-                  <span className="ledger-season-enter">{english ? "Open season recap" : "進入賽季回顧"}</span>
-                </div>
-              </Link>
             </section>
           )}
           {inArchive && !showUpdate ? (
             <>
               <div className="ledger-archive" id="season-build-panel" role="tabpanel" aria-labelledby={recommended ? "showcase-tab-recommended" : "showcase-tab-memorial"}>
-                <Outlet />
+                {active.snapshot.memorial === null ? <p>{english ? "No build has been recorded for this season yet." : "本賽季尚未記錄構築。"}</p> : <ShowcaseProvider key={active.id} snapshot={snapshot} storageKey={"exiles-ledger:recommendations:" + active.id + (override ? ":" + override.id : "")}><Outlet /></ShowcaseProvider>}
               </div>
             </>
           ) : null}
           </div>
         </div>
       </main>
-    </ShowcaseProvider>
+
   );
 }
 
@@ -157,18 +167,15 @@ function ShowcaseTab({
   label: string;
 }) {
   return (
-    <NavLink
+    <Link
       id={id}
       to={to}
       role="tab"
       aria-selected={selected}
+      aria-current={selected ? "page" : undefined}
       className="ledger-bookmark"
     >
-      {label.endsWith(" BD") ? (
-        <span style={{ display: "inline-flex", width: "4em", justifyContent: "space-between" }}>
-          <span>{label.slice(0, -3)}</span>{" "}<span>BD</span>
-        </span>
-      ) : label}
-    </NavLink>
+      {label}
+    </Link>
   );
 }

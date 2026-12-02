@@ -1,0 +1,42 @@
+.ledger-season-main .ledger-season-select {
+  padding: clamp(.75rem, 2.5vw, 2rem);
+}
+
+.ledger-season-select .module-home {
+  gap: clamp(.75rem, 2vw, 1.5rem);
+  padding: clamp(.75rem, 2vw, 1.5rem) 0 0;
+}
+
+.ledger-season-select .ledger-season-card[data-art="canvas"] {
+  min-width: 0;
+  min-height: clamp(12rem, 24vw, 20rem);
+}
+
+.ledger-season-select .ledger-season-card[data-art="canvas"] .ledger-season-copy {
+  display: grid;
+  justify-items: start;
+  gap: .75rem;
+  min-width: 0;
+  margin: 0;
+  transform: none;
+}
+
+.ledger-season-select .ledger-season-card[data-art="canvas"] h2 {
+  font-size: clamp(1.35rem, 3.5vw, 2.75rem);
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+.ledger-season-version {
+  display: block;
+  margin-block-start: .4rem;
+  color: #dcc6a0;
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .06em;
+}
+
+.ledger-season-select .ledger-season-card:focus-visible {
+  outline: 2px solid #f1c585;
+  outline-offset: 3px;
+}

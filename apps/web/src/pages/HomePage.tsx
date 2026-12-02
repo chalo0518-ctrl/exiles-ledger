@@ -1,20 +1,26 @@
-import { Link } from "react-router-dom";
+import { type CSSProperties } from "react";
+import { NavLink } from "react-router-dom";
 import { useLocale } from "../i18n.tsx";
+import seasonArt from "../assets/home-recap.jpg";
+import forgeArt from "../assets/home-crafting.jpg";
+import campaignArt from "../assets/home-campaign.jpg";
+import endgameArt from "../assets/home-endgame.jpg";
+import "./ModuleHome.css";
+
+const modules = [
+  { path: "/showcase", zh: "賽季回顧", en: "Season Recap", art: seasonArt },
+  { path: "/endgame/crafting", zh: "裝備製作", en: "Crafting", art: forgeArt },
+  { path: "/early", zh: "開荒流程", en: "Campaign", art: campaignArt },
+  { path: "/endgame/waystones", zh: "終局玩法", en: "Endgame", art: endgameArt },
+];
 
 export default function HomePage() {
-  const { locale } = useLocale();
-  const english = locale === "en";
+  const english = useLocale().locale === "en";
+  return <main className="module-home" aria-label={english ? "Home" : "首頁"}>
+    {modules.map(module => <section className="module-home-card ledger-season-card" data-art="canvas" key={module.path} style={{ "--module-art": "linear-gradient(90deg,#080b0eef 0%,#080b0eb8 48%,#080b0e18 100%),url(" + module.art + ")" } as CSSProperties}>
+      <div className="ledger-season-copy"><h2>{english ? module.en : module.zh}</h2>
 
-  return (
-    <main className="ledger-home">
-      <div className="ledger-portals">
-        <Link to="/showcase" className="ledger-season-card ledger-home-season" data-art="canvas">
-          <div className="ledger-season-copy">
-            <h2>{english ? "Season Recap" : "賽季回顧"}</h2>
-            <span className="ledger-season-enter">{english ? "Choose a season" : "選擇賽季"}</span>
-          </div>
-        </Link>
-      </div>
-    </main>
-  );
+      <NavLink className="ledger-season-enter" to={module.path}>{english ? "Open " + module.en : "進入" + module.zh}</NavLink></div>
+    </section>)}
+  </main>;
 }
