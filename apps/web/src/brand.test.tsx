@@ -119,11 +119,13 @@ describe("site brand", () => {
     expect(screen.getByRole("heading", { name: CHINESE_BRAND })).toBeInTheDocument();
   });
 
-  it("keeps 測試版 on the bilingual header when the locale is English", () => {
+  it("keeps 測試版 on the bilingual header when the locale is English", async () => {
+    const user = userEvent.setup();
     renderBrand({ baseUrl: "/exiles-ledger/preview/", locale: "en" });
 
     expect(document.title).toBe(PREVIEW_PHRASE);
     expect(screen.getByRole("link", { name: PREVIEW_PHRASE })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Bookmarks" }));
     expect(screen.getByRole("link", { name: "Campaign" })).toBeInTheDocument();
     expect(document.title).not.toContain("Preview");
     expect(MESSAGES.en.homeTitle).toBe(ENGLISH_BRAND);
