@@ -2,10 +2,10 @@
 
 .module-home .module-home-card[data-art="canvas"] {
   inline-size: 100%;
-  max-inline-size: clamp(48rem, calc(112svh - 5.6rem), 76rem);
+  max-inline-size: clamp(48rem, calc(106svh - 5.6rem), 72rem);
   justify-self: center;
   min-inline-size: 0;
-  min-height: clamp(12rem, calc(50svh - 2.5rem), 34rem);
+  min-height: clamp(12rem, calc(47.5svh - 2.5rem), 34rem);
   overflow: hidden;
 }
 .module-home .module-home-card[data-art="canvas"]::before {
