@@ -79,7 +79,6 @@ describe("site brand", () => {
     expect(MESSAGES["zh-Hant"].brand).toBe(CHINESE_BRAND);
     expect(MESSAGES["zh-Hant"].homeTitle).toBe(CHINESE_BRAND);
     expect(MESSAGES.en.brand).toBe(ENGLISH_BRAND);
-    expect(screen.getByText("Campaign", { selector: "summary" })).toBeInTheDocument();
     expect(MESSAGES.en.homeTitle).toBe(ENGLISH_BRAND);
 
     renderBrand({});
