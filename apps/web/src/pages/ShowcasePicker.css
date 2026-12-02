@@ -7,11 +7,6 @@
   padding: clamp(.75rem, 2vw, 1.5rem) 0 0;
 }
 
-.ledger-season-select .ledger-season-card[data-art="canvas"] {
-  min-width: 0;
-  min-height: clamp(12rem, 24vw, 20rem);
-}
-
 .ledger-season-select .ledger-season-card[data-art="canvas"] .ledger-season-copy {
   display: grid;
   justify-items: start;

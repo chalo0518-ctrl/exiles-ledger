@@ -1,7 +1,11 @@
 .module-home { display: grid; gap: 1.2rem; padding: clamp(.8rem, 3vw, 2rem); }
 
 .module-home .module-home-card[data-art="canvas"] {
-  min-height: 12rem;
+  inline-size: 100%;
+  max-inline-size: 48rem;
+  justify-self: center;
+  min-inline-size: 0;
+  min-height: clamp(12rem, 24vw, 20rem);
   overflow: hidden;
 }
 .module-home .module-home-card[data-art="canvas"]::before {
