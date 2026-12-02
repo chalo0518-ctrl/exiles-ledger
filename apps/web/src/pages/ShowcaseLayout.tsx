@@ -1,6 +1,5 @@
 import "./ShowcasePicker.css";
-import { SeasonBookmarkSearch } from "../components/SectionBookmarks.tsx";
-import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useLayoutEffect, useRef, type CSSProperties } from "react";
 import { Link, Outlet, useLocation, useMatch, useSearchParams } from "react-router-dom";
 import { type BdShowcase } from "@poe2-regex/data";
 import { useLocale } from "../i18n.tsx";
@@ -11,9 +10,7 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
   snapshot?: BdShowcase;
   seasonPreviewUrl?: string;
 }) {
-  const { locale, t } = useLocale();
-  const [bookmarksOpen, setBookmarksOpen] = useState(true);
-  const [bookmarkWidth, setBookmarkWidth] = useState(270);
+  const { locale } = useLocale();
   const posterDialog = useRef<HTMLDialogElement>(null);
   const location = useLocation();
   useLayoutEffect(() => {
@@ -39,60 +36,15 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
   const active = selectedSeason ?? seasons[0];
   const { snapshot, updateImage } = active;
   const showUpdate = Boolean(archiveOverview && location.hash === "#season-update");
-  const resizeBookmarks = (width: number) => {
-    setBookmarkWidth(Math.max(180, Math.min(width, 480, window.innerWidth * 0.42)));
-  };
   const seasonName = (item: BdShowcase) => {
     const name = (english ? item.leagueEn : item.leagueZh) || item.leagueEn || item.titleEn;
     return name.replace(/\s*聯盟\s*$/u, "");
   };
-  const archivePath = (path: string) => seasonHref(path, active.id);
-  const updatePath = archivePath("/showcase/memorial") + "#season-update";
   const posterLabel = english ? `${seasonName(snapshot)} update overview` : `${seasonName(snapshot)} 更新總覽`;
 
   return (
       <main className="ledger-page ledger-season ledger-ruins" data-in-archive={inArchive}>
-        <div className="ledger-content ledger-season-layout" data-bookmarks-open={bookmarksOpen}
-          style={{ "--bookmarks-width": `${bookmarkWidth}px` } as CSSProperties}>
-          <button type="button" className="ledger-bookmarks-toggle" aria-expanded={bookmarksOpen}
-            aria-controls="season-bookmarks" onClick={() => setBookmarksOpen((open) => !open)}>
-            <span className="ledger-bookmark-arrow" aria-hidden="true" />
-            <span className="sr-only">{english ? (bookmarksOpen ? "Hide bookmarks" : "Show bookmarks") : (bookmarksOpen ? "收合書籤" : "展開書籤")}</span>
-          </button>
-          <nav id="season-bookmarks" hidden={!bookmarksOpen} className="ledger-bookmarks" aria-label={english ? "Season bookmarks" : "賽季書籤"}>
-            <div className="ledger-bookmark-title">
-              <span>{english ? "Bookmarks" : "書籤"}</span>
-            </div>
-            <SeasonBookmarkSearch availableSeasons={seasons} activeId={inArchive ? active.id : undefined}>
-              <div className="ledger-bookmark-sections">
-                <Link className="ledger-bookmark ledger-bookmark-update" aria-current={location.hash === "#season-update" ? "location" : undefined} to={updatePath}>
-                  {english ? "Season update" : "版本更新"}
-                </Link>
-                <div role="tablist" aria-label={t.showcaseTabsAria}>
-                  <ShowcaseTab id="showcase-tab-memorial" to={archivePath("/showcase/memorial") + "#season-build"} selected={Boolean(memorial) && location.hash !== "#season-update"} label={english ? "Season Memorial" : "賽季紀念"} />
-                  <ShowcaseTab id="showcase-tab-recommended" to={archivePath("/showcase/recommended") + "#season-build"} selected={Boolean(recommended)} label={english ? "Build Recommendations" : "構築推薦"} />
-                </div>
-              </div>
-            </SeasonBookmarkSearch>
-            <div className="ledger-bookmark-resize" role="separator" tabIndex={0}
-              aria-label={english ? "Resize bookmarks" : "調整書籤寬度"} aria-orientation="vertical"
-              aria-valuemin={180} aria-valuemax={480} aria-valuenow={bookmarkWidth}
-              onPointerDown={(event) => {
-                if (event.button !== 0) return;
-                event.currentTarget.setPointerCapture(event.pointerId);
-              }}
-              onPointerMove={(event) => {
-                if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
-                const panel = event.currentTarget.parentElement;
-                if (panel) resizeBookmarks(event.clientX - panel.getBoundingClientRect().left);
-              }}
-              onKeyDown={(event) => {
-                if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-                event.preventDefault();
-                resizeBookmarks(bookmarkWidth + (event.key === "ArrowRight" ? 16 : -16));
-              }}
-            />
-          </nav>
+        <div className="ledger-content ledger-season-layout">
           <div className="ledger-season-main">
           {showUpdate && (
             <section id="season-update-panel" aria-label={posterLabel}>
@@ -120,13 +72,13 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
           )}
           {!inArchive && (
             <section className="ledger-season-select" aria-label={english ? "Choose a season" : "選擇賽季"}>
-              <h1 className="text-2xl font-display text-gold">{english ? "Choose a season" : "選擇賽季"}</h1>
+              <h1 className="sr-only">{english ? "Choose a season" : "選擇賽季"}</h1>
               <div className="module-home">
                 {[...seasons].sort((a, b) => Number(b.version) - Number(a.version)).map(entry => {
                   const art = entry.updateImage;
                   return <Link key={entry.id} to={seasonHref("/showcase/memorial", entry.id) + "#season-update"}
                     state={{ seasonEntry: true }} className="module-home-card ledger-season-card" data-art="canvas"
-                    style={{ "--module-art": "linear-gradient(90deg,#08090df7 0%,#08090dd1 33%,#08090d33 78%),url(" + art + ")" } as CSSProperties}>
+                    style={{ "--module-art": "url(" + art + ")" } as CSSProperties}>
                     <div className="ledger-season-copy">
                       <h2>
                         <span style={{ fontVariantCaps: "small-caps", textTransform: "none" }}>
@@ -155,27 +107,3 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
   );
 }
 
-function ShowcaseTab({
-  id,
-  to,
-  selected,
-  label,
-}: {
-  id: string;
-  to: string;
-  selected: boolean;
-  label: string;
-}) {
-  return (
-    <Link
-      id={id}
-      to={to}
-      role="tab"
-      aria-selected={selected}
-      aria-current={selected ? "page" : undefined}
-      className="ledger-bookmark"
-    >
-      {label}
-    </Link>
-  );
-}

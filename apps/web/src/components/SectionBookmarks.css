@@ -1,6 +1,6 @@
 .section-layout { display: flex; align-items: flex-start; }
 .section-bookmarks {
-  --section-bookmarks-width: min(16rem, 34vw);
+  --section-bookmarks-width: min(var(--default-bookmarks-width), 34vw);
   position: sticky;
   top: 0;
   flex: none;
@@ -59,3 +59,7 @@
   min-block-size: var(--bookmark-row-height);
   overflow-wrap: anywhere;
 }
+
+.bookmark-folder-toggle { inline-size: 100%; text-align: start; }
+.home-bookmark-folder > .home-bookmark-scroll[hidden] { display: none; }
+.home-bookmark-scroll > .section-bookmark-group { margin-block: 0; }

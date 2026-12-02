@@ -18,13 +18,13 @@ import CraftingPage from "./CraftingPage.tsx";
 import EndgameLayout from "./EndgameLayout.tsx";
 import { showcaseRoute } from "./showcaseRoutes.tsx";
 
-function renderAt(path: string, locale: "zh-Hant" | "en" = "zh-Hant", snapshot?: BdShowcase) {
+function renderAt(path: string, locale: "zh-Hant" | "en" = "zh-Hant", snapshot?: BdShowcase, showHome = false) {
   return render(
     <LocaleProvider initialLocale={locale}>
       <MemoryRouter initialEntries={[path]}>
         <Routes>
           <Route element={<AppLayout />}>
-            <Route index element={<Navigate to="/showcase" replace />} />
+            <Route index element={showHome ? <main>Home</main> : <Navigate to="/showcase" replace />} />
             {showcaseRoute(snapshot)}
             <Route path="endgame/crafting" element={<CraftingPage />} />
           </Route>
@@ -39,6 +39,23 @@ function slotLink(name: RegExp) {
 }
 
 describe("season BD showcase", () => {
+  it("opens season subpages from home and keeps the shared bookmark tree", async () => {
+    const user = userEvent.setup();
+    renderAt("/", "zh-Hant", undefined, true);
+    const nav = screen.getByRole("navigation", { name: "書籤" });
+    await user.click(within(nav).getByRole("button", { name: "賽季回顧" }));
+    for (const version of ["1.0", "0.5", "0.4"]) {
+      const folder = within(nav).getByRole("button", { name: version });
+      await user.click(folder);
+      expect(within(folder.parentElement!).getAllByRole("link")).toHaveLength(3);
+    }
+    const folder = within(nav).getByRole("button", { name: "0.5" });
+    await user.click(within(folder.parentElement!).getByRole("link", { name: "版本更新" }));
+    expect(screen.getByRole("navigation", { name: "賽季書籤" })).toBe(nav);
+    expect(within(nav).getByRole("button", { name: "1.0" })).toHaveAttribute("aria-expanded", "true");
+    expect(within(nav).getByRole("button", { name: "裝備製作" })).toBeInTheDocument();
+  });
+
   it("toggles individual season bookmarks with a click", async () => {
     const user = userEvent.setup();
     renderAt("/showcase/memorial#season-update");
@@ -480,8 +497,8 @@ describe("season BD showcase", () => {
       "/showcase/memorial?season=release-1-0#season-update",
     );
     const bookmarks = screen.getByRole("navigation", { name: "賽季書籤" });
-    expect(within(bookmarks).getAllByRole("button")).toHaveLength(3);
-    expect(within(bookmarks).queryByRole("link")).not.toBeInTheDocument();
+    expect(within(bookmarks).getByRole("button", { name: "1.0" })).toBeInTheDocument();
+    expect(within(bookmarks).getByRole("link", { name: "首頁" })).toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: "書籤" })).not.toBeInTheDocument();
   });
 

@@ -212,10 +212,6 @@ describe("early subnav", () => {
     const links = within(nav).getAllByRole("link");
     expect(links.map((link) => link.textContent)).toEqual([
       "首頁",
-      "賽季回顧",
-      "裝備製作",
-      "開荒流程",
-      "終局玩法",
       "章節地圖",
       "開荒技巧",
       "商店裝備篩選",
@@ -223,10 +219,6 @@ describe("early subnav", () => {
     ]);
     expect(links.map((link) => link.getAttribute("href"))).toEqual([
       "/",
-      "/showcase",
-      "/endgame/crafting",
-      "/early",
-      "/endgame/waystones",
       "/early/chapters",
       "/early/tips",
       "/early/vendor",
