@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link, NavLink, useMatch } from "react-router-dom";
 import { useLocale } from "../i18n.tsx";
 import { SHOWCASE_SEASONS, seasonHref, type ShowcaseSeason } from "../pages/showcaseSeasons.ts";
@@ -13,6 +13,12 @@ export function SeasonBookmarkSearch({ availableSeasons = SHOWCASE_SEASONS, acti
   const [query, setQuery] = useState("");
   const english = locale === "en";
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  useEffect(() => {
+    if (!activeId) return;
+    setExpanded(previous => previous[activeId] === undefined
+      ? { ...previous, [activeId]: true }
+      : previous);
+  }, [activeId]);
   const seasons = [...availableSeasons].sort((a, b) => Number(b.version) - Number(a.version)).filter(({ snapshot, version }) =>
     [snapshot.leagueEn, snapshot.leagueZh, snapshot.titleEn, snapshot.titleZh, version]
       .join(" ").toLowerCase().includes(query.trim().toLowerCase()));

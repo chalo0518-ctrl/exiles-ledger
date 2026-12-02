@@ -63,6 +63,20 @@ describe("season BD showcase", () => {
     expect(current).toHaveAttribute("aria-expanded", "false");
   });
 
+  it.each(["版本更新", "賽季紀念", "構築推薦"])("keeps 1.0 expanded when opening 0.5 %s", async (label) => {
+    const user = userEvent.setup();
+    renderAt("/showcase/memorial?season=release-1-0#season-update");
+    const nav = within(screen.getByRole("navigation", { name: "賽季書籤" }));
+    const release = nav.getByRole("button", { name: "1.0" });
+    const previousSeason = nav.getByRole("button", { name: "0.5" });
+
+    expect(release).toHaveAttribute("aria-expanded", "true");
+    await user.click(previousSeason);
+    await user.click(within(previousSeason.parentElement!).getByRole("link", { name: label }));
+    expect(release).toHaveAttribute("aria-expanded", "true");
+    expect(previousSeason).toHaveAttribute("aria-expanded", "true");
+  });
+
   beforeEach(() => localStorage.clear());
   it("shows the season picker before the archive tabs", async () => {
     const user = userEvent.setup();
