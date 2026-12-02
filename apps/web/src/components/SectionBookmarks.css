@@ -1,10 +1,33 @@
 .section-layout { display: flex; align-items: flex-start; }
-.section-bookmarks { position: sticky; top: 0; flex: none; }
-.section-bookmarks[data-open="true"] { width: min(16rem, 34vw); }
-.section-bookmarks[data-open="true"] .ledger-bookmarks-toggle {
-  position: absolute;
-  inset-inline-start: 100%;
+.section-bookmarks {
+  --section-bookmarks-width: min(16rem, 34vw);
+  position: sticky;
+  top: 0;
+  flex: none;
 }
+
+.section-bookmarks[data-open="true"] {
+  width: var(--section-bookmarks-width);
+  height: 100dvh;
+}
+
+.section-bookmarks .ledger-bookmarks {
+  position: static;
+  box-sizing: border-box;
+  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.section-bookmarks .ledger-bookmarks-toggle {
+  position: fixed;
+  top: 50%;
+}
+
+.section-bookmarks[data-open="true"] .ledger-bookmarks-toggle {
+  inset-inline-start: var(--section-bookmarks-width);
+}
+
 .section-bookmark-group { display: grid; gap: .35rem; min-width: 0; margin-block: .5rem; }
 .section-bookmark-group input { display: block; width: 100%; box-sizing: border-box; padding: .35rem; border: 1px solid #80623d; background: #100d0a; color: #f1d9ad; }
 .section-bookmark-group a[aria-current="page"] { background: #493425; color: #ffe5b7; }
