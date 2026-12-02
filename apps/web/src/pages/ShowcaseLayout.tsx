@@ -76,7 +76,7 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
             </SeasonBookmarkSearch>
             <div className="ledger-bookmark-resize" role="separator" tabIndex={0}
               aria-label={english ? "Resize bookmarks" : "調整書籤寬度"} aria-orientation="vertical"
-              aria-valuemin={180} aria-valuemax={480} aria-valuenow={bookmarkWidth}
+              aria-valuemin={180} aria-valuemax={480} aria-valuenow={bookmarkWidth ?? 256}
               onPointerDown={(event) => {
                 if (event.button !== 0) return;
                 event.currentTarget.setPointerCapture(event.pointerId);
@@ -89,7 +89,7 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
               onKeyDown={(event) => {
                 if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
                 event.preventDefault();
-                resizeBookmarks((bookmarkWidth ?? event.currentTarget.parentElement?.clientWidth ?? 256) + (event.key === "ArrowRight" ? 16 : -16));
+                resizeBookmarks((bookmarkWidth ?? event.currentTarget.closest("nav")?.clientWidth ?? 256) + (event.key === "ArrowRight" ? 16 : -16));
               }}
             />
           </nav>
