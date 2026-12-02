@@ -119,7 +119,7 @@ describe("season BD showcase", () => {
     expect(screen.getByText("374 / 1,498")).toBeInTheDocument();
     expect(screen.getByText("恐怖之柱")).toBeInTheDocument();
     expect(screen.getByText("16K")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "武器組 II", exact: true }));
+    await user.click(screen.getAllByRole("button", { name: "II" })[0]);
     expect(screen.getByText("5,436")).toBeInTheDocument();
     expect(screen.getByText("378 / 1,514")).toBeInTheDocument();
     expect(document.body.textContent).not.toContain("推荐");
