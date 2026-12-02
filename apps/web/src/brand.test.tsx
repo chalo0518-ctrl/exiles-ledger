@@ -128,7 +128,8 @@ describe("site brand", () => {
 
 
     expect(document.title).not.toContain("Preview");
-    expect(screen.getByText("Campaign", { selector: "summary" })).toBeInTheDocument();
+    await user.click(screen.getByText("Campaign", { selector: "summary" }));
+    expect(screen.getByRole("link", { name: MESSAGES.en.earlyChapters })).toBeInTheDocument();
     expect(MESSAGES.en.homeTitle).toBe(ENGLISH_BRAND);
   });
 
