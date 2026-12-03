@@ -131,19 +131,48 @@ describe("placeStandingPreview", () => {
 });
 
 describe("pages workflow", () => {
-  it("builds the standing preview into preview/ after the official site", async () => {
+  it("builds the standing preview from this main checkout into preview/", async () => {
     const pages = await readFile(join(repoRoot, ".github/workflows/pages.yml"), "utf8");
-    assert.match(pages, /PAGES_BASE="\/\$\{GITHUB_REPOSITORY#\*\/\}\/preview\/"/);
+    const previewBaseBuild = 'PAGES_BASE="/${GITHUB_REPOSITORY#*/}/preview/" pnpm build';
+    const preserveOfficial = "mv apps/web/dist official-site";
+    const placeCommand = "place-standing-preview.mjs official-site apps/web/dist";
+    const restoreOfficial = "mv official-site apps/web/dist";
+
+    assert.equal(pages.match(/uses: actions\/checkout@v4/g)?.length, 1);
+    assert.doesNotMatch(pages, /preview\/site/);
+    assert.doesNotMatch(pages, /working-directory:\s*standing-preview/);
     assert.match(
       pages,
       /for route in showcase early early\/chapters endgame\/waystones endgame\/tablets endgame\/crafting; do\s+mkdir -p "\$route"\s+cp index\.html "\$route\/index\.html"/,
     );
-    assert.match(pages, /place-standing-preview\.mjs/);
-    const placeAt = pages.indexOf("place-standing-preview.mjs");
+    assert.match(pages, /name: Add preview module entry points\r?\n\s+working-directory: apps\/web\/dist/);
+    assert.ok(pages.includes('grep -F "base href=\\"/${repo}/\\"" apps/web/dist/index.html'));
+
+    const officialBuild = pages.slice(pages.indexOf("name: Build"), pages.indexOf("name: Keep production base"));
+    assert.match(officialBuild, /pnpm build/);
+    assert.match(officialBuild, /GITHUB_PAGES: "true"/);
+    assert.doesNotMatch(officialBuild, /PAGES_BASE/);
+
     const overlayAt = pages.indexOf("pages-site.sh overlay");
+    const baseCheckAt = pages.indexOf("name: Keep production base");
+    const moveAt = pages.indexOf(preserveOfficial);
+    const standingBuildAt = pages.indexOf(previewBaseBuild);
+    const entryAt = pages.indexOf("name: Add preview module entry points");
+    const placeAt = pages.indexOf(placeCommand);
+    const restoreAt = pages.indexOf(restoreOfficial);
     const publishAt = pages.indexOf("pages-site.sh publish");
-    const entryAt = pages.indexOf("Add preview module entry points");
-    assert.ok(overlayAt !== -1 && entryAt > overlayAt && placeAt > entryAt && placeAt < publishAt);
+    const uploadAt = pages.lastIndexOf("path: apps/web/dist");
+    assert.ok(baseCheckAt !== -1 && overlayAt > baseCheckAt, "check the official base before overlaying previews");
+    assert.ok(moveAt > overlayAt, "keep the official tree, including overlaid previews, before the second build");
+    assert.ok(standingBuildAt > moveAt, "the standing build is a second build of this checkout");
+    assert.ok(entryAt > standingBuildAt && placeAt > entryAt, "copy preview module entry points before placing the build");
+    assert.ok(restoreAt > placeAt && publishAt > restoreAt && uploadAt > restoreAt, "publish the combined tree");
+
+    const standing = pages.slice(pages.indexOf("name: Build standing preview from this checkout"), publishAt);
+    assert.match(standing, /pnpm build/);
+    assert.doesNotMatch(standing, /pnpm install/);
+    assert.doesNotMatch(standing, /actions\/checkout/);
+    assert.equal(standing.split(previewBaseBuild).length - 1, 1);
   });
 
   it("keeps pull request deploys from removing the standing preview", async () => {
