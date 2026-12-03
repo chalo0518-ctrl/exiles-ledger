@@ -735,6 +735,9 @@ header {
   letter-spacing: .12em;
   text-shadow: 0 2px 5px #000;
 }
+.ledger-brand-preview {
+  white-space: nowrap;
+}
 
 .ledger-ruins { --ledger-scene-tint: #282b2b; --ledger-portal-glow: #605545; }
 .ledger-forge { --ledger-scene-tint: #2c1917; --ledger-portal-glow: #734535; }
@@ -1299,8 +1302,8 @@ header {
 
 .ledger-season .ledger-season-layout {
   --archive-gutter: clamp(.9rem, 3vw, 2.5rem);
-  --bookmarks-width: 270px;
-  --bookmarks-column: min(var(--bookmarks-width), 42vw);
+  --bookmarks-width: var(--default-bookmarks-width);
+  --bookmarks-column: min(var(--bookmarks-width), 34vw);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
@@ -1891,3 +1894,5 @@ header {
   text-align: left;
   padding-left: .35em;
 }
+
+:root { --default-bookmarks-width: 16rem; }

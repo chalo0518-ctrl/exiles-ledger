@@ -5,6 +5,7 @@ import { MemoryRouter, Navigate, Route, Routes } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import { campaignChapters, shopModById } from "@poe2-regex/data";
 import { matchesItem } from "@poe2-regex/regex";
+import AppLayout from "../components/AppLayout.tsx";
 import ChaptersPage from "./ChaptersPage.tsx";
 import EarlyGearPage, { EarlyGearShieldsRedirect } from "./EarlyGearPage.tsx";
 import EarlyLayout from "./EarlyLayout.tsx";
@@ -191,28 +192,33 @@ describe("early subnav", () => {
   it("orders chapters, tips, vendor, and gear, and keeps /early on chapters", () => {
     render(
       <LocaleProvider initialLocale="zh-Hant">
-        <MemoryRouter initialEntries={["/early"]}>
+        <MemoryRouter initialEntries={["/early/chapters"]}>
           <Routes>
-            <Route path="/early" element={<EarlyLayout />}>
-              <Route index element={<Navigate to="chapters" replace />} />
-              <Route path="chapters" element={<p>chapters default</p>} />
-              <Route path="tips" element={<p>tips</p>} />
-              <Route path="vendor" element={<p>vendor</p>} />
-              <Route path="gear" element={<p>gear</p>} />
+            <Route element={<AppLayout />}>
+              <Route path="/early" element={<EarlyLayout />}>
+                <Route index element={<Navigate to="chapters" replace />} />
+                <Route path="chapters" element={<p>chapters default</p>} />
+                <Route path="tips" element={<p>tips</p>} />
+                <Route path="vendor" element={<p>vendor</p>} />
+                <Route path="gear" element={<p>gear</p>} />
+              </Route>
             </Route>
           </Routes>
         </MemoryRouter>
       </LocaleProvider>,
     );
 
-    const nav = screen.getByRole("navigation", { name: "子頁面" });
-    expect(within(nav).getAllByRole("link").map((link) => link.textContent)).toEqual([
+    const nav = screen.getByRole("navigation", { name: "書籤" });
+    const links = within(nav).getAllByRole("link");
+    expect(links.map((link) => link.textContent)).toEqual([
+      "首頁",
       "章節地圖",
       "開荒技巧",
       "商店裝備篩選",
       "裝備詞綴",
     ]);
-    expect(within(nav).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
+    expect(links.map((link) => link.getAttribute("href"))).toEqual([
+      "/",
       "/early/chapters",
       "/early/tips",
       "/early/vendor",

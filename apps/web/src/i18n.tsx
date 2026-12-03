@@ -279,8 +279,8 @@ type Messages = {
 const zhHant: Messages = {
   brand: "流放手札",
   navAria: "主模組",
-  early: "開荒／新手",
-  endgame: "終局",
+  early: "開荒流程",
+  endgame: "終局玩法",
   homeKicker: "PATH OF EXILE 2",
   homeTitle: "流放手札",
   homeLead:

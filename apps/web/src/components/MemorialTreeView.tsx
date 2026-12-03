@@ -39,7 +39,10 @@ export default function MemorialTreeView({ tree, title, showOverview = false }: 
   const [classic, setClassic] = useState(false);
   const embedded = showOverview ? snapshot.ascendancyTree : undefined;
   const exportTree = useRef<((bounds: { x: number; y: number; width: number; height: number }) => Promise<Blob>) | null>(null);
-  const [exportError, setExportError] = useState(false);
+  const imageDialog = useRef<HTMLDialogElement>(null);
+  const [imageOpen, setImageOpen] = useState(false);
+  const [imageUrl, setImageUrl] = useState("");
+  const [imageError, setImageError] = useState(false);
   const viewport = useRef<SVGSVGElement>(null);
   const [viewportAspect, setViewportAspect] = useState(0);
   const layer = useRef<SVGGElement>(null);
@@ -60,20 +63,6 @@ export default function MemorialTreeView({ tree, title, showOverview = false }: 
     return values.length ? [min, Math.max(...values) + 40 - min] : [0, 1];
   };
   const overview = { x: -1357, y: -1325, width: 2714, height: 2650 };
-  const imageDialog = useRef<HTMLDialogElement>(null);
-  const [imageUrl, setImageUrl] = useState("");
-  useEffect(() => () => { if (imageUrl) URL.revokeObjectURL(imageUrl); }, [imageUrl]);
-
-  async function openTreeImage() {
-    if (!exportTree.current) return;
-    setExportError(false);
-    try {
-      setImageUrl(URL.createObjectURL(await exportTree.current(overview)));
-      imageDialog.current?.showModal();
-    } catch {
-      setExportError(true);
-    }
-  }
   const portrait = { x: -1564.9, y: -790, width: 298.8, height: 297.9 };
   const insetScale = .72;
   const insetRadius = portrait.width * insetScale / 2;
@@ -146,26 +135,49 @@ export default function MemorialTreeView({ tree, title, showOverview = false }: 
     svg.addEventListener("wheel", zoom, { passive: false });
     return () => svg.removeEventListener("wheel", zoom);
   }, [scale, centerX, centerY, nodes.length, showOverview]);
+  useEffect(() => {
+    if (!imageOpen || !exportTree.current) return;
+    let cancelled = false;
+    let url = "";
+    exportTree.current({ x: -1357, y: -1325, width: 2714, height: 2650 }).then(blob => {
+      if (cancelled) return;
+      url = URL.createObjectURL(blob);
+      setImageUrl(url);
+    }).catch(() => {
+      if (!cancelled) setImageError(true);
+    });
+    return () => {
+      cancelled = true;
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [imageOpen]);
+
   return (
     <section className="memorial-tree" data-overview={showOverview} data-oracle={showOracle} aria-label={title}>
       <h3>{title}</h3>
+      {showOverview && <dialog ref={imageDialog} className="ledger-poster-dialog"
+        aria-label={english ? "Full passive tree image" : "完整天賦樹圖片"}
+        onClose={() => { setImageOpen(false); setImageUrl(""); setImageError(false); }}>
+        <form method="dialog"><button autoFocus>{english ? "Close image" : "關閉大圖"}</button></form>
+        {imageUrl ? <img src={imageUrl} alt={title} /> : <p role="status">
+          {imageError ? (english ? "Unable to generate the image." : "無法產生天賦樹圖片。")
+            : (english ? "Generating image…" : "正在產生天賦樹圖片…")}
+        </p>}
+      </dialog>}
       {!nodes.length ? <p>{english ? "Not recorded in this season snapshot." : "本季快照未記錄。"}</p> : (
         <>
           <div className="memorial-tree-controls">
             {showOverview && <button type="button" aria-pressed={classic} onClick={() => setClassic((active) => !active)} className="text-gold underline">
               {english ? (classic ? "Simplified lines" : "PoB2 icons") : (classic ? "簡潔線條" : "PoB2 圖示")}
             </button>}
-            {showOverview && <button type="button" onClick={openTreeImage}>{english ? "Preview full image" : "預覽全圖 PNG"}</button>}
+            {showOverview && <button type="button" onClick={() => {
+              imageDialog.current?.showModal();
+              setImageOpen(true);
+            }}>{english ? "Preview full image" : "預覽全圖"}</button>}
             <button aria-label={english ? "Zoom in" : "放大"} onClick={() => setScale((value) => Math.min(5, value * 1.25))}>＋</button>
             <button aria-label={english ? "Zoom out" : "縮小"} onClick={() => setScale((value) => Math.max(.2, value / 1.25))}>−</button>
             <button onClick={() => { setPosition({ x: 0, y: 0 }); setScale(1); setFitAll(true); }}>{english ? "Reset view" : "回到全圖"}</button>
           </div>
-          {showOverview && <dialog ref={imageDialog} className="ledger-poster-dialog" aria-label={english ? "Passive tree image" : "天賦樹圖片"}
-            >
-            <form method="dialog"><button autoFocus>{english ? "Close" : "關閉"}</button></form>
-            {imageUrl && <img src={imageUrl} alt={title} />}
-          </dialog>}
-          {exportError && <p role="status">{english ? "Unable to export the tree image." : "無法匯出天賦樹圖片。"}</p>}
           {showOverview && (
             <div className="memorial-tree-legend" aria-label={english ? "Tree legend" : "天賦圖例"}>
               <span style={{ color: "#e5bf74" }}>{english ? "Shared" : "共用"} · {sharedCount}</span>
