@@ -36,5 +36,5 @@
 }
 
 main.module-home .module-home-card[data-art="canvas"]::before {
-  background: var(--module-art) right center / cover no-repeat;
+  background-size: cover, cover;
 }
