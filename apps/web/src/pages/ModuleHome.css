@@ -42,7 +42,8 @@ main.module-home .module-home-card[data-art="canvas"]::before {
 }
 @media (min-width: 1024px) {
   main.module-home .module-home-card[data-art="canvas"]::before {
-    background-image: linear-gradient(90deg, #080b0e 0 29%, #080b0ec2 38%, #080b0e52 51%, transparent 62%), var(--module-art);
-    background-size: 100% 100%, auto 118%;
+    background-image: linear-gradient(90deg, #080b0e 0 27%, #080b0e99 36%, #080b0e33 48%, transparent 56%), var(--module-art);
+    background-size: 100% 100%, 73% auto;
+    background-position: center, right top;
   }
 }
