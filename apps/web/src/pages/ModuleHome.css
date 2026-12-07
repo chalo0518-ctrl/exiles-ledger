@@ -9,7 +9,15 @@
   overflow: hidden;
 }
 .module-home .module-home-card[data-art="canvas"]::before {
-  background: linear-gradient(90deg, #080b0e 0%, #080b0ef2 27%, transparent 61%) center / cover no-repeat, var(--module-art) right center / cover no-repeat;
+  background: linear-gradient(90deg,
+    #080b0ef5 0%,
+    #080b0ee8 17%,
+    #080b0ec9 28%,
+    #080b0e8c 40%,
+    #080b0e45 52%,
+    #080b0e13 64%,
+    #080b0e00 75%) center / cover no-repeat,
+    var(--module-art) right center / cover no-repeat;
   background-color: #080b0e;
 }
 .module-home .module-home-card[data-art="canvas"] .ledger-season-copy {
