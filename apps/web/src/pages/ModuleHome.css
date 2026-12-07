@@ -34,9 +34,3 @@
   padding-inline: .65em;
   font-size: clamp(.7rem, 1.1vw, 1.05rem);
 }
-
-main.module-home .module-home-card[data-art="canvas"] {
-  aspect-ratio: auto;
-  max-inline-size: none;
-  inline-size: min(100%, calc(50% + clamp(24rem, calc(53svh - 2.8rem), 36rem)));
-}
