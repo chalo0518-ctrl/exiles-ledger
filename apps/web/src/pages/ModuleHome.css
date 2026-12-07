@@ -40,3 +40,9 @@ main.module-home .module-home-card[data-art="canvas"]::before {
   background-size: 100% 100%, contain;
   background-position: center, right center;
 }
+@media (min-width: 1024px) {
+  main.module-home .module-home-card[data-art="canvas"]::before {
+    background-image: linear-gradient(90deg, #080b0e 0 29%, #080b0ec2 38%, #080b0e52 51%, transparent 62%), var(--module-art);
+    background-size: 100% 100%, auto 118%;
+  }
+}
