@@ -1,6 +1,6 @@
 {
   "source": "https://poe2db.tw/tw/ + /us/",
-  "generatedAt": "2026-09-21T08:13:25.774Z",
+  "generatedAt": "2026-12-07T17:39:17.700Z",
   "notes": "Frozen Chronicles ModifiersCalc scrape for campaign gear slots. Each armour attribute page is its own pool (not unioned — local 護甲/閃避/能量護盾 text differs). Jewellery and one-handed maces are single pages. 繁中 `/tw`, EN `/us`; RePoE match fallback only. Wands omitted (mixed damage-type families).",
   "harvestTags": [
     {
@@ -14920,10 +14920,10 @@
           ],
           "labelZh": "監督者之",
           "labelEn": "of the Taskmaster",
-          "textZh": "全部召喚物技能等級+1",
+          "textZh": "+1全部召喚物技能等級",
           "textEn": "+1 to Level of all Minion Skills",
           "match": "to Level of all Minion Skills",
-          "matchZh": "全部召喚物技能等級+1",
+          "matchZh": "全部召喚物技能等級",
           "kind": "numeric",
           "numeric": {
             "format": "plusFlat"
@@ -14933,7 +14933,7 @@
               "nameZh": "監督者之",
               "nameEn": "of the Taskmaster",
               "level": 5,
-              "textZh": "全部召喚物技能等級+1",
+              "textZh": "+1全部召喚物技能等級",
               "textEn": "+1 to Level of all Minion Skills",
               "dropChance": 500
             },
@@ -14941,7 +14941,7 @@
               "nameZh": "暴君之",
               "nameEn": "of the Despot",
               "level": 41,
-              "textZh": "全部召喚物技能等級+2",
+              "textZh": "+2全部召喚物技能等級",
               "textEn": "+2 to Level of all Minion Skills",
               "dropChance": 250
             }
@@ -16897,10 +16897,10 @@
           ],
           "labelZh": "監督者之",
           "labelEn": "of the Taskmaster",
-          "textZh": "全部召喚物技能等級+1",
+          "textZh": "+1全部召喚物技能等級",
           "textEn": "+1 to Level of all Minion Skills",
           "match": "to Level of all Minion Skills",
-          "matchZh": "全部召喚物技能等級+1",
+          "matchZh": "全部召喚物技能等級",
           "kind": "numeric",
           "numeric": {
             "format": "plusFlat"
@@ -16910,7 +16910,7 @@
               "nameZh": "監督者之",
               "nameEn": "of the Taskmaster",
               "level": 5,
-              "textZh": "全部召喚物技能等級+1",
+              "textZh": "+1全部召喚物技能等級",
               "textEn": "+1 to Level of all Minion Skills",
               "dropChance": 500
             },
@@ -16918,7 +16918,7 @@
               "nameZh": "暴君之",
               "nameEn": "of the Despot",
               "level": 41,
-              "textZh": "全部召喚物技能等級+2",
+              "textZh": "+2全部召喚物技能等級",
               "textEn": "+2 to Level of all Minion Skills",
               "dropChance": 250
             }
@@ -18845,10 +18845,10 @@
           ],
           "labelZh": "監督者之",
           "labelEn": "of the Taskmaster",
-          "textZh": "全部召喚物技能等級+1",
+          "textZh": "+1全部召喚物技能等級",
           "textEn": "+1 to Level of all Minion Skills",
           "match": "to Level of all Minion Skills",
-          "matchZh": "全部召喚物技能等級+1",
+          "matchZh": "全部召喚物技能等級",
           "kind": "numeric",
           "numeric": {
             "format": "plusFlat"
@@ -18858,7 +18858,7 @@
               "nameZh": "監督者之",
               "nameEn": "of the Taskmaster",
               "level": 5,
-              "textZh": "全部召喚物技能等級+1",
+              "textZh": "+1全部召喚物技能等級",
               "textEn": "+1 to Level of all Minion Skills",
               "dropChance": 500
             },
@@ -18866,7 +18866,7 @@
               "nameZh": "暴君之",
               "nameEn": "of the Despot",
               "level": 41,
-              "textZh": "全部召喚物技能等級+2",
+              "textZh": "+2全部召喚物技能等級",
               "textEn": "+2 to Level of all Minion Skills",
               "dropChance": 250
             }
@@ -21042,10 +21042,10 @@
           ],
           "labelZh": "監督者之",
           "labelEn": "of the Taskmaster",
-          "textZh": "全部召喚物技能等級+1",
+          "textZh": "+1全部召喚物技能等級",
           "textEn": "+1 to Level of all Minion Skills",
           "match": "to Level of all Minion Skills",
-          "matchZh": "全部召喚物技能等級+1",
+          "matchZh": "全部召喚物技能等級",
           "kind": "numeric",
           "numeric": {
             "format": "plusFlat"
@@ -21055,7 +21055,7 @@
               "nameZh": "監督者之",
               "nameEn": "of the Taskmaster",
               "level": 5,
-              "textZh": "全部召喚物技能等級+1",
+              "textZh": "+1全部召喚物技能等級",
               "textEn": "+1 to Level of all Minion Skills",
               "dropChance": 500
             },
@@ -21063,7 +21063,7 @@
               "nameZh": "暴君之",
               "nameEn": "of the Despot",
               "level": 41,
-              "textZh": "全部召喚物技能等級+2",
+              "textZh": "+2全部召喚物技能等級",
               "textEn": "+2 to Level of all Minion Skills",
               "dropChance": 250
             }
@@ -23167,10 +23167,10 @@
           ],
           "labelZh": "監督者之",
           "labelEn": "of the Taskmaster",
-          "textZh": "全部召喚物技能等級+1",
+          "textZh": "+1全部召喚物技能等級",
           "textEn": "+1 to Level of all Minion Skills",
           "match": "to Level of all Minion Skills",
-          "matchZh": "全部召喚物技能等級+1",
+          "matchZh": "全部召喚物技能等級",
           "kind": "numeric",
           "numeric": {
             "format": "plusFlat"
@@ -23180,7 +23180,7 @@
               "nameZh": "監督者之",
               "nameEn": "of the Taskmaster",
               "level": 5,
-              "textZh": "全部召喚物技能等級+1",
+              "textZh": "+1全部召喚物技能等級",
               "textEn": "+1 to Level of all Minion Skills",
               "dropChance": 500
             },
@@ -23188,7 +23188,7 @@
               "nameZh": "暴君之",
               "nameEn": "of the Despot",
               "level": 41,
-              "textZh": "全部召喚物技能等級+2",
+              "textZh": "+2全部召喚物技能等級",
               "textEn": "+2 to Level of all Minion Skills",
               "dropChance": 250
             }
@@ -25165,10 +25165,10 @@
           ],
           "labelZh": "監督者之",
           "labelEn": "of the Taskmaster",
-          "textZh": "全部召喚物技能等級+1",
+          "textZh": "+1全部召喚物技能等級",
           "textEn": "+1 to Level of all Minion Skills",
           "match": "to Level of all Minion Skills",
-          "matchZh": "全部召喚物技能等級+1",
+          "matchZh": "全部召喚物技能等級",
           "kind": "numeric",
           "numeric": {
             "format": "plusFlat"
@@ -25178,7 +25178,7 @@
               "nameZh": "監督者之",
               "nameEn": "of the Taskmaster",
               "level": 5,
-              "textZh": "全部召喚物技能等級+1",
+              "textZh": "+1全部召喚物技能等級",
               "textEn": "+1 to Level of all Minion Skills",
               "dropChance": 500
             },
@@ -25186,7 +25186,7 @@
               "nameZh": "暴君之",
               "nameEn": "of the Despot",
               "level": 41,
-              "textZh": "全部召喚物技能等級+2",
+              "textZh": "+2全部召喚物技能等級",
               "textEn": "+2 to Level of all Minion Skills",
               "dropChance": 250
             }
@@ -58926,10 +58926,10 @@
           ],
           "labelZh": "弓箭手之",
           "labelEn": "of the Archer",
-          "textZh": "全部投射物技能等級+1",
+          "textZh": "+1全部投射物技能等級",
           "textEn": "+1 to Level of all Projectile Skills",
           "match": "to Level of all Spell Skills",
-          "matchZh": "全部法術技能等級+1",
+          "matchZh": "全部法術技能等級",
           "kind": "numeric",
           "numeric": {
             "format": "plusFlat"
@@ -58939,7 +58939,7 @@
               "nameZh": "弓箭手之",
               "nameEn": "of the Archer",
               "level": 5,
-              "textZh": "全部投射物技能等級+1",
+              "textZh": "+1全部投射物技能等級",
               "textEn": "+1 to Level of all Projectile Skills",
               "dropChance": 500
             },
@@ -58947,7 +58947,7 @@
               "nameZh": "監督者之",
               "nameEn": "of the Archer",
               "level": 5,
-              "textZh": "全部召喚物技能等級+1",
+              "textZh": "+1全部召喚物技能等級",
               "textEn": "+1 to Level of all Projectile Skills",
               "dropChance": 500
             },
@@ -58963,7 +58963,7 @@
               "nameZh": "法師之",
               "nameEn": "of the Mage",
               "level": 10,
-              "textZh": "全部法術技能等級+1",
+              "textZh": "+1全部法術技能等級",
               "textEn": "+1 to Level of all Spell Skills",
               "dropChance": 500
             },
@@ -58979,7 +58979,7 @@
               "nameZh": "附魔者之",
               "nameEn": "of the Fletcher",
               "level": 41,
-              "textZh": "全部法術技能等級+2",
+              "textZh": "+2全部法術技能等級",
               "textEn": "+2 to Level of all Projectile Skills",
               "dropChance": 250
             },
@@ -58987,7 +58987,7 @@
               "nameZh": "製箭者之",
               "nameEn": "of the Fletcher",
               "level": 41,
-              "textZh": "全部投射物技能等級+2",
+              "textZh": "+2全部投射物技能等級",
               "textEn": "+2 to Level of all Projectile Skills",
               "dropChance": 250
             },
@@ -58995,7 +58995,7 @@
               "nameZh": "暴君之",
               "nameEn": "of the Fletcher",
               "level": 41,
-              "textZh": "全部召喚物技能等級+2",
+              "textZh": "+2全部召喚物技能等級",
               "textEn": "+2 to Level of all Projectile Skills",
               "dropChance": 250
             },
@@ -59003,7 +59003,7 @@
               "nameZh": "巫師之",
               "nameEn": "of the Sharpshooter",
               "level": 75,
-              "textZh": "全部法術技能等級+3",
+              "textZh": "+3全部法術技能等級",
               "textEn": "+3 to Level of all Projectile Skills",
               "dropChance": 100
             },
@@ -59011,7 +59011,7 @@
               "nameZh": "神射手之",
               "nameEn": "of the Sharpshooter",
               "level": 75,
-              "textZh": "全部投射物技能等級+3",
+              "textZh": "+3全部投射物技能等級",
               "textEn": "+3 to Level of all Projectile Skills",
               "dropChance": 100
             },
@@ -59019,7 +59019,7 @@
               "nameZh": "堅管者之",
               "nameEn": "of the Sharpshooter",
               "level": 75,
-              "textZh": "全部召喚物技能等級+3",
+              "textZh": "+3全部召喚物技能等級",
               "textEn": "+3 to Level of all Projectile Skills",
               "dropChance": 100
             },
@@ -63809,5 +63809,5 @@
       ]
     }
   },
-  "repoeVersion": "4.5.5.2"
+  "repoeVersion": "0.5.5.10"
 }

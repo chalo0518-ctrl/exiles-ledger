@@ -1,6 +1,6 @@
 {
   "source": "https://poe2db.tw/tw/ + /us/",
-  "generatedAt": "2026-09-18T02:33:14.515Z",
+  "generatedAt": "2026-12-07T17:39:24.000Z",
   "notes": "Each tablet kind is a separate ModsView scrape. UI must gate on kind; do not union-all then fake-filter. 繁中 `/tw`, EN `/us`; RePoE match fallback only.",
   "harvestTags": [
     {
@@ -242,6 +242,64 @@
   "byKind": {
     "breach": [
       {
+        "id": "tablet:breach|MapAdditionalExile|1",
+        "family": "MapAdditionalExile",
+        "generation": "prefix",
+        "tags": [],
+        "tagsZh": [],
+        "labelZh": "流亡的",
+        "labelEn": "Exiled",
+        "textZh": "地圖內含有1名額外盜賊流亡者",
+        "textEn": "Map is inhabited by 1 additional Rogue Exiles",
+        "match": "Map is inhabited by 1 additional Rogue Exiles",
+        "matchZh": "地圖內含有1名額外盜賊流亡者",
+        "kind": "flag",
+        "tiers": [
+          {
+            "nameZh": "流亡的",
+            "nameEn": "Exiled",
+            "level": 1,
+            "textZh": "地圖內含有1名額外盜賊流亡者",
+            "textEn": "Map is inhabited by 1 additional Rogue Exiles",
+            "dropChance": 1
+          }
+        ],
+        "minLevel": 1,
+        "maxLevel": 1,
+        "tierCount": 1,
+        "weight": 1,
+        "tabletKind": "breach"
+      },
+      {
+        "id": "tablet:breach|MapAdditionalAzmeriWisp|1",
+        "family": "MapAdditionalAzmeriWisp",
+        "generation": "prefix",
+        "tags": [],
+        "tagsZh": [],
+        "labelZh": "阿茲莫里的",
+        "labelEn": "Azmeri's",
+        "textZh": "地圖內含有1個額外阿茲莫里魂靈",
+        "textEn": "Map contains 1 additional Azmeri Spirits",
+        "match": "Map contains 1 additional Azmeri Spirits",
+        "matchZh": "地圖內含有1個額外阿茲莫里魂靈",
+        "kind": "flag",
+        "tiers": [
+          {
+            "nameZh": "阿茲莫里的",
+            "nameEn": "Azmeri's",
+            "level": 1,
+            "textZh": "地圖內含有1個額外阿茲莫里魂靈",
+            "textEn": "Map contains 1 additional Azmeri Spirits",
+            "dropChance": 1
+          }
+        ],
+        "minLevel": 1,
+        "maxLevel": 1,
+        "tierCount": 1,
+        "weight": 1,
+        "tabletKind": "breach"
+      },
+      {
         "id": "tablet:breach|MapAdditionalChests|1",
         "family": "MapAdditionalChests",
         "generation": "prefix",
@@ -318,18 +376,18 @@
         "tagsZh": [],
         "labelZh": "晶化的",
         "labelEn": "Crystallised",
-        "textZh": "地圖內含有額外的1個精髓 增加%地圖內找到的換界石數量",
-        "textEn": "Map contains 1 additional Essences % increased Quantity of Waystones found in Map",
-        "match": "Map contains 1 additional Essences % increased Quantity of Waystones found in Map",
-        "matchZh": "地圖內含有額外的1個精髓 增加%地圖內找到的換界石數量",
+        "textZh": "地圖內含有額外的1個精髓",
+        "textEn": "Map contains 1 additional Essences",
+        "match": "Map contains 1 additional Essences",
+        "matchZh": "地圖內含有額外的1個精髓",
         "kind": "flag",
         "tiers": [
           {
             "nameZh": "晶化的",
             "nameEn": "Crystallised",
             "level": 1,
-            "textZh": "地圖內含有額外的1個精髓 增加%地圖內找到的換界石數量",
-            "textEn": "Map contains 1 additional Essences % increased Quantity of Waystones found in Map",
+            "textZh": "地圖內含有額外的1個精髓",
+            "textEn": "Map contains 1 additional Essences",
             "dropChance": 1
           }
         ],
@@ -628,64 +686,6 @@
         "tabletKind": "breach"
       },
       {
-        "id": "tablet:breach|MapAdditionalExile|1",
-        "family": "MapAdditionalExile",
-        "generation": "prefix",
-        "tags": [],
-        "tagsZh": [],
-        "labelZh": "流亡的",
-        "labelEn": "Exiled",
-        "textZh": "增加%地圖內找到的換界石數量 地圖內含有1名額外盜賊流亡者",
-        "textEn": "% increased Quantity of Waystones found in Map Map is inhabited by 1 additional Rogue Exiles",
-        "match": "% increased Quantity of Waystones found in Map Map is inhabited by 1 additional Rogue Exiles",
-        "matchZh": "增加%地圖內找到的換界石數量 地圖內含有1名額外盜賊流亡者",
-        "kind": "flag",
-        "tiers": [
-          {
-            "nameZh": "流亡的",
-            "nameEn": "Exiled",
-            "level": 1,
-            "textZh": "增加%地圖內找到的換界石數量 地圖內含有1名額外盜賊流亡者",
-            "textEn": "% increased Quantity of Waystones found in Map Map is inhabited by 1 additional Rogue Exiles",
-            "dropChance": 1
-          }
-        ],
-        "minLevel": 1,
-        "maxLevel": 1,
-        "tierCount": 1,
-        "weight": 1,
-        "tabletKind": "breach"
-      },
-      {
-        "id": "tablet:breach|MapAdditionalAzmeriWisp|1",
-        "family": "MapAdditionalAzmeriWisp",
-        "generation": "prefix",
-        "tags": [],
-        "tagsZh": [],
-        "labelZh": "阿茲莫里的",
-        "labelEn": "Azmeri's",
-        "textZh": "增加%地圖內找到的換界石數量 地圖內含有1個額外阿茲莫里魂靈",
-        "textEn": "% increased Quantity of Waystones found in Map Map contains 1 additional Azmeri Spirits",
-        "match": "% increased Quantity of Waystones found in Map Map contains 1 additional Azmeri Spirits",
-        "matchZh": "增加%地圖內找到的換界石數量 地圖內含有1個額外阿茲莫里魂靈",
-        "kind": "flag",
-        "tiers": [
-          {
-            "nameZh": "阿茲莫里的",
-            "nameEn": "Azmeri's",
-            "level": 1,
-            "textZh": "增加%地圖內找到的換界石數量 地圖內含有1個額外阿茲莫里魂靈",
-            "textEn": "% increased Quantity of Waystones found in Map Map contains 1 additional Azmeri Spirits",
-            "dropChance": 1
-          }
-        ],
-        "minLevel": 1,
-        "maxLevel": 1,
-        "tierCount": 1,
-        "weight": 1,
-        "tabletKind": "breach"
-      },
-      {
         "id": "tablet:breach|BreachWombgiftLevelChance|2",
         "family": "BreachWombgiftLevelChance",
         "generation": "suffix",
@@ -719,6 +719,84 @@
         "maxLevel": 1,
         "tierCount": 1,
         "weight": 1,
+        "tabletKind": "breach"
+      },
+      {
+        "id": "tablet:breach|MapAdditionalStrongbox|2",
+        "family": "MapAdditionalStrongbox",
+        "generation": "suffix",
+        "tags": [],
+        "tagsZh": [],
+        "labelZh": "收藏家之",
+        "labelEn": "of the Antiquarian",
+        "textZh": "地圖內含有額外的1個保險箱",
+        "textEn": "Map contains 1 additional Strongboxes",
+        "match": "Map contains 1 additional Strongboxes",
+        "matchZh": "增加地圖內有含有保險箱的機率",
+        "kind": "flag",
+        "tiers": [
+          {
+            "nameZh": "收藏家之",
+            "nameEn": "of the Antiquarian",
+            "level": 1,
+            "textZh": "地圖內含有額外的1個保險箱",
+            "textEn": "Map contains 1 additional Strongboxes",
+            "dropChance": 1
+          },
+          {
+            "nameZh": "保險箱之",
+            "nameEn": "of the Antiquarian",
+            "level": 1,
+            "textZh": "增加(70—100)%地圖內有含有保險箱的機率",
+            "textEn": "Map contains 1 additional Strongboxes",
+            "dropChance": 1,
+            "statMin": 70,
+            "statMax": 100
+          }
+        ],
+        "minLevel": 1,
+        "maxLevel": 1,
+        "tierCount": 2,
+        "weight": 2,
+        "tabletKind": "breach"
+      },
+      {
+        "id": "tablet:breach|MapAdditionalShrine|2",
+        "family": "MapAdditionalShrine",
+        "generation": "suffix",
+        "tags": [],
+        "tagsZh": [],
+        "labelZh": "奉獻之",
+        "labelEn": "of the Devoted",
+        "textZh": "地圖內含有額外的1個神殿",
+        "textEn": "Map contains 1 additional Shrines",
+        "match": "Map contains 1 additional Shrines",
+        "matchZh": "增加地圖內含有神殿的機率",
+        "kind": "flag",
+        "tiers": [
+          {
+            "nameZh": "奉獻之",
+            "nameEn": "of the Devoted",
+            "level": 1,
+            "textZh": "地圖內含有額外的1個神殿",
+            "textEn": "Map contains 1 additional Shrines",
+            "dropChance": 1
+          },
+          {
+            "nameZh": "神殿之",
+            "nameEn": "of the Devoted",
+            "level": 1,
+            "textZh": "增加(70—100)%地圖內含有神殿的機率",
+            "textEn": "Map contains 1 additional Shrines",
+            "dropChance": 1,
+            "statMin": 70,
+            "statMax": 100
+          }
+        ],
+        "minLevel": 1,
+        "maxLevel": 1,
+        "tierCount": 2,
+        "weight": 2,
         "tabletKind": "breach"
       },
       {
@@ -791,84 +869,6 @@
         "maxLevel": 1,
         "tierCount": 1,
         "weight": 1,
-        "tabletKind": "breach"
-      },
-      {
-        "id": "tablet:breach|MapAdditionalStrongbox|2",
-        "family": "MapAdditionalStrongbox",
-        "generation": "suffix",
-        "tags": [],
-        "tagsZh": [],
-        "labelZh": "收藏家之",
-        "labelEn": "of the Antiquarian",
-        "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個保險箱",
-        "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-        "match": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-        "matchZh": "增加地圖內有含有保險箱的機率",
-        "kind": "flag",
-        "tiers": [
-          {
-            "nameZh": "收藏家之",
-            "nameEn": "of the Antiquarian",
-            "level": 1,
-            "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個保險箱",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-            "dropChance": 1
-          },
-          {
-            "nameZh": "保險箱之",
-            "nameEn": "of the Antiquarian",
-            "level": 1,
-            "textZh": "增加(70—100)%地圖內有含有保險箱的機率",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-            "dropChance": 1,
-            "statMin": 70,
-            "statMax": 100
-          }
-        ],
-        "minLevel": 1,
-        "maxLevel": 1,
-        "tierCount": 2,
-        "weight": 2,
-        "tabletKind": "breach"
-      },
-      {
-        "id": "tablet:breach|MapAdditionalShrine|2",
-        "family": "MapAdditionalShrine",
-        "generation": "suffix",
-        "tags": [],
-        "tagsZh": [],
-        "labelZh": "奉獻之",
-        "labelEn": "of the Devoted",
-        "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個神殿",
-        "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-        "match": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-        "matchZh": "增加地圖內含有神殿的機率",
-        "kind": "flag",
-        "tiers": [
-          {
-            "nameZh": "奉獻之",
-            "nameEn": "of the Devoted",
-            "level": 1,
-            "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個神殿",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-            "dropChance": 1
-          },
-          {
-            "nameZh": "神殿之",
-            "nameEn": "of the Devoted",
-            "level": 1,
-            "textZh": "增加(70—100)%地圖內含有神殿的機率",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-            "dropChance": 1,
-            "statMin": 70,
-            "statMax": 100
-          }
-        ],
-        "minLevel": 1,
-        "maxLevel": 1,
-        "tierCount": 2,
-        "weight": 2,
         "tabletKind": "breach"
       },
       {
@@ -1267,6 +1267,64 @@
     ],
     "expedition": [
       {
+        "id": "tablet:expedition|MapAdditionalExile|1",
+        "family": "MapAdditionalExile",
+        "generation": "prefix",
+        "tags": [],
+        "tagsZh": [],
+        "labelZh": "流亡的",
+        "labelEn": "Exiled",
+        "textZh": "地圖內含有1名額外盜賊流亡者",
+        "textEn": "Map is inhabited by 1 additional Rogue Exiles",
+        "match": "Map is inhabited by 1 additional Rogue Exiles",
+        "matchZh": "地圖內含有1名額外盜賊流亡者",
+        "kind": "flag",
+        "tiers": [
+          {
+            "nameZh": "流亡的",
+            "nameEn": "Exiled",
+            "level": 1,
+            "textZh": "地圖內含有1名額外盜賊流亡者",
+            "textEn": "Map is inhabited by 1 additional Rogue Exiles",
+            "dropChance": 1
+          }
+        ],
+        "minLevel": 1,
+        "maxLevel": 1,
+        "tierCount": 1,
+        "weight": 1,
+        "tabletKind": "expedition"
+      },
+      {
+        "id": "tablet:expedition|MapAdditionalAzmeriWisp|1",
+        "family": "MapAdditionalAzmeriWisp",
+        "generation": "prefix",
+        "tags": [],
+        "tagsZh": [],
+        "labelZh": "阿茲莫里的",
+        "labelEn": "Azmeri's",
+        "textZh": "地圖內含有1個額外阿茲莫里魂靈",
+        "textEn": "Map contains 1 additional Azmeri Spirits",
+        "match": "Map contains 1 additional Azmeri Spirits",
+        "matchZh": "地圖內含有1個額外阿茲莫里魂靈",
+        "kind": "flag",
+        "tiers": [
+          {
+            "nameZh": "阿茲莫里的",
+            "nameEn": "Azmeri's",
+            "level": 1,
+            "textZh": "地圖內含有1個額外阿茲莫里魂靈",
+            "textEn": "Map contains 1 additional Azmeri Spirits",
+            "dropChance": 1
+          }
+        ],
+        "minLevel": 1,
+        "maxLevel": 1,
+        "tierCount": 1,
+        "weight": 1,
+        "tabletKind": "expedition"
+      },
+      {
         "id": "tablet:expedition|MapAdditionalChests|1",
         "family": "MapAdditionalChests",
         "generation": "prefix",
@@ -1343,18 +1401,18 @@
         "tagsZh": [],
         "labelZh": "晶化的",
         "labelEn": "Crystallised",
-        "textZh": "地圖內含有額外的1個精髓 增加%地圖內找到的換界石數量",
-        "textEn": "Map contains 1 additional Essences % increased Quantity of Waystones found in Map",
-        "match": "Map contains 1 additional Essences % increased Quantity of Waystones found in Map",
-        "matchZh": "地圖內含有額外的1個精髓 增加%地圖內找到的換界石數量",
+        "textZh": "地圖內含有額外的1個精髓",
+        "textEn": "Map contains 1 additional Essences",
+        "match": "Map contains 1 additional Essences",
+        "matchZh": "地圖內含有額外的1個精髓",
         "kind": "flag",
         "tiers": [
           {
             "nameZh": "晶化的",
             "nameEn": "Crystallised",
             "level": 1,
-            "textZh": "地圖內含有額外的1個精髓 增加%地圖內找到的換界石數量",
-            "textEn": "Map contains 1 additional Essences % increased Quantity of Waystones found in Map",
+            "textZh": "地圖內含有額外的1個精髓",
+            "textEn": "Map contains 1 additional Essences",
             "dropChance": 1
           }
         ],
@@ -1653,91 +1711,33 @@
         "tabletKind": "expedition"
       },
       {
-        "id": "tablet:expedition|MapAdditionalExile|1",
-        "family": "MapAdditionalExile",
-        "generation": "prefix",
-        "tags": [],
-        "tagsZh": [],
-        "labelZh": "流亡的",
-        "labelEn": "Exiled",
-        "textZh": "增加%地圖內找到的換界石數量 地圖內含有1名額外盜賊流亡者",
-        "textEn": "% increased Quantity of Waystones found in Map Map is inhabited by 1 additional Rogue Exiles",
-        "match": "% increased Quantity of Waystones found in Map Map is inhabited by 1 additional Rogue Exiles",
-        "matchZh": "增加%地圖內找到的換界石數量 地圖內含有1名額外盜賊流亡者",
-        "kind": "flag",
-        "tiers": [
-          {
-            "nameZh": "流亡的",
-            "nameEn": "Exiled",
-            "level": 1,
-            "textZh": "增加%地圖內找到的換界石數量 地圖內含有1名額外盜賊流亡者",
-            "textEn": "% increased Quantity of Waystones found in Map Map is inhabited by 1 additional Rogue Exiles",
-            "dropChance": 1
-          }
-        ],
-        "minLevel": 1,
-        "maxLevel": 1,
-        "tierCount": 1,
-        "weight": 1,
-        "tabletKind": "expedition"
-      },
-      {
-        "id": "tablet:expedition|MapAdditionalAzmeriWisp|1",
-        "family": "MapAdditionalAzmeriWisp",
-        "generation": "prefix",
-        "tags": [],
-        "tagsZh": [],
-        "labelZh": "阿茲莫里的",
-        "labelEn": "Azmeri's",
-        "textZh": "增加%地圖內找到的換界石數量 地圖內含有1個額外阿茲莫里魂靈",
-        "textEn": "% increased Quantity of Waystones found in Map Map contains 1 additional Azmeri Spirits",
-        "match": "% increased Quantity of Waystones found in Map Map contains 1 additional Azmeri Spirits",
-        "matchZh": "增加%地圖內找到的換界石數量 地圖內含有1個額外阿茲莫里魂靈",
-        "kind": "flag",
-        "tiers": [
-          {
-            "nameZh": "阿茲莫里的",
-            "nameEn": "Azmeri's",
-            "level": 1,
-            "textZh": "增加%地圖內找到的換界石數量 地圖內含有1個額外阿茲莫里魂靈",
-            "textEn": "% increased Quantity of Waystones found in Map Map contains 1 additional Azmeri Spirits",
-            "dropChance": 1
-          }
-        ],
-        "minLevel": 1,
-        "maxLevel": 1,
-        "tierCount": 1,
-        "weight": 1,
-        "tabletKind": "expedition"
-      },
-      {
-        "id": "tablet:expedition|ExpeditionExplosionRadius|2",
-        "family": "ExpeditionExplosionRadius",
+        "id": "tablet:expedition|ExpeditionVaalRemnants|2",
+        "family": "ExpeditionVaalRemnants",
         "generation": "suffix",
         "tags": [],
         "tagsZh": [],
-        "labelZh": "拆除之",
-        "labelEn": "of the Demolition",
-        "textZh": "(5—10)% increased Expedition Explosive Area of Effect in Map",
-        "textEn": "(5—10)% increased Expedition Explosive Area of Effect in Map",
-        "match": "increased Expedition Explosive Area of Effect in Map",
-        "matchZh": "increased Expedition Explosive Area of Effect in Map",
+        "labelZh": "過去之",
+        "labelEn": "of the Past",
+        "textZh": "地圖中的探險含有(1—2)個瓦爾遺物",
+        "textEn": "Expeditions contain (1—2) Vaal Relics in Map",
+        "match": "Expeditions contain Vaal Relics in Map",
+        "matchZh": "地圖中的探險含有個瓦爾遺物",
         "kind": "numeric",
         "numeric": {
-          "format": "percentPrefix",
-          "suggestedMin": 5,
-          "suggestedMax": 10
+          "format": "bare",
+          "suggestedMin": 1,
+          "suggestedMax": 2
         },
         "tiers": [
           {
-            "nameZh": "拆除之",
-            "nameEn": "of the Demolition",
+            "nameZh": "過去之",
+            "nameEn": "of the Past",
             "level": 1,
-            "textZh": "(5—10)% increased Expedition Explosive Area of Effect in Map",
-            "textEn": "(5—10)% increased Expedition Explosive Area of Effect in Map",
+            "textZh": "地圖中的探險含有(1—2)個瓦爾遺物",
+            "textEn": "Expeditions contain (1—2) Vaal Relics in Map",
             "dropChance": 1,
-            "statMin": 5,
-            "statMax": 10
+            "statMin": 1,
+            "statMax": 2
           }
         ],
         "minLevel": 1,
@@ -1786,12 +1786,8 @@
         "id": "tablet:expedition|ExpeditionFrozenBosses|2",
         "family": "ExpeditionFrozenBosses",
         "generation": "suffix",
-        "tags": [
-          "cold"
-        ],
-        "tagsZh": [
-          "冰冷"
-        ],
+        "tags": [],
+        "tagsZh": [],
         "labelZh": "護存之",
         "labelEn": "of Preservation",
         "textZh": "地圖中的探險含有(1—2)個額外封存於冰霜中的頭目",
@@ -1931,6 +1927,84 @@
         "tabletKind": "expedition"
       },
       {
+        "id": "tablet:expedition|MapAdditionalStrongbox|2",
+        "family": "MapAdditionalStrongbox",
+        "generation": "suffix",
+        "tags": [],
+        "tagsZh": [],
+        "labelZh": "收藏家之",
+        "labelEn": "of the Antiquarian",
+        "textZh": "地圖內含有額外的1個保險箱",
+        "textEn": "Map contains 1 additional Strongboxes",
+        "match": "Map contains 1 additional Strongboxes",
+        "matchZh": "增加地圖內有含有保險箱的機率",
+        "kind": "flag",
+        "tiers": [
+          {
+            "nameZh": "收藏家之",
+            "nameEn": "of the Antiquarian",
+            "level": 1,
+            "textZh": "地圖內含有額外的1個保險箱",
+            "textEn": "Map contains 1 additional Strongboxes",
+            "dropChance": 1
+          },
+          {
+            "nameZh": "保險箱之",
+            "nameEn": "of the Antiquarian",
+            "level": 1,
+            "textZh": "增加(70—100)%地圖內有含有保險箱的機率",
+            "textEn": "Map contains 1 additional Strongboxes",
+            "dropChance": 1,
+            "statMin": 70,
+            "statMax": 100
+          }
+        ],
+        "minLevel": 1,
+        "maxLevel": 1,
+        "tierCount": 2,
+        "weight": 2,
+        "tabletKind": "expedition"
+      },
+      {
+        "id": "tablet:expedition|MapAdditionalShrine|2",
+        "family": "MapAdditionalShrine",
+        "generation": "suffix",
+        "tags": [],
+        "tagsZh": [],
+        "labelZh": "奉獻之",
+        "labelEn": "of the Devoted",
+        "textZh": "地圖內含有額外的1個神殿",
+        "textEn": "Map contains 1 additional Shrines",
+        "match": "Map contains 1 additional Shrines",
+        "matchZh": "增加地圖內含有神殿的機率",
+        "kind": "flag",
+        "tiers": [
+          {
+            "nameZh": "奉獻之",
+            "nameEn": "of the Devoted",
+            "level": 1,
+            "textZh": "地圖內含有額外的1個神殿",
+            "textEn": "Map contains 1 additional Shrines",
+            "dropChance": 1
+          },
+          {
+            "nameZh": "神殿之",
+            "nameEn": "of the Devoted",
+            "level": 1,
+            "textZh": "增加(70—100)%地圖內含有神殿的機率",
+            "textEn": "Map contains 1 additional Shrines",
+            "dropChance": 1,
+            "statMin": 70,
+            "statMax": 100
+          }
+        ],
+        "minLevel": 1,
+        "maxLevel": 1,
+        "tierCount": 2,
+        "weight": 2,
+        "tabletKind": "expedition"
+      },
+      {
         "id": "tablet:expedition|MapAdditionalModifier|2",
         "family": "MapAdditionalModifier",
         "generation": "suffix",
@@ -2036,84 +2110,6 @@
         "maxLevel": 1,
         "tierCount": 1,
         "weight": 1,
-        "tabletKind": "expedition"
-      },
-      {
-        "id": "tablet:expedition|MapAdditionalStrongbox|2",
-        "family": "MapAdditionalStrongbox",
-        "generation": "suffix",
-        "tags": [],
-        "tagsZh": [],
-        "labelZh": "收藏家之",
-        "labelEn": "of the Antiquarian",
-        "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個保險箱",
-        "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-        "match": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-        "matchZh": "增加地圖內有含有保險箱的機率",
-        "kind": "flag",
-        "tiers": [
-          {
-            "nameZh": "收藏家之",
-            "nameEn": "of the Antiquarian",
-            "level": 1,
-            "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個保險箱",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-            "dropChance": 1
-          },
-          {
-            "nameZh": "保險箱之",
-            "nameEn": "of the Antiquarian",
-            "level": 1,
-            "textZh": "增加(70—100)%地圖內有含有保險箱的機率",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-            "dropChance": 1,
-            "statMin": 70,
-            "statMax": 100
-          }
-        ],
-        "minLevel": 1,
-        "maxLevel": 1,
-        "tierCount": 2,
-        "weight": 2,
-        "tabletKind": "expedition"
-      },
-      {
-        "id": "tablet:expedition|MapAdditionalShrine|2",
-        "family": "MapAdditionalShrine",
-        "generation": "suffix",
-        "tags": [],
-        "tagsZh": [],
-        "labelZh": "奉獻之",
-        "labelEn": "of the Devoted",
-        "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個神殿",
-        "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-        "match": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-        "matchZh": "增加地圖內含有神殿的機率",
-        "kind": "flag",
-        "tiers": [
-          {
-            "nameZh": "奉獻之",
-            "nameEn": "of the Devoted",
-            "level": 1,
-            "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個神殿",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-            "dropChance": 1
-          },
-          {
-            "nameZh": "神殿之",
-            "nameEn": "of the Devoted",
-            "level": 1,
-            "textZh": "增加(70—100)%地圖內含有神殿的機率",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-            "dropChance": 1,
-            "statMin": 70,
-            "statMax": 100
-          }
-        ],
-        "minLevel": 1,
-        "maxLevel": 1,
-        "tierCount": 2,
-        "weight": 2,
         "tabletKind": "expedition"
       },
       {
@@ -2326,6 +2322,42 @@
         "tabletKind": "expedition"
       },
       {
+        "id": "tablet:expedition|ExpeditionExplosionRadius|2",
+        "family": "ExpeditionExplosionRadius",
+        "generation": "suffix",
+        "tags": [],
+        "tagsZh": [],
+        "labelZh": "拆除之",
+        "labelEn": "of the Demolition",
+        "textZh": "增加(5—10)%地圖中探險炸藥的範圍效果",
+        "textEn": "(5—10)% increased Expedition Explosive Area of Effect in Map",
+        "match": "increased Expedition Explosive Area of Effect in Map",
+        "matchZh": "增加地圖中探險炸藥的範圍效果",
+        "kind": "numeric",
+        "numeric": {
+          "format": "percentPrefix",
+          "suggestedMin": 5,
+          "suggestedMax": 10
+        },
+        "tiers": [
+          {
+            "nameZh": "拆除之",
+            "nameEn": "of the Demolition",
+            "level": 1,
+            "textZh": "增加(5—10)%地圖中探險炸藥的範圍效果",
+            "textEn": "(5—10)% increased Expedition Explosive Area of Effect in Map",
+            "dropChance": 1,
+            "statMin": 5,
+            "statMax": 10
+          }
+        ],
+        "minLevel": 1,
+        "maxLevel": 1,
+        "tierCount": 1,
+        "weight": 1,
+        "tabletKind": "expedition"
+      },
+      {
         "id": "tablet:expedition|MapAdditionalStoneCircle|2",
         "family": "MapAdditionalStoneCircle",
         "generation": "suffix",
@@ -2472,45 +2504,67 @@
         "tierCount": 1,
         "weight": 1,
         "tabletKind": "expedition"
-      },
+      }
+    ],
+    "delirium": [
       {
-        "id": "tablet:expedition|ExpeditionVaalRemnants|2",
-        "family": "ExpeditionVaalRemnants",
-        "generation": "suffix",
+        "id": "tablet:delirium|MapAdditionalExile|1",
+        "family": "MapAdditionalExile",
+        "generation": "prefix",
         "tags": [],
         "tagsZh": [],
-        "labelZh": "過去之",
-        "labelEn": "of the Past",
-        "textZh": "Expeditions contain (1—2) Vaal Relics in Map",
-        "textEn": "Expeditions contain (1—2) Vaal Relics in Map",
-        "match": "Expeditions contain Vaal Relics in Map",
-        "matchZh": "Expeditions contain Vaal Relics in Map",
-        "kind": "numeric",
-        "numeric": {
-          "format": "bare",
-          "suggestedMin": 1,
-          "suggestedMax": 2
-        },
+        "labelZh": "流亡的",
+        "labelEn": "Exiled",
+        "textZh": "地圖內含有1名額外盜賊流亡者",
+        "textEn": "Map is inhabited by 1 additional Rogue Exiles",
+        "match": "Map is inhabited by 1 additional Rogue Exiles",
+        "matchZh": "地圖內含有1名額外盜賊流亡者",
+        "kind": "flag",
         "tiers": [
           {
-            "nameZh": "過去之",
-            "nameEn": "of the Past",
+            "nameZh": "流亡的",
+            "nameEn": "Exiled",
             "level": 1,
-            "textZh": "Expeditions contain (1—2) Vaal Relics in Map",
-            "textEn": "Expeditions contain (1—2) Vaal Relics in Map",
-            "dropChance": 1,
-            "statMin": 1,
-            "statMax": 2
+            "textZh": "地圖內含有1名額外盜賊流亡者",
+            "textEn": "Map is inhabited by 1 additional Rogue Exiles",
+            "dropChance": 1
           }
         ],
         "minLevel": 1,
         "maxLevel": 1,
         "tierCount": 1,
         "weight": 1,
-        "tabletKind": "expedition"
-      }
-    ],
-    "delirium": [
+        "tabletKind": "delirium"
+      },
+      {
+        "id": "tablet:delirium|MapAdditionalAzmeriWisp|1",
+        "family": "MapAdditionalAzmeriWisp",
+        "generation": "prefix",
+        "tags": [],
+        "tagsZh": [],
+        "labelZh": "阿茲莫里的",
+        "labelEn": "Azmeri's",
+        "textZh": "地圖內含有1個額外阿茲莫里魂靈",
+        "textEn": "Map contains 1 additional Azmeri Spirits",
+        "match": "Map contains 1 additional Azmeri Spirits",
+        "matchZh": "地圖內含有1個額外阿茲莫里魂靈",
+        "kind": "flag",
+        "tiers": [
+          {
+            "nameZh": "阿茲莫里的",
+            "nameEn": "Azmeri's",
+            "level": 1,
+            "textZh": "地圖內含有1個額外阿茲莫里魂靈",
+            "textEn": "Map contains 1 additional Azmeri Spirits",
+            "dropChance": 1
+          }
+        ],
+        "minLevel": 1,
+        "maxLevel": 1,
+        "tierCount": 1,
+        "weight": 1,
+        "tabletKind": "delirium"
+      },
       {
         "id": "tablet:delirium|MapAdditionalChests|1",
         "family": "MapAdditionalChests",
@@ -2588,18 +2642,18 @@
         "tagsZh": [],
         "labelZh": "晶化的",
         "labelEn": "Crystallised",
-        "textZh": "地圖內含有額外的1個精髓 增加%地圖內找到的換界石數量",
-        "textEn": "Map contains 1 additional Essences % increased Quantity of Waystones found in Map",
-        "match": "Map contains 1 additional Essences % increased Quantity of Waystones found in Map",
-        "matchZh": "地圖內含有額外的1個精髓 增加%地圖內找到的換界石數量",
+        "textZh": "地圖內含有額外的1個精髓",
+        "textEn": "Map contains 1 additional Essences",
+        "match": "Map contains 1 additional Essences",
+        "matchZh": "地圖內含有額外的1個精髓",
         "kind": "flag",
         "tiers": [
           {
             "nameZh": "晶化的",
             "nameEn": "Crystallised",
             "level": 1,
-            "textZh": "地圖內含有額外的1個精髓 增加%地圖內找到的換界石數量",
-            "textEn": "Map contains 1 additional Essences % increased Quantity of Waystones found in Map",
+            "textZh": "地圖內含有額外的1個精髓",
+            "textEn": "Map contains 1 additional Essences",
             "dropChance": 1
           }
         ],
@@ -2898,64 +2952,6 @@
         "tabletKind": "delirium"
       },
       {
-        "id": "tablet:delirium|MapAdditionalExile|1",
-        "family": "MapAdditionalExile",
-        "generation": "prefix",
-        "tags": [],
-        "tagsZh": [],
-        "labelZh": "流亡的",
-        "labelEn": "Exiled",
-        "textZh": "增加%地圖內找到的換界石數量 地圖內含有1名額外盜賊流亡者",
-        "textEn": "% increased Quantity of Waystones found in Map Map is inhabited by 1 additional Rogue Exiles",
-        "match": "% increased Quantity of Waystones found in Map Map is inhabited by 1 additional Rogue Exiles",
-        "matchZh": "增加%地圖內找到的換界石數量 地圖內含有1名額外盜賊流亡者",
-        "kind": "flag",
-        "tiers": [
-          {
-            "nameZh": "流亡的",
-            "nameEn": "Exiled",
-            "level": 1,
-            "textZh": "增加%地圖內找到的換界石數量 地圖內含有1名額外盜賊流亡者",
-            "textEn": "% increased Quantity of Waystones found in Map Map is inhabited by 1 additional Rogue Exiles",
-            "dropChance": 1
-          }
-        ],
-        "minLevel": 1,
-        "maxLevel": 1,
-        "tierCount": 1,
-        "weight": 1,
-        "tabletKind": "delirium"
-      },
-      {
-        "id": "tablet:delirium|MapAdditionalAzmeriWisp|1",
-        "family": "MapAdditionalAzmeriWisp",
-        "generation": "prefix",
-        "tags": [],
-        "tagsZh": [],
-        "labelZh": "阿茲莫里的",
-        "labelEn": "Azmeri's",
-        "textZh": "增加%地圖內找到的換界石數量 地圖內含有1個額外阿茲莫里魂靈",
-        "textEn": "% increased Quantity of Waystones found in Map Map contains 1 additional Azmeri Spirits",
-        "match": "% increased Quantity of Waystones found in Map Map contains 1 additional Azmeri Spirits",
-        "matchZh": "增加%地圖內找到的換界石數量 地圖內含有1個額外阿茲莫里魂靈",
-        "kind": "flag",
-        "tiers": [
-          {
-            "nameZh": "阿茲莫里的",
-            "nameEn": "Azmeri's",
-            "level": 1,
-            "textZh": "增加%地圖內找到的換界石數量 地圖內含有1個額外阿茲莫里魂靈",
-            "textEn": "% increased Quantity of Waystones found in Map Map contains 1 additional Azmeri Spirits",
-            "dropChance": 1
-          }
-        ],
-        "minLevel": 1,
-        "maxLevel": 1,
-        "tierCount": 1,
-        "weight": 1,
-        "tabletKind": "delirium"
-      },
-      {
         "id": "tablet:delirium|DeliriumAdditionalShardsChance|2",
         "family": "DeliriumAdditionalShardsChance",
         "generation": "suffix",
@@ -3061,6 +3057,84 @@
         "maxLevel": 1,
         "tierCount": 1,
         "weight": 1,
+        "tabletKind": "delirium"
+      },
+      {
+        "id": "tablet:delirium|MapAdditionalStrongbox|2",
+        "family": "MapAdditionalStrongbox",
+        "generation": "suffix",
+        "tags": [],
+        "tagsZh": [],
+        "labelZh": "收藏家之",
+        "labelEn": "of the Antiquarian",
+        "textZh": "地圖內含有額外的1個保險箱",
+        "textEn": "Map contains 1 additional Strongboxes",
+        "match": "Map contains 1 additional Strongboxes",
+        "matchZh": "增加地圖內有含有保險箱的機率",
+        "kind": "flag",
+        "tiers": [
+          {
+            "nameZh": "收藏家之",
+            "nameEn": "of the Antiquarian",
+            "level": 1,
+            "textZh": "地圖內含有額外的1個保險箱",
+            "textEn": "Map contains 1 additional Strongboxes",
+            "dropChance": 1
+          },
+          {
+            "nameZh": "保險箱之",
+            "nameEn": "of the Antiquarian",
+            "level": 1,
+            "textZh": "增加(70—100)%地圖內有含有保險箱的機率",
+            "textEn": "Map contains 1 additional Strongboxes",
+            "dropChance": 1,
+            "statMin": 70,
+            "statMax": 100
+          }
+        ],
+        "minLevel": 1,
+        "maxLevel": 1,
+        "tierCount": 2,
+        "weight": 2,
+        "tabletKind": "delirium"
+      },
+      {
+        "id": "tablet:delirium|MapAdditionalShrine|2",
+        "family": "MapAdditionalShrine",
+        "generation": "suffix",
+        "tags": [],
+        "tagsZh": [],
+        "labelZh": "奉獻之",
+        "labelEn": "of the Devoted",
+        "textZh": "地圖內含有額外的1個神殿",
+        "textEn": "Map contains 1 additional Shrines",
+        "match": "Map contains 1 additional Shrines",
+        "matchZh": "增加地圖內含有神殿的機率",
+        "kind": "flag",
+        "tiers": [
+          {
+            "nameZh": "奉獻之",
+            "nameEn": "of the Devoted",
+            "level": 1,
+            "textZh": "地圖內含有額外的1個神殿",
+            "textEn": "Map contains 1 additional Shrines",
+            "dropChance": 1
+          },
+          {
+            "nameZh": "神殿之",
+            "nameEn": "of the Devoted",
+            "level": 1,
+            "textZh": "增加(70—100)%地圖內含有神殿的機率",
+            "textEn": "Map contains 1 additional Shrines",
+            "dropChance": 1,
+            "statMin": 70,
+            "statMax": 100
+          }
+        ],
+        "minLevel": 1,
+        "maxLevel": 1,
+        "tierCount": 2,
+        "weight": 2,
         "tabletKind": "delirium"
       },
       {
@@ -3209,84 +3283,6 @@
         "maxLevel": 1,
         "tierCount": 1,
         "weight": 1,
-        "tabletKind": "delirium"
-      },
-      {
-        "id": "tablet:delirium|MapAdditionalStrongbox|2",
-        "family": "MapAdditionalStrongbox",
-        "generation": "suffix",
-        "tags": [],
-        "tagsZh": [],
-        "labelZh": "收藏家之",
-        "labelEn": "of the Antiquarian",
-        "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個保險箱",
-        "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-        "match": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-        "matchZh": "增加地圖內有含有保險箱的機率",
-        "kind": "flag",
-        "tiers": [
-          {
-            "nameZh": "收藏家之",
-            "nameEn": "of the Antiquarian",
-            "level": 1,
-            "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個保險箱",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-            "dropChance": 1
-          },
-          {
-            "nameZh": "保險箱之",
-            "nameEn": "of the Antiquarian",
-            "level": 1,
-            "textZh": "增加(70—100)%地圖內有含有保險箱的機率",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-            "dropChance": 1,
-            "statMin": 70,
-            "statMax": 100
-          }
-        ],
-        "minLevel": 1,
-        "maxLevel": 1,
-        "tierCount": 2,
-        "weight": 2,
-        "tabletKind": "delirium"
-      },
-      {
-        "id": "tablet:delirium|MapAdditionalShrine|2",
-        "family": "MapAdditionalShrine",
-        "generation": "suffix",
-        "tags": [],
-        "tagsZh": [],
-        "labelZh": "奉獻之",
-        "labelEn": "of the Devoted",
-        "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個神殿",
-        "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-        "match": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-        "matchZh": "增加地圖內含有神殿的機率",
-        "kind": "flag",
-        "tiers": [
-          {
-            "nameZh": "奉獻之",
-            "nameEn": "of the Devoted",
-            "level": 1,
-            "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個神殿",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-            "dropChance": 1
-          },
-          {
-            "nameZh": "神殿之",
-            "nameEn": "of the Devoted",
-            "level": 1,
-            "textZh": "增加(70—100)%地圖內含有神殿的機率",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-            "dropChance": 1,
-            "statMin": 70,
-            "statMax": 100
-          }
-        ],
-        "minLevel": 1,
-        "maxLevel": 1,
-        "tierCount": 2,
-        "weight": 2,
         "tabletKind": "delirium"
       },
       {
@@ -3613,6 +3609,64 @@
     ],
     "ritual": [
       {
+        "id": "tablet:ritual|MapAdditionalExile|1",
+        "family": "MapAdditionalExile",
+        "generation": "prefix",
+        "tags": [],
+        "tagsZh": [],
+        "labelZh": "流亡的",
+        "labelEn": "Exiled",
+        "textZh": "地圖內含有1名額外盜賊流亡者",
+        "textEn": "Map is inhabited by 1 additional Rogue Exiles",
+        "match": "Map is inhabited by 1 additional Rogue Exiles",
+        "matchZh": "地圖內含有1名額外盜賊流亡者",
+        "kind": "flag",
+        "tiers": [
+          {
+            "nameZh": "流亡的",
+            "nameEn": "Exiled",
+            "level": 1,
+            "textZh": "地圖內含有1名額外盜賊流亡者",
+            "textEn": "Map is inhabited by 1 additional Rogue Exiles",
+            "dropChance": 1
+          }
+        ],
+        "minLevel": 1,
+        "maxLevel": 1,
+        "tierCount": 1,
+        "weight": 1,
+        "tabletKind": "ritual"
+      },
+      {
+        "id": "tablet:ritual|MapAdditionalAzmeriWisp|1",
+        "family": "MapAdditionalAzmeriWisp",
+        "generation": "prefix",
+        "tags": [],
+        "tagsZh": [],
+        "labelZh": "阿茲莫里的",
+        "labelEn": "Azmeri's",
+        "textZh": "地圖內含有1個額外阿茲莫里魂靈",
+        "textEn": "Map contains 1 additional Azmeri Spirits",
+        "match": "Map contains 1 additional Azmeri Spirits",
+        "matchZh": "地圖內含有1個額外阿茲莫里魂靈",
+        "kind": "flag",
+        "tiers": [
+          {
+            "nameZh": "阿茲莫里的",
+            "nameEn": "Azmeri's",
+            "level": 1,
+            "textZh": "地圖內含有1個額外阿茲莫里魂靈",
+            "textEn": "Map contains 1 additional Azmeri Spirits",
+            "dropChance": 1
+          }
+        ],
+        "minLevel": 1,
+        "maxLevel": 1,
+        "tierCount": 1,
+        "weight": 1,
+        "tabletKind": "ritual"
+      },
+      {
         "id": "tablet:ritual|MapAdditionalChests|1",
         "family": "MapAdditionalChests",
         "generation": "prefix",
@@ -3689,18 +3743,18 @@
         "tagsZh": [],
         "labelZh": "晶化的",
         "labelEn": "Crystallised",
-        "textZh": "地圖內含有額外的1個精髓 增加%地圖內找到的換界石數量",
-        "textEn": "Map contains 1 additional Essences % increased Quantity of Waystones found in Map",
-        "match": "Map contains 1 additional Essences % increased Quantity of Waystones found in Map",
-        "matchZh": "地圖內含有額外的1個精髓 增加%地圖內找到的換界石數量",
+        "textZh": "地圖內含有額外的1個精髓",
+        "textEn": "Map contains 1 additional Essences",
+        "match": "Map contains 1 additional Essences",
+        "matchZh": "地圖內含有額外的1個精髓",
         "kind": "flag",
         "tiers": [
           {
             "nameZh": "晶化的",
             "nameEn": "Crystallised",
             "level": 1,
-            "textZh": "地圖內含有額外的1個精髓 增加%地圖內找到的換界石數量",
-            "textEn": "Map contains 1 additional Essences % increased Quantity of Waystones found in Map",
+            "textZh": "地圖內含有額外的1個精髓",
+            "textEn": "Map contains 1 additional Essences",
             "dropChance": 1
           }
         ],
@@ -3999,61 +4053,81 @@
         "tabletKind": "ritual"
       },
       {
-        "id": "tablet:ritual|MapAdditionalExile|1",
-        "family": "MapAdditionalExile",
-        "generation": "prefix",
+        "id": "tablet:ritual|MapAdditionalStrongbox|2",
+        "family": "MapAdditionalStrongbox",
+        "generation": "suffix",
         "tags": [],
         "tagsZh": [],
-        "labelZh": "流亡的",
-        "labelEn": "Exiled",
-        "textZh": "增加%地圖內找到的換界石數量 地圖內含有1名額外盜賊流亡者",
-        "textEn": "% increased Quantity of Waystones found in Map Map is inhabited by 1 additional Rogue Exiles",
-        "match": "% increased Quantity of Waystones found in Map Map is inhabited by 1 additional Rogue Exiles",
-        "matchZh": "增加%地圖內找到的換界石數量 地圖內含有1名額外盜賊流亡者",
+        "labelZh": "收藏家之",
+        "labelEn": "of the Antiquarian",
+        "textZh": "地圖內含有額外的1個保險箱",
+        "textEn": "Map contains 1 additional Strongboxes",
+        "match": "Map contains 1 additional Strongboxes",
+        "matchZh": "增加地圖內有含有保險箱的機率",
         "kind": "flag",
         "tiers": [
           {
-            "nameZh": "流亡的",
-            "nameEn": "Exiled",
+            "nameZh": "收藏家之",
+            "nameEn": "of the Antiquarian",
             "level": 1,
-            "textZh": "增加%地圖內找到的換界石數量 地圖內含有1名額外盜賊流亡者",
-            "textEn": "% increased Quantity of Waystones found in Map Map is inhabited by 1 additional Rogue Exiles",
+            "textZh": "地圖內含有額外的1個保險箱",
+            "textEn": "Map contains 1 additional Strongboxes",
             "dropChance": 1
+          },
+          {
+            "nameZh": "保險箱之",
+            "nameEn": "of the Antiquarian",
+            "level": 1,
+            "textZh": "增加(70—100)%地圖內有含有保險箱的機率",
+            "textEn": "Map contains 1 additional Strongboxes",
+            "dropChance": 1,
+            "statMin": 70,
+            "statMax": 100
           }
         ],
         "minLevel": 1,
         "maxLevel": 1,
-        "tierCount": 1,
-        "weight": 1,
+        "tierCount": 2,
+        "weight": 2,
         "tabletKind": "ritual"
       },
       {
-        "id": "tablet:ritual|MapAdditionalAzmeriWisp|1",
-        "family": "MapAdditionalAzmeriWisp",
-        "generation": "prefix",
+        "id": "tablet:ritual|MapAdditionalShrine|2",
+        "family": "MapAdditionalShrine",
+        "generation": "suffix",
         "tags": [],
         "tagsZh": [],
-        "labelZh": "阿茲莫里的",
-        "labelEn": "Azmeri's",
-        "textZh": "增加%地圖內找到的換界石數量 地圖內含有1個額外阿茲莫里魂靈",
-        "textEn": "% increased Quantity of Waystones found in Map Map contains 1 additional Azmeri Spirits",
-        "match": "% increased Quantity of Waystones found in Map Map contains 1 additional Azmeri Spirits",
-        "matchZh": "增加%地圖內找到的換界石數量 地圖內含有1個額外阿茲莫里魂靈",
+        "labelZh": "奉獻之",
+        "labelEn": "of the Devoted",
+        "textZh": "地圖內含有額外的1個神殿",
+        "textEn": "Map contains 1 additional Shrines",
+        "match": "Map contains 1 additional Shrines",
+        "matchZh": "增加地圖內含有神殿的機率",
         "kind": "flag",
         "tiers": [
           {
-            "nameZh": "阿茲莫里的",
-            "nameEn": "Azmeri's",
+            "nameZh": "奉獻之",
+            "nameEn": "of the Devoted",
             "level": 1,
-            "textZh": "增加%地圖內找到的換界石數量 地圖內含有1個額外阿茲莫里魂靈",
-            "textEn": "% increased Quantity of Waystones found in Map Map contains 1 additional Azmeri Spirits",
+            "textZh": "地圖內含有額外的1個神殿",
+            "textEn": "Map contains 1 additional Shrines",
             "dropChance": 1
+          },
+          {
+            "nameZh": "神殿之",
+            "nameEn": "of the Devoted",
+            "level": 1,
+            "textZh": "增加(70—100)%地圖內含有神殿的機率",
+            "textEn": "Map contains 1 additional Shrines",
+            "dropChance": 1,
+            "statMin": 70,
+            "statMax": 100
           }
         ],
         "minLevel": 1,
         "maxLevel": 1,
-        "tierCount": 1,
-        "weight": 1,
+        "tierCount": 2,
+        "weight": 2,
         "tabletKind": "ritual"
       },
       {
@@ -4349,84 +4423,6 @@
         "tabletKind": "ritual"
       },
       {
-        "id": "tablet:ritual|MapAdditionalStrongbox|2",
-        "family": "MapAdditionalStrongbox",
-        "generation": "suffix",
-        "tags": [],
-        "tagsZh": [],
-        "labelZh": "收藏家之",
-        "labelEn": "of the Antiquarian",
-        "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個保險箱",
-        "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-        "match": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-        "matchZh": "增加地圖內有含有保險箱的機率",
-        "kind": "flag",
-        "tiers": [
-          {
-            "nameZh": "收藏家之",
-            "nameEn": "of the Antiquarian",
-            "level": 1,
-            "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個保險箱",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-            "dropChance": 1
-          },
-          {
-            "nameZh": "保險箱之",
-            "nameEn": "of the Antiquarian",
-            "level": 1,
-            "textZh": "增加(70—100)%地圖內有含有保險箱的機率",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-            "dropChance": 1,
-            "statMin": 70,
-            "statMax": 100
-          }
-        ],
-        "minLevel": 1,
-        "maxLevel": 1,
-        "tierCount": 2,
-        "weight": 2,
-        "tabletKind": "ritual"
-      },
-      {
-        "id": "tablet:ritual|MapAdditionalShrine|2",
-        "family": "MapAdditionalShrine",
-        "generation": "suffix",
-        "tags": [],
-        "tagsZh": [],
-        "labelZh": "奉獻之",
-        "labelEn": "of the Devoted",
-        "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個神殿",
-        "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-        "match": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-        "matchZh": "增加地圖內含有神殿的機率",
-        "kind": "flag",
-        "tiers": [
-          {
-            "nameZh": "奉獻之",
-            "nameEn": "of the Devoted",
-            "level": 1,
-            "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個神殿",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-            "dropChance": 1
-          },
-          {
-            "nameZh": "神殿之",
-            "nameEn": "of the Devoted",
-            "level": 1,
-            "textZh": "增加(70—100)%地圖內含有神殿的機率",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-            "dropChance": 1,
-            "statMin": 70,
-            "statMax": 100
-          }
-        ],
-        "minLevel": 1,
-        "maxLevel": 1,
-        "tierCount": 2,
-        "weight": 2,
-        "tabletKind": "ritual"
-      },
-      {
         "id": "tablet:ritual|MapAdditionalUniqueMonsterModifier|2",
         "family": "MapAdditionalUniqueMonsterModifier",
         "generation": "suffix",
@@ -4714,6 +4710,64 @@
     ],
     "irradiated": [
       {
+        "id": "tablet:irradiated|MapAdditionalExile|1",
+        "family": "MapAdditionalExile",
+        "generation": "prefix",
+        "tags": [],
+        "tagsZh": [],
+        "labelZh": "流亡的",
+        "labelEn": "Exiled",
+        "textZh": "地圖內含有1名額外盜賊流亡者",
+        "textEn": "Map is inhabited by 1 additional Rogue Exiles",
+        "match": "Map is inhabited by 1 additional Rogue Exiles",
+        "matchZh": "地圖內含有1名額外盜賊流亡者",
+        "kind": "flag",
+        "tiers": [
+          {
+            "nameZh": "流亡的",
+            "nameEn": "Exiled",
+            "level": 1,
+            "textZh": "地圖內含有1名額外盜賊流亡者",
+            "textEn": "Map is inhabited by 1 additional Rogue Exiles",
+            "dropChance": 1
+          }
+        ],
+        "minLevel": 1,
+        "maxLevel": 1,
+        "tierCount": 1,
+        "weight": 1,
+        "tabletKind": "irradiated"
+      },
+      {
+        "id": "tablet:irradiated|MapAdditionalAzmeriWisp|1",
+        "family": "MapAdditionalAzmeriWisp",
+        "generation": "prefix",
+        "tags": [],
+        "tagsZh": [],
+        "labelZh": "阿茲莫里的",
+        "labelEn": "Azmeri's",
+        "textZh": "地圖內含有1個額外阿茲莫里魂靈",
+        "textEn": "Map contains 1 additional Azmeri Spirits",
+        "match": "Map contains 1 additional Azmeri Spirits",
+        "matchZh": "地圖內含有1個額外阿茲莫里魂靈",
+        "kind": "flag",
+        "tiers": [
+          {
+            "nameZh": "阿茲莫里的",
+            "nameEn": "Azmeri's",
+            "level": 1,
+            "textZh": "地圖內含有1個額外阿茲莫里魂靈",
+            "textEn": "Map contains 1 additional Azmeri Spirits",
+            "dropChance": 1
+          }
+        ],
+        "minLevel": 1,
+        "maxLevel": 1,
+        "tierCount": 1,
+        "weight": 1,
+        "tabletKind": "irradiated"
+      },
+      {
         "id": "tablet:irradiated|MapAdditionalChests|1",
         "family": "MapAdditionalChests",
         "generation": "prefix",
@@ -4790,18 +4844,18 @@
         "tagsZh": [],
         "labelZh": "晶化的",
         "labelEn": "Crystallised",
-        "textZh": "地圖內含有額外的1個精髓 增加%地圖內找到的換界石數量",
-        "textEn": "Map contains 1 additional Essences % increased Quantity of Waystones found in Map",
-        "match": "Map contains 1 additional Essences % increased Quantity of Waystones found in Map",
-        "matchZh": "地圖內含有額外的1個精髓 增加%地圖內找到的換界石數量",
+        "textZh": "地圖內含有額外的1個精髓",
+        "textEn": "Map contains 1 additional Essences",
+        "match": "Map contains 1 additional Essences",
+        "matchZh": "地圖內含有額外的1個精髓",
         "kind": "flag",
         "tiers": [
           {
             "nameZh": "晶化的",
             "nameEn": "Crystallised",
             "level": 1,
-            "textZh": "地圖內含有額外的1個精髓 增加%地圖內找到的換界石數量",
-            "textEn": "Map contains 1 additional Essences % increased Quantity of Waystones found in Map",
+            "textZh": "地圖內含有額外的1個精髓",
+            "textEn": "Map contains 1 additional Essences",
             "dropChance": 1
           }
         ],
@@ -5100,61 +5154,81 @@
         "tabletKind": "irradiated"
       },
       {
-        "id": "tablet:irradiated|MapAdditionalExile|1",
-        "family": "MapAdditionalExile",
-        "generation": "prefix",
+        "id": "tablet:irradiated|MapAdditionalStrongbox|2",
+        "family": "MapAdditionalStrongbox",
+        "generation": "suffix",
         "tags": [],
         "tagsZh": [],
-        "labelZh": "流亡的",
-        "labelEn": "Exiled",
-        "textZh": "增加%地圖內找到的換界石數量 地圖內含有1名額外盜賊流亡者",
-        "textEn": "% increased Quantity of Waystones found in Map Map is inhabited by 1 additional Rogue Exiles",
-        "match": "% increased Quantity of Waystones found in Map Map is inhabited by 1 additional Rogue Exiles",
-        "matchZh": "增加%地圖內找到的換界石數量 地圖內含有1名額外盜賊流亡者",
+        "labelZh": "收藏家之",
+        "labelEn": "of the Antiquarian",
+        "textZh": "地圖內含有額外的1個保險箱",
+        "textEn": "Map contains 1 additional Strongboxes",
+        "match": "Map contains 1 additional Strongboxes",
+        "matchZh": "增加地圖內有含有保險箱的機率",
         "kind": "flag",
         "tiers": [
           {
-            "nameZh": "流亡的",
-            "nameEn": "Exiled",
+            "nameZh": "收藏家之",
+            "nameEn": "of the Antiquarian",
             "level": 1,
-            "textZh": "增加%地圖內找到的換界石數量 地圖內含有1名額外盜賊流亡者",
-            "textEn": "% increased Quantity of Waystones found in Map Map is inhabited by 1 additional Rogue Exiles",
+            "textZh": "地圖內含有額外的1個保險箱",
+            "textEn": "Map contains 1 additional Strongboxes",
             "dropChance": 1
+          },
+          {
+            "nameZh": "保險箱之",
+            "nameEn": "of the Antiquarian",
+            "level": 1,
+            "textZh": "增加(70—100)%地圖內有含有保險箱的機率",
+            "textEn": "Map contains 1 additional Strongboxes",
+            "dropChance": 1,
+            "statMin": 70,
+            "statMax": 100
           }
         ],
         "minLevel": 1,
         "maxLevel": 1,
-        "tierCount": 1,
-        "weight": 1,
+        "tierCount": 2,
+        "weight": 2,
         "tabletKind": "irradiated"
       },
       {
-        "id": "tablet:irradiated|MapAdditionalAzmeriWisp|1",
-        "family": "MapAdditionalAzmeriWisp",
-        "generation": "prefix",
+        "id": "tablet:irradiated|MapAdditionalShrine|2",
+        "family": "MapAdditionalShrine",
+        "generation": "suffix",
         "tags": [],
         "tagsZh": [],
-        "labelZh": "阿茲莫里的",
-        "labelEn": "Azmeri's",
-        "textZh": "增加%地圖內找到的換界石數量 地圖內含有1個額外阿茲莫里魂靈",
-        "textEn": "% increased Quantity of Waystones found in Map Map contains 1 additional Azmeri Spirits",
-        "match": "% increased Quantity of Waystones found in Map Map contains 1 additional Azmeri Spirits",
-        "matchZh": "增加%地圖內找到的換界石數量 地圖內含有1個額外阿茲莫里魂靈",
+        "labelZh": "奉獻之",
+        "labelEn": "of the Devoted",
+        "textZh": "地圖內含有額外的1個神殿",
+        "textEn": "Map contains 1 additional Shrines",
+        "match": "Map contains 1 additional Shrines",
+        "matchZh": "增加地圖內含有神殿的機率",
         "kind": "flag",
         "tiers": [
           {
-            "nameZh": "阿茲莫里的",
-            "nameEn": "Azmeri's",
+            "nameZh": "奉獻之",
+            "nameEn": "of the Devoted",
             "level": 1,
-            "textZh": "增加%地圖內找到的換界石數量 地圖內含有1個額外阿茲莫里魂靈",
-            "textEn": "% increased Quantity of Waystones found in Map Map contains 1 additional Azmeri Spirits",
+            "textZh": "地圖內含有額外的1個神殿",
+            "textEn": "Map contains 1 additional Shrines",
             "dropChance": 1
+          },
+          {
+            "nameZh": "神殿之",
+            "nameEn": "of the Devoted",
+            "level": 1,
+            "textZh": "增加(70—100)%地圖內含有神殿的機率",
+            "textEn": "Map contains 1 additional Shrines",
+            "dropChance": 1,
+            "statMin": 70,
+            "statMax": 100
           }
         ],
         "minLevel": 1,
         "maxLevel": 1,
-        "tierCount": 1,
-        "weight": 1,
+        "tierCount": 2,
+        "weight": 2,
         "tabletKind": "irradiated"
       },
       {
@@ -5191,84 +5265,6 @@
         "maxLevel": 1,
         "tierCount": 1,
         "weight": 1,
-        "tabletKind": "irradiated"
-      },
-      {
-        "id": "tablet:irradiated|MapAdditionalStrongbox|2",
-        "family": "MapAdditionalStrongbox",
-        "generation": "suffix",
-        "tags": [],
-        "tagsZh": [],
-        "labelZh": "收藏家之",
-        "labelEn": "of the Antiquarian",
-        "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個保險箱",
-        "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-        "match": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-        "matchZh": "增加地圖內有含有保險箱的機率",
-        "kind": "flag",
-        "tiers": [
-          {
-            "nameZh": "收藏家之",
-            "nameEn": "of the Antiquarian",
-            "level": 1,
-            "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個保險箱",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-            "dropChance": 1
-          },
-          {
-            "nameZh": "保險箱之",
-            "nameEn": "of the Antiquarian",
-            "level": 1,
-            "textZh": "增加(70—100)%地圖內有含有保險箱的機率",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-            "dropChance": 1,
-            "statMin": 70,
-            "statMax": 100
-          }
-        ],
-        "minLevel": 1,
-        "maxLevel": 1,
-        "tierCount": 2,
-        "weight": 2,
-        "tabletKind": "irradiated"
-      },
-      {
-        "id": "tablet:irradiated|MapAdditionalShrine|2",
-        "family": "MapAdditionalShrine",
-        "generation": "suffix",
-        "tags": [],
-        "tagsZh": [],
-        "labelZh": "奉獻之",
-        "labelEn": "of the Devoted",
-        "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個神殿",
-        "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-        "match": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-        "matchZh": "增加地圖內含有神殿的機率",
-        "kind": "flag",
-        "tiers": [
-          {
-            "nameZh": "奉獻之",
-            "nameEn": "of the Devoted",
-            "level": 1,
-            "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個神殿",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-            "dropChance": 1
-          },
-          {
-            "nameZh": "神殿之",
-            "nameEn": "of the Devoted",
-            "level": 1,
-            "textZh": "增加(70—100)%地圖內含有神殿的機率",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-            "dropChance": 1,
-            "statMin": 70,
-            "statMax": 100
-          }
-        ],
-        "minLevel": 1,
-        "maxLevel": 1,
-        "tierCount": 2,
-        "weight": 2,
         "tabletKind": "irradiated"
       },
       {
@@ -5487,6 +5483,64 @@
     ],
     "overseer": [
       {
+        "id": "tablet:overseer|MapAdditionalExile|1",
+        "family": "MapAdditionalExile",
+        "generation": "prefix",
+        "tags": [],
+        "tagsZh": [],
+        "labelZh": "流亡的",
+        "labelEn": "Exiled",
+        "textZh": "地圖內含有1名額外盜賊流亡者",
+        "textEn": "Map is inhabited by 1 additional Rogue Exiles",
+        "match": "Map is inhabited by 1 additional Rogue Exiles",
+        "matchZh": "地圖內含有1名額外盜賊流亡者",
+        "kind": "flag",
+        "tiers": [
+          {
+            "nameZh": "流亡的",
+            "nameEn": "Exiled",
+            "level": 1,
+            "textZh": "地圖內含有1名額外盜賊流亡者",
+            "textEn": "Map is inhabited by 1 additional Rogue Exiles",
+            "dropChance": 1
+          }
+        ],
+        "minLevel": 1,
+        "maxLevel": 1,
+        "tierCount": 1,
+        "weight": 1,
+        "tabletKind": "overseer"
+      },
+      {
+        "id": "tablet:overseer|MapAdditionalAzmeriWisp|1",
+        "family": "MapAdditionalAzmeriWisp",
+        "generation": "prefix",
+        "tags": [],
+        "tagsZh": [],
+        "labelZh": "阿茲莫里的",
+        "labelEn": "Azmeri's",
+        "textZh": "地圖內含有1個額外阿茲莫里魂靈",
+        "textEn": "Map contains 1 additional Azmeri Spirits",
+        "match": "Map contains 1 additional Azmeri Spirits",
+        "matchZh": "地圖內含有1個額外阿茲莫里魂靈",
+        "kind": "flag",
+        "tiers": [
+          {
+            "nameZh": "阿茲莫里的",
+            "nameEn": "Azmeri's",
+            "level": 1,
+            "textZh": "地圖內含有1個額外阿茲莫里魂靈",
+            "textEn": "Map contains 1 additional Azmeri Spirits",
+            "dropChance": 1
+          }
+        ],
+        "minLevel": 1,
+        "maxLevel": 1,
+        "tierCount": 1,
+        "weight": 1,
+        "tabletKind": "overseer"
+      },
+      {
         "id": "tablet:overseer|MapAdditionalChests|1",
         "family": "MapAdditionalChests",
         "generation": "prefix",
@@ -5563,18 +5617,18 @@
         "tagsZh": [],
         "labelZh": "晶化的",
         "labelEn": "Crystallised",
-        "textZh": "地圖內含有額外的1個精髓 增加%地圖內找到的換界石數量",
-        "textEn": "Map contains 1 additional Essences % increased Quantity of Waystones found in Map",
-        "match": "Map contains 1 additional Essences % increased Quantity of Waystones found in Map",
-        "matchZh": "地圖內含有額外的1個精髓 增加%地圖內找到的換界石數量",
+        "textZh": "地圖內含有額外的1個精髓",
+        "textEn": "Map contains 1 additional Essences",
+        "match": "Map contains 1 additional Essences",
+        "matchZh": "地圖內含有額外的1個精髓",
         "kind": "flag",
         "tiers": [
           {
             "nameZh": "晶化的",
             "nameEn": "Crystallised",
             "level": 1,
-            "textZh": "地圖內含有額外的1個精髓 增加%地圖內找到的換界石數量",
-            "textEn": "Map contains 1 additional Essences % increased Quantity of Waystones found in Map",
+            "textZh": "地圖內含有額外的1個精髓",
+            "textEn": "Map contains 1 additional Essences",
             "dropChance": 1
           }
         ],
@@ -5873,64 +5927,6 @@
         "tabletKind": "overseer"
       },
       {
-        "id": "tablet:overseer|MapAdditionalExile|1",
-        "family": "MapAdditionalExile",
-        "generation": "prefix",
-        "tags": [],
-        "tagsZh": [],
-        "labelZh": "流亡的",
-        "labelEn": "Exiled",
-        "textZh": "增加%地圖內找到的換界石數量 地圖內含有1名額外盜賊流亡者",
-        "textEn": "% increased Quantity of Waystones found in Map Map is inhabited by 1 additional Rogue Exiles",
-        "match": "% increased Quantity of Waystones found in Map Map is inhabited by 1 additional Rogue Exiles",
-        "matchZh": "增加%地圖內找到的換界石數量 地圖內含有1名額外盜賊流亡者",
-        "kind": "flag",
-        "tiers": [
-          {
-            "nameZh": "流亡的",
-            "nameEn": "Exiled",
-            "level": 1,
-            "textZh": "增加%地圖內找到的換界石數量 地圖內含有1名額外盜賊流亡者",
-            "textEn": "% increased Quantity of Waystones found in Map Map is inhabited by 1 additional Rogue Exiles",
-            "dropChance": 1
-          }
-        ],
-        "minLevel": 1,
-        "maxLevel": 1,
-        "tierCount": 1,
-        "weight": 1,
-        "tabletKind": "overseer"
-      },
-      {
-        "id": "tablet:overseer|MapAdditionalAzmeriWisp|1",
-        "family": "MapAdditionalAzmeriWisp",
-        "generation": "prefix",
-        "tags": [],
-        "tagsZh": [],
-        "labelZh": "阿茲莫里的",
-        "labelEn": "Azmeri's",
-        "textZh": "增加%地圖內找到的換界石數量 地圖內含有1個額外阿茲莫里魂靈",
-        "textEn": "% increased Quantity of Waystones found in Map Map contains 1 additional Azmeri Spirits",
-        "match": "% increased Quantity of Waystones found in Map Map contains 1 additional Azmeri Spirits",
-        "matchZh": "增加%地圖內找到的換界石數量 地圖內含有1個額外阿茲莫里魂靈",
-        "kind": "flag",
-        "tiers": [
-          {
-            "nameZh": "阿茲莫里的",
-            "nameEn": "Azmeri's",
-            "level": 1,
-            "textZh": "增加%地圖內找到的換界石數量 地圖內含有1個額外阿茲莫里魂靈",
-            "textEn": "% increased Quantity of Waystones found in Map Map contains 1 additional Azmeri Spirits",
-            "dropChance": 1
-          }
-        ],
-        "minLevel": 1,
-        "maxLevel": 1,
-        "tierCount": 1,
-        "weight": 1,
-        "tabletKind": "overseer"
-      },
-      {
         "id": "tablet:overseer|MapBossAdditionalSpirit|2",
         "family": "MapBossAdditionalSpirit",
         "generation": "suffix",
@@ -6075,6 +6071,84 @@
         "tabletKind": "overseer"
       },
       {
+        "id": "tablet:overseer|MapAdditionalStrongbox|2",
+        "family": "MapAdditionalStrongbox",
+        "generation": "suffix",
+        "tags": [],
+        "tagsZh": [],
+        "labelZh": "收藏家之",
+        "labelEn": "of the Antiquarian",
+        "textZh": "地圖內含有額外的1個保險箱",
+        "textEn": "Map contains 1 additional Strongboxes",
+        "match": "Map contains 1 additional Strongboxes",
+        "matchZh": "增加地圖內有含有保險箱的機率",
+        "kind": "flag",
+        "tiers": [
+          {
+            "nameZh": "收藏家之",
+            "nameEn": "of the Antiquarian",
+            "level": 1,
+            "textZh": "地圖內含有額外的1個保險箱",
+            "textEn": "Map contains 1 additional Strongboxes",
+            "dropChance": 1
+          },
+          {
+            "nameZh": "保險箱之",
+            "nameEn": "of the Antiquarian",
+            "level": 1,
+            "textZh": "增加(70—100)%地圖內有含有保險箱的機率",
+            "textEn": "Map contains 1 additional Strongboxes",
+            "dropChance": 1,
+            "statMin": 70,
+            "statMax": 100
+          }
+        ],
+        "minLevel": 1,
+        "maxLevel": 1,
+        "tierCount": 2,
+        "weight": 2,
+        "tabletKind": "overseer"
+      },
+      {
+        "id": "tablet:overseer|MapAdditionalShrine|2",
+        "family": "MapAdditionalShrine",
+        "generation": "suffix",
+        "tags": [],
+        "tagsZh": [],
+        "labelZh": "奉獻之",
+        "labelEn": "of the Devoted",
+        "textZh": "地圖內含有額外的1個神殿",
+        "textEn": "Map contains 1 additional Shrines",
+        "match": "Map contains 1 additional Shrines",
+        "matchZh": "增加地圖內含有神殿的機率",
+        "kind": "flag",
+        "tiers": [
+          {
+            "nameZh": "奉獻之",
+            "nameEn": "of the Devoted",
+            "level": 1,
+            "textZh": "地圖內含有額外的1個神殿",
+            "textEn": "Map contains 1 additional Shrines",
+            "dropChance": 1
+          },
+          {
+            "nameZh": "神殿之",
+            "nameEn": "of the Devoted",
+            "level": 1,
+            "textZh": "增加(70—100)%地圖內含有神殿的機率",
+            "textEn": "Map contains 1 additional Shrines",
+            "dropChance": 1,
+            "statMin": 70,
+            "statMax": 100
+          }
+        ],
+        "minLevel": 1,
+        "maxLevel": 1,
+        "tierCount": 2,
+        "weight": 2,
+        "tabletKind": "overseer"
+      },
+      {
         "id": "tablet:overseer|MapAdditionalModifier|2",
         "family": "MapAdditionalModifier",
         "generation": "suffix",
@@ -6108,84 +6182,6 @@
         "maxLevel": 1,
         "tierCount": 1,
         "weight": 1,
-        "tabletKind": "overseer"
-      },
-      {
-        "id": "tablet:overseer|MapAdditionalStrongbox|2",
-        "family": "MapAdditionalStrongbox",
-        "generation": "suffix",
-        "tags": [],
-        "tagsZh": [],
-        "labelZh": "收藏家之",
-        "labelEn": "of the Antiquarian",
-        "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個保險箱",
-        "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-        "match": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-        "matchZh": "增加地圖內有含有保險箱的機率",
-        "kind": "flag",
-        "tiers": [
-          {
-            "nameZh": "收藏家之",
-            "nameEn": "of the Antiquarian",
-            "level": 1,
-            "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個保險箱",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-            "dropChance": 1
-          },
-          {
-            "nameZh": "保險箱之",
-            "nameEn": "of the Antiquarian",
-            "level": 1,
-            "textZh": "增加(70—100)%地圖內有含有保險箱的機率",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-            "dropChance": 1,
-            "statMin": 70,
-            "statMax": 100
-          }
-        ],
-        "minLevel": 1,
-        "maxLevel": 1,
-        "tierCount": 2,
-        "weight": 2,
-        "tabletKind": "overseer"
-      },
-      {
-        "id": "tablet:overseer|MapAdditionalShrine|2",
-        "family": "MapAdditionalShrine",
-        "generation": "suffix",
-        "tags": [],
-        "tagsZh": [],
-        "labelZh": "奉獻之",
-        "labelEn": "of the Devoted",
-        "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個神殿",
-        "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-        "match": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-        "matchZh": "增加地圖內含有神殿的機率",
-        "kind": "flag",
-        "tiers": [
-          {
-            "nameZh": "奉獻之",
-            "nameEn": "of the Devoted",
-            "level": 1,
-            "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個神殿",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-            "dropChance": 1
-          },
-          {
-            "nameZh": "神殿之",
-            "nameEn": "of the Devoted",
-            "level": 1,
-            "textZh": "增加(70—100)%地圖內含有神殿的機率",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-            "dropChance": 1,
-            "statMin": 70,
-            "statMax": 100
-          }
-        ],
-        "minLevel": 1,
-        "maxLevel": 1,
-        "tierCount": 2,
-        "weight": 2,
         "tabletKind": "overseer"
       },
       {
@@ -6548,6 +6544,64 @@
     ],
     "abyss": [
       {
+        "id": "tablet:abyss|MapAdditionalExile|1",
+        "family": "MapAdditionalExile",
+        "generation": "prefix",
+        "tags": [],
+        "tagsZh": [],
+        "labelZh": "流亡的",
+        "labelEn": "Exiled",
+        "textZh": "地圖內含有1名額外盜賊流亡者",
+        "textEn": "Map is inhabited by 1 additional Rogue Exiles",
+        "match": "Map is inhabited by 1 additional Rogue Exiles",
+        "matchZh": "地圖內含有1名額外盜賊流亡者",
+        "kind": "flag",
+        "tiers": [
+          {
+            "nameZh": "流亡的",
+            "nameEn": "Exiled",
+            "level": 1,
+            "textZh": "地圖內含有1名額外盜賊流亡者",
+            "textEn": "Map is inhabited by 1 additional Rogue Exiles",
+            "dropChance": 1
+          }
+        ],
+        "minLevel": 1,
+        "maxLevel": 1,
+        "tierCount": 1,
+        "weight": 1,
+        "tabletKind": "abyss"
+      },
+      {
+        "id": "tablet:abyss|MapAdditionalAzmeriWisp|1",
+        "family": "MapAdditionalAzmeriWisp",
+        "generation": "prefix",
+        "tags": [],
+        "tagsZh": [],
+        "labelZh": "阿茲莫里的",
+        "labelEn": "Azmeri's",
+        "textZh": "地圖內含有1個額外阿茲莫里魂靈",
+        "textEn": "Map contains 1 additional Azmeri Spirits",
+        "match": "Map contains 1 additional Azmeri Spirits",
+        "matchZh": "地圖內含有1個額外阿茲莫里魂靈",
+        "kind": "flag",
+        "tiers": [
+          {
+            "nameZh": "阿茲莫里的",
+            "nameEn": "Azmeri's",
+            "level": 1,
+            "textZh": "地圖內含有1個額外阿茲莫里魂靈",
+            "textEn": "Map contains 1 additional Azmeri Spirits",
+            "dropChance": 1
+          }
+        ],
+        "minLevel": 1,
+        "maxLevel": 1,
+        "tierCount": 1,
+        "weight": 1,
+        "tabletKind": "abyss"
+      },
+      {
         "id": "tablet:abyss|MapAdditionalChests|1",
         "family": "MapAdditionalChests",
         "generation": "prefix",
@@ -6624,18 +6678,18 @@
         "tagsZh": [],
         "labelZh": "晶化的",
         "labelEn": "Crystallised",
-        "textZh": "地圖內含有額外的1個精髓 增加%地圖內找到的換界石數量",
-        "textEn": "Map contains 1 additional Essences % increased Quantity of Waystones found in Map",
-        "match": "Map contains 1 additional Essences % increased Quantity of Waystones found in Map",
-        "matchZh": "地圖內含有額外的1個精髓 增加%地圖內找到的換界石數量",
+        "textZh": "地圖內含有額外的1個精髓",
+        "textEn": "Map contains 1 additional Essences",
+        "match": "Map contains 1 additional Essences",
+        "matchZh": "地圖內含有額外的1個精髓",
         "kind": "flag",
         "tiers": [
           {
             "nameZh": "晶化的",
             "nameEn": "Crystallised",
             "level": 1,
-            "textZh": "地圖內含有額外的1個精髓 增加%地圖內找到的換界石數量",
-            "textEn": "Map contains 1 additional Essences % increased Quantity of Waystones found in Map",
+            "textZh": "地圖內含有額外的1個精髓",
+            "textEn": "Map contains 1 additional Essences",
             "dropChance": 1
           }
         ],
@@ -6934,64 +6988,6 @@
         "tabletKind": "abyss"
       },
       {
-        "id": "tablet:abyss|MapAdditionalExile|1",
-        "family": "MapAdditionalExile",
-        "generation": "prefix",
-        "tags": [],
-        "tagsZh": [],
-        "labelZh": "流亡的",
-        "labelEn": "Exiled",
-        "textZh": "增加%地圖內找到的換界石數量 地圖內含有1名額外盜賊流亡者",
-        "textEn": "% increased Quantity of Waystones found in Map Map is inhabited by 1 additional Rogue Exiles",
-        "match": "% increased Quantity of Waystones found in Map Map is inhabited by 1 additional Rogue Exiles",
-        "matchZh": "增加%地圖內找到的換界石數量 地圖內含有1名額外盜賊流亡者",
-        "kind": "flag",
-        "tiers": [
-          {
-            "nameZh": "流亡的",
-            "nameEn": "Exiled",
-            "level": 1,
-            "textZh": "增加%地圖內找到的換界石數量 地圖內含有1名額外盜賊流亡者",
-            "textEn": "% increased Quantity of Waystones found in Map Map is inhabited by 1 additional Rogue Exiles",
-            "dropChance": 1
-          }
-        ],
-        "minLevel": 1,
-        "maxLevel": 1,
-        "tierCount": 1,
-        "weight": 1,
-        "tabletKind": "abyss"
-      },
-      {
-        "id": "tablet:abyss|MapAdditionalAzmeriWisp|1",
-        "family": "MapAdditionalAzmeriWisp",
-        "generation": "prefix",
-        "tags": [],
-        "tagsZh": [],
-        "labelZh": "阿茲莫里的",
-        "labelEn": "Azmeri's",
-        "textZh": "增加%地圖內找到的換界石數量 地圖內含有1個額外阿茲莫里魂靈",
-        "textEn": "% increased Quantity of Waystones found in Map Map contains 1 additional Azmeri Spirits",
-        "match": "% increased Quantity of Waystones found in Map Map contains 1 additional Azmeri Spirits",
-        "matchZh": "增加%地圖內找到的換界石數量 地圖內含有1個額外阿茲莫里魂靈",
-        "kind": "flag",
-        "tiers": [
-          {
-            "nameZh": "阿茲莫里的",
-            "nameEn": "Azmeri's",
-            "level": 1,
-            "textZh": "增加%地圖內找到的換界石數量 地圖內含有1個額外阿茲莫里魂靈",
-            "textEn": "% increased Quantity of Waystones found in Map Map contains 1 additional Azmeri Spirits",
-            "dropChance": 1
-          }
-        ],
-        "minLevel": 1,
-        "maxLevel": 1,
-        "tierCount": 1,
-        "weight": 1,
-        "tabletKind": "abyss"
-      },
-      {
         "id": "tablet:abyss|AbyssAdditionalChance|2",
         "family": "AbyssAdditionalChance",
         "generation": "suffix",
@@ -7018,6 +7014,84 @@
         "maxLevel": 1,
         "tierCount": 1,
         "weight": 1,
+        "tabletKind": "abyss"
+      },
+      {
+        "id": "tablet:abyss|MapAdditionalStrongbox|2",
+        "family": "MapAdditionalStrongbox",
+        "generation": "suffix",
+        "tags": [],
+        "tagsZh": [],
+        "labelZh": "收藏家之",
+        "labelEn": "of the Antiquarian",
+        "textZh": "地圖內含有額外的1個保險箱",
+        "textEn": "Map contains 1 additional Strongboxes",
+        "match": "Map contains 1 additional Strongboxes",
+        "matchZh": "增加地圖內有含有保險箱的機率",
+        "kind": "flag",
+        "tiers": [
+          {
+            "nameZh": "收藏家之",
+            "nameEn": "of the Antiquarian",
+            "level": 1,
+            "textZh": "地圖內含有額外的1個保險箱",
+            "textEn": "Map contains 1 additional Strongboxes",
+            "dropChance": 1
+          },
+          {
+            "nameZh": "保險箱之",
+            "nameEn": "of the Antiquarian",
+            "level": 1,
+            "textZh": "增加(70—100)%地圖內有含有保險箱的機率",
+            "textEn": "Map contains 1 additional Strongboxes",
+            "dropChance": 1,
+            "statMin": 70,
+            "statMax": 100
+          }
+        ],
+        "minLevel": 1,
+        "maxLevel": 1,
+        "tierCount": 2,
+        "weight": 2,
+        "tabletKind": "abyss"
+      },
+      {
+        "id": "tablet:abyss|MapAdditionalShrine|2",
+        "family": "MapAdditionalShrine",
+        "generation": "suffix",
+        "tags": [],
+        "tagsZh": [],
+        "labelZh": "奉獻之",
+        "labelEn": "of the Devoted",
+        "textZh": "地圖內含有額外的1個神殿",
+        "textEn": "Map contains 1 additional Shrines",
+        "match": "Map contains 1 additional Shrines",
+        "matchZh": "增加地圖內含有神殿的機率",
+        "kind": "flag",
+        "tiers": [
+          {
+            "nameZh": "奉獻之",
+            "nameEn": "of the Devoted",
+            "level": 1,
+            "textZh": "地圖內含有額外的1個神殿",
+            "textEn": "Map contains 1 additional Shrines",
+            "dropChance": 1
+          },
+          {
+            "nameZh": "神殿之",
+            "nameEn": "of the Devoted",
+            "level": 1,
+            "textZh": "增加(70—100)%地圖內含有神殿的機率",
+            "textEn": "Map contains 1 additional Shrines",
+            "dropChance": 1,
+            "statMin": 70,
+            "statMax": 100
+          }
+        ],
+        "minLevel": 1,
+        "maxLevel": 1,
+        "tierCount": 2,
+        "weight": 2,
         "tabletKind": "abyss"
       },
       {
@@ -7263,84 +7337,6 @@
         "maxLevel": 1,
         "tierCount": 1,
         "weight": 1,
-        "tabletKind": "abyss"
-      },
-      {
-        "id": "tablet:abyss|MapAdditionalStrongbox|2",
-        "family": "MapAdditionalStrongbox",
-        "generation": "suffix",
-        "tags": [],
-        "tagsZh": [],
-        "labelZh": "收藏家之",
-        "labelEn": "of the Antiquarian",
-        "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個保險箱",
-        "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-        "match": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-        "matchZh": "增加地圖內有含有保險箱的機率",
-        "kind": "flag",
-        "tiers": [
-          {
-            "nameZh": "收藏家之",
-            "nameEn": "of the Antiquarian",
-            "level": 1,
-            "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個保險箱",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-            "dropChance": 1
-          },
-          {
-            "nameZh": "保險箱之",
-            "nameEn": "of the Antiquarian",
-            "level": 1,
-            "textZh": "增加(70—100)%地圖內有含有保險箱的機率",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-            "dropChance": 1,
-            "statMin": 70,
-            "statMax": 100
-          }
-        ],
-        "minLevel": 1,
-        "maxLevel": 1,
-        "tierCount": 2,
-        "weight": 2,
-        "tabletKind": "abyss"
-      },
-      {
-        "id": "tablet:abyss|MapAdditionalShrine|2",
-        "family": "MapAdditionalShrine",
-        "generation": "suffix",
-        "tags": [],
-        "tagsZh": [],
-        "labelZh": "奉獻之",
-        "labelEn": "of the Devoted",
-        "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個神殿",
-        "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-        "match": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-        "matchZh": "增加地圖內含有神殿的機率",
-        "kind": "flag",
-        "tiers": [
-          {
-            "nameZh": "奉獻之",
-            "nameEn": "of the Devoted",
-            "level": 1,
-            "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個神殿",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-            "dropChance": 1
-          },
-          {
-            "nameZh": "神殿之",
-            "nameEn": "of the Devoted",
-            "level": 1,
-            "textZh": "增加(70—100)%地圖內含有神殿的機率",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-            "dropChance": 1,
-            "statMin": 70,
-            "statMax": 100
-          }
-        ],
-        "minLevel": 1,
-        "maxLevel": 1,
-        "tierCount": 2,
-        "weight": 2,
         "tabletKind": "abyss"
       },
       {
@@ -7631,6 +7627,64 @@
     ],
     "temple": [
       {
+        "id": "tablet:temple|MapAdditionalExile|1",
+        "family": "MapAdditionalExile",
+        "generation": "prefix",
+        "tags": [],
+        "tagsZh": [],
+        "labelZh": "流亡的",
+        "labelEn": "Exiled",
+        "textZh": "地圖內含有1名額外盜賊流亡者",
+        "textEn": "Map is inhabited by 1 additional Rogue Exiles",
+        "match": "Map is inhabited by 1 additional Rogue Exiles",
+        "matchZh": "地圖內含有1名額外盜賊流亡者",
+        "kind": "flag",
+        "tiers": [
+          {
+            "nameZh": "流亡的",
+            "nameEn": "Exiled",
+            "level": 1,
+            "textZh": "地圖內含有1名額外盜賊流亡者",
+            "textEn": "Map is inhabited by 1 additional Rogue Exiles",
+            "dropChance": 1
+          }
+        ],
+        "minLevel": 1,
+        "maxLevel": 1,
+        "tierCount": 1,
+        "weight": 1,
+        "tabletKind": "temple"
+      },
+      {
+        "id": "tablet:temple|MapAdditionalAzmeriWisp|1",
+        "family": "MapAdditionalAzmeriWisp",
+        "generation": "prefix",
+        "tags": [],
+        "tagsZh": [],
+        "labelZh": "阿茲莫里的",
+        "labelEn": "Azmeri's",
+        "textZh": "地圖內含有1個額外阿茲莫里魂靈",
+        "textEn": "Map contains 1 additional Azmeri Spirits",
+        "match": "Map contains 1 additional Azmeri Spirits",
+        "matchZh": "地圖內含有1個額外阿茲莫里魂靈",
+        "kind": "flag",
+        "tiers": [
+          {
+            "nameZh": "阿茲莫里的",
+            "nameEn": "Azmeri's",
+            "level": 1,
+            "textZh": "地圖內含有1個額外阿茲莫里魂靈",
+            "textEn": "Map contains 1 additional Azmeri Spirits",
+            "dropChance": 1
+          }
+        ],
+        "minLevel": 1,
+        "maxLevel": 1,
+        "tierCount": 1,
+        "weight": 1,
+        "tabletKind": "temple"
+      },
+      {
         "id": "tablet:temple|MapAdditionalChests|1",
         "family": "MapAdditionalChests",
         "generation": "prefix",
@@ -7707,18 +7761,18 @@
         "tagsZh": [],
         "labelZh": "晶化的",
         "labelEn": "Crystallised",
-        "textZh": "地圖內含有額外的1個精髓 增加%地圖內找到的換界石數量",
-        "textEn": "Map contains 1 additional Essences % increased Quantity of Waystones found in Map",
-        "match": "Map contains 1 additional Essences % increased Quantity of Waystones found in Map",
-        "matchZh": "地圖內含有額外的1個精髓 增加%地圖內找到的換界石數量",
+        "textZh": "地圖內含有額外的1個精髓",
+        "textEn": "Map contains 1 additional Essences",
+        "match": "Map contains 1 additional Essences",
+        "matchZh": "地圖內含有額外的1個精髓",
         "kind": "flag",
         "tiers": [
           {
             "nameZh": "晶化的",
             "nameEn": "Crystallised",
             "level": 1,
-            "textZh": "地圖內含有額外的1個精髓 增加%地圖內找到的換界石數量",
-            "textEn": "Map contains 1 additional Essences % increased Quantity of Waystones found in Map",
+            "textZh": "地圖內含有額外的1個精髓",
+            "textEn": "Map contains 1 additional Essences",
             "dropChance": 1
           }
         ],
@@ -8017,61 +8071,81 @@
         "tabletKind": "temple"
       },
       {
-        "id": "tablet:temple|MapAdditionalExile|1",
-        "family": "MapAdditionalExile",
-        "generation": "prefix",
+        "id": "tablet:temple|MapAdditionalStrongbox|2",
+        "family": "MapAdditionalStrongbox",
+        "generation": "suffix",
         "tags": [],
         "tagsZh": [],
-        "labelZh": "流亡的",
-        "labelEn": "Exiled",
-        "textZh": "增加%地圖內找到的換界石數量 地圖內含有1名額外盜賊流亡者",
-        "textEn": "% increased Quantity of Waystones found in Map Map is inhabited by 1 additional Rogue Exiles",
-        "match": "% increased Quantity of Waystones found in Map Map is inhabited by 1 additional Rogue Exiles",
-        "matchZh": "增加%地圖內找到的換界石數量 地圖內含有1名額外盜賊流亡者",
+        "labelZh": "收藏家之",
+        "labelEn": "of the Antiquarian",
+        "textZh": "地圖內含有額外的1個保險箱",
+        "textEn": "Map contains 1 additional Strongboxes",
+        "match": "Map contains 1 additional Strongboxes",
+        "matchZh": "增加地圖內有含有保險箱的機率",
         "kind": "flag",
         "tiers": [
           {
-            "nameZh": "流亡的",
-            "nameEn": "Exiled",
+            "nameZh": "收藏家之",
+            "nameEn": "of the Antiquarian",
             "level": 1,
-            "textZh": "增加%地圖內找到的換界石數量 地圖內含有1名額外盜賊流亡者",
-            "textEn": "% increased Quantity of Waystones found in Map Map is inhabited by 1 additional Rogue Exiles",
+            "textZh": "地圖內含有額外的1個保險箱",
+            "textEn": "Map contains 1 additional Strongboxes",
             "dropChance": 1
+          },
+          {
+            "nameZh": "保險箱之",
+            "nameEn": "of the Antiquarian",
+            "level": 1,
+            "textZh": "增加(70—100)%地圖內有含有保險箱的機率",
+            "textEn": "Map contains 1 additional Strongboxes",
+            "dropChance": 1,
+            "statMin": 70,
+            "statMax": 100
           }
         ],
         "minLevel": 1,
         "maxLevel": 1,
-        "tierCount": 1,
-        "weight": 1,
+        "tierCount": 2,
+        "weight": 2,
         "tabletKind": "temple"
       },
       {
-        "id": "tablet:temple|MapAdditionalAzmeriWisp|1",
-        "family": "MapAdditionalAzmeriWisp",
-        "generation": "prefix",
+        "id": "tablet:temple|MapAdditionalShrine|2",
+        "family": "MapAdditionalShrine",
+        "generation": "suffix",
         "tags": [],
         "tagsZh": [],
-        "labelZh": "阿茲莫里的",
-        "labelEn": "Azmeri's",
-        "textZh": "增加%地圖內找到的換界石數量 地圖內含有1個額外阿茲莫里魂靈",
-        "textEn": "% increased Quantity of Waystones found in Map Map contains 1 additional Azmeri Spirits",
-        "match": "% increased Quantity of Waystones found in Map Map contains 1 additional Azmeri Spirits",
-        "matchZh": "增加%地圖內找到的換界石數量 地圖內含有1個額外阿茲莫里魂靈",
+        "labelZh": "奉獻之",
+        "labelEn": "of the Devoted",
+        "textZh": "地圖內含有額外的1個神殿",
+        "textEn": "Map contains 1 additional Shrines",
+        "match": "Map contains 1 additional Shrines",
+        "matchZh": "增加地圖內含有神殿的機率",
         "kind": "flag",
         "tiers": [
           {
-            "nameZh": "阿茲莫里的",
-            "nameEn": "Azmeri's",
+            "nameZh": "奉獻之",
+            "nameEn": "of the Devoted",
             "level": 1,
-            "textZh": "增加%地圖內找到的換界石數量 地圖內含有1個額外阿茲莫里魂靈",
-            "textEn": "% increased Quantity of Waystones found in Map Map contains 1 additional Azmeri Spirits",
+            "textZh": "地圖內含有額外的1個神殿",
+            "textEn": "Map contains 1 additional Shrines",
             "dropChance": 1
+          },
+          {
+            "nameZh": "神殿之",
+            "nameEn": "of the Devoted",
+            "level": 1,
+            "textZh": "增加(70—100)%地圖內含有神殿的機率",
+            "textEn": "Map contains 1 additional Shrines",
+            "dropChance": 1,
+            "statMin": 70,
+            "statMax": 100
           }
         ],
         "minLevel": 1,
         "maxLevel": 1,
-        "tierCount": 1,
-        "weight": 1,
+        "tierCount": 2,
+        "weight": 2,
         "tabletKind": "temple"
       },
       {
@@ -8099,9 +8173,7 @@
             "level": 1,
             "textZh": "地圖內的瓦爾烽塔周遭擁有額外1群怪物",
             "textEn": "(30—60)% chance for an extra packs of Monsters around Vaal Beacons in Map",
-            "dropChance": 1,
-            "statMin": 30,
-            "statMax": 60
+            "dropChance": 1
           },
           {
             "nameZh": "TowerIncursionExtraPacksChance",
@@ -8226,84 +8298,6 @@
         "maxLevel": 1,
         "tierCount": 1,
         "weight": 1,
-        "tabletKind": "temple"
-      },
-      {
-        "id": "tablet:temple|MapAdditionalStrongbox|2",
-        "family": "MapAdditionalStrongbox",
-        "generation": "suffix",
-        "tags": [],
-        "tagsZh": [],
-        "labelZh": "收藏家之",
-        "labelEn": "of the Antiquarian",
-        "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個保險箱",
-        "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-        "match": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-        "matchZh": "增加地圖內有含有保險箱的機率",
-        "kind": "flag",
-        "tiers": [
-          {
-            "nameZh": "收藏家之",
-            "nameEn": "of the Antiquarian",
-            "level": 1,
-            "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個保險箱",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-            "dropChance": 1
-          },
-          {
-            "nameZh": "保險箱之",
-            "nameEn": "of the Antiquarian",
-            "level": 1,
-            "textZh": "增加(70—100)%地圖內有含有保險箱的機率",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Strongboxes",
-            "dropChance": 1,
-            "statMin": 70,
-            "statMax": 100
-          }
-        ],
-        "minLevel": 1,
-        "maxLevel": 1,
-        "tierCount": 2,
-        "weight": 2,
-        "tabletKind": "temple"
-      },
-      {
-        "id": "tablet:temple|MapAdditionalShrine|2",
-        "family": "MapAdditionalShrine",
-        "generation": "suffix",
-        "tags": [],
-        "tagsZh": [],
-        "labelZh": "奉獻之",
-        "labelEn": "of the Devoted",
-        "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個神殿",
-        "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-        "match": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-        "matchZh": "增加地圖內含有神殿的機率",
-        "kind": "flag",
-        "tiers": [
-          {
-            "nameZh": "奉獻之",
-            "nameEn": "of the Devoted",
-            "level": 1,
-            "textZh": "減少%地圖內的怪物群大小 增加%地圖內找到的換界石數量 地圖內含有額外的1個神殿",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-            "dropChance": 1
-          },
-          {
-            "nameZh": "神殿之",
-            "nameEn": "of the Devoted",
-            "level": 1,
-            "textZh": "增加(70—100)%地圖內含有神殿的機率",
-            "textEn": "% reduced Pack Size in Map % increased Quantity of Waystones found in Map Map contains 1 additional Shrines",
-            "dropChance": 1,
-            "statMin": 70,
-            "statMax": 100
-          }
-        ],
-        "minLevel": 1,
-        "maxLevel": 1,
-        "tierCount": 2,
-        "weight": 2,
         "tabletKind": "temple"
       },
       {
@@ -8633,5 +8627,5 @@
       }
     ]
   },
-  "repoeVersion": "4.5.5.2"
+  "repoeVersion": "0.5.5.10"
 }
