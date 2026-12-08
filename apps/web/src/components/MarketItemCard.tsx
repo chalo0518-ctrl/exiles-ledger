@@ -1,7 +1,8 @@
 import "@fontsource-variable/noto-sans-tc";
 import "./DuskScratchCard.css";
 import "./EquipmentRows.css";
-import { type MemorialMod, type MemorialGear, type UiLocale } from "@poe2-regex/data";
+import { parseGrantedSkill, resolveGem, type MemorialMod, type MemorialGear, type UiLocale } from "@poe2-regex/data";
+import GemChip from "./GemChip.tsx";
 
 export function marketItemTitle(gear: MemorialGear, locale: UiLocale): string {
   const base = locale === "en" ? gear.baseEn || gear.baseZh : gear.baseZh || gear.baseEn;
@@ -63,7 +64,7 @@ export default function MarketItemCard({ gear, locale }: { gear: MemorialGear; l
                   : "verifiedTier" in mod && mod.verifiedTier ? "T" + mod.verifiedTier : "";
                 return <li key={rowIndex} className="equipment-row" data-kind={mod.kind} data-granted={isGranted(mod) || undefined}>
                   <small>{rowIndex === 0 ? label : ""}</small>
-                  <span>{isGranted(mod) && /Spellslinger/i.test(mod.textEn) && <img alt="" src="https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/spellslingerweaponskill.webp" />}{rollText(gear, mod, locale)}</span>
+                  <span>{renderModLine(rollText(gear, mod, locale), locale, isGranted(mod))}</span>
                   <small>{marker}</small>
                 </li>;
               })}            </ul>
@@ -84,6 +85,19 @@ export default function MarketItemCard({ gear, locale }: { gear: MemorialGear; l
         {flavour ? <p className="market-item-group market-item-flavour">{flavour}</p> : null}
       </div>
     </article>
+  );
+}
+
+function renderModLine(text: string, locale: UiLocale, granted: boolean) {
+  if (!granted) return text;
+  const parsed = parseGrantedSkill(text);
+  const gem = parsed ? resolveGem(parsed.name, locale) : null;
+  if (!parsed || !gem) return text;
+  return (
+    <>
+      {parsed.prefix}
+      <GemChip gem={gem} />
+    </>
   );
 }
 

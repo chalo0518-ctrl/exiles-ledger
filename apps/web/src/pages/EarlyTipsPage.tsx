@@ -1,4 +1,6 @@
 import { useMemo, useState } from "react";
+import { GemText } from "../components/GemChip.tsx";
+import { useLocale } from "../i18n.tsx";
 import {
   EARLY_TIP_CHAPTERS,
   EARLY_TIPS_COLUMNS,
@@ -11,6 +13,7 @@ import {
 } from "./earlyTips.ts";
 
 export default function EarlyTipsPage() {
+  const { locale } = useLocale();
   const [chapter, setChapter] = useState<(typeof EARLY_TIP_CHAPTERS)[number]>(EARLY_TIP_CHAPTERS[0]);
   const [priorityOnly, setPriorityOnly] = useState(false);
   const rows = useMemo(
@@ -26,7 +29,7 @@ export default function EarlyTipsPage() {
         </h2>
         <div className="mt-3 max-w-4xl space-y-2 text-sm leading-relaxed text-muted">
           {EARLY_TIPS_INTRO.map((line) => (
-            <p key={line}>{line}</p>
+            <p key={line}><GemText text={line} locale={locale} /></p>
           ))}
         </div>
       </div>
@@ -98,8 +101,8 @@ export default function EarlyTipsPage() {
                 <tr key={`${row.chapter}:${row.map}:${row.cue}`}>
                   <td className="whitespace-nowrap">{row.chapter}</td>
                   <td className="whitespace-nowrap">{row.map}</td>
-                  <td>{row.cue}</td>
-                  <td>{row.reward}</td>
+                  <td><GemText text={row.cue} locale={locale} /></td>
+                  <td><GemText text={row.reward} locale={locale} /></td>
                   <td>
                     {row.priority ? (
                       <span className="text-gold" data-priority="">
@@ -132,7 +135,7 @@ export default function EarlyTipsPage() {
             </li>
           ))}
         </ul>
-        <p className="mt-2 text-muted">{EARLY_TIPS_FOOTNOTE}</p>
+        <p className="mt-2 text-muted"><GemText text={EARLY_TIPS_FOOTNOTE} locale={locale} /></p>
       </div>
     </section>
   );

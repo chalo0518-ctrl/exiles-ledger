@@ -228,6 +228,20 @@ export {
   showcaseLines,
 } from "./bdShowcase.ts";
 export { RUO_CETACEA_STATS, ruoaStatLine } from "./ruoaStats.ts";
+export {
+  chronicleGemHref,
+  gemIconUrl,
+  parseGrantedSkill,
+  resolveGem,
+  splitGemShortcodes,
+} from "./gems.ts";
+export type {
+  GemColor,
+  GemKind,
+  GemTextPart,
+  GrantedSkillLine,
+  ResolvedGem,
+} from "./gems.ts";
 export type {
   BdShowcase,
   MemorialAffix,

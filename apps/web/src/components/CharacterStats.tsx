@@ -1,6 +1,8 @@
+import { resolveGem } from "@poe2-regex/data";
 import weaponTwoStats from "../assets/ruoa-weapon-ii-stats.json";
 import { useShowcase } from "../pages/showcaseState.tsx";
 import { useLocale } from "../i18n.tsx";
+import GemChip from "./GemChip.tsx";
 
 // In-game character panel captures for RUOA_CETACEA, weapon sets I and II.
 const capturedStats = {
@@ -29,6 +31,11 @@ export default function CharacterStats() {
 
 function Row({ label, value }: { label: string; value: string }) {
   return <div className="stats-row"><span>{label}</span><span>{value}</span></div>;
+}
+
+function sectionTitle(title: string, locale: "zh-Hant" | "en") {
+  const gem = resolveGem(title, locale);
+  return gem ? <GemChip gem={gem} /> : title;
 }
 
 function PoBSnapshotStats({ values, weaponSet, captured }: { values: Readonly<Record<string, number>>; weaponSet: 1 | 2; captured: boolean }) {
@@ -88,7 +95,7 @@ function PoBSnapshotStats({ values, weaponSet, captured }: { values: Readonly<Re
       <p className="text-xs text-muted">{captured ? (english ? "Game panel + saved PoB2 estimates" : "遊戲面板與 PoB2 快照估算") : english ? "Saved PoB2 calculation · 0.5" : "PoB2 儲存的計算結果 · 0.5"}</p>
       {groups.map(({ en, zh, rows }) => (
         <div key={en}>
-          <h3 className="stats-section">{english ? en : zh}</h3>
+          <h3 className="stats-section">{sectionTitle(english ? en : zh, locale)}</h3>
           {rows.map(([key, enLabel, zhLabel, suffix = ""]) => (panel[key] ?? values[key]) != null &&
             <Row key={key} label={(english ? enLabel : zhLabel) + (captured && panel[key] == null ? " · PoB2" : "")} value={formatStat(key, suffix)} />)}
         </div>

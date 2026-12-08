@@ -148,7 +148,7 @@ describe("season BD showcase", () => {
     expect(slotLink(/生命藥劑/)).toHaveStyle({ gridRow: "8 / 10" });
     expect(screen.getByText("5,356")).toBeInTheDocument();
     expect(screen.getByText("374 / 1,498")).toBeInTheDocument();
-    expect(screen.getByText("恐怖之柱")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "恐怖之柱" })).toHaveAttribute("href", "https://poe2db.tw/tw/Grim_Pillars");
     expect(screen.getByText("16K")).toBeInTheDocument();
     await user.click(screen.getAllByRole("button", { name: "II" })[0]);
     expect(screen.getByText("5,436")).toBeInTheDocument();
@@ -482,6 +482,7 @@ describe("season BD showcase", () => {
     expect(screen.getByRole("tab", { name: "Season Memorial" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("tab", { name: "Build Recommendations" })).toBeInTheDocument();
     expect(screen.getByText("Dusk Scratch")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Grim Pillars" })).toHaveAttribute("href", "https://poe2db.tw/us/Grim_Pillars");
     expect(document.body.textContent).not.toContain("推荐");
     await user.click(screen.getByRole("tab", { name: "Build Recommendations" }));
     expect(screen.getAllByText("Name not set").length).toBeGreaterThan(0);

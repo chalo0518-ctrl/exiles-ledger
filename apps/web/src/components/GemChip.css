@@ -1,0 +1,50 @@
+/* Chronicle gem colours from poe2db: gem_red, gem_green, gem_blue, gemitem. */
+.gem-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28em;
+  max-width: 100%;
+  color: var(--gem-chip-color, #1ba29b);
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1.2;
+  text-decoration: none;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+.gem-chip[data-color="red"] { --gem-chip-color: #d20000; }
+.gem-chip[data-color="green"] { --gem-chip-color: #46a239; }
+.gem-chip[data-color="blue"] { --gem-chip-color: #8888ff; }
+.gem-chip[data-color="item"] { --gem-chip-color: #1ba29b; }
+
+.gem-chip img,
+.equipment-row .gem-chip img {
+  display: block;
+  width: 1.15em;
+  height: 1.15em;
+  margin: 0;
+  flex: none;
+  object-fit: contain;
+}
+
+.gem-dot {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+.gem-chip:hover span,
+.gem-chip:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.gem-chip:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+}
