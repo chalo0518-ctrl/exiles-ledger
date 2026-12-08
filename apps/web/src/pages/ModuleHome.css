@@ -42,7 +42,7 @@
   margin-block-start: var(--season-version-gap);
   line-height: var(--season-version-line-height);
 }
-.module-home .module-home-card[data-art="canvas"] .module-home-recap-title {
+main.module-home > .module-home-card[data-art="canvas"] h2 {
   margin-block-end: calc(.75rem + var(--season-version-gap) + var(--season-version-line-height));
 }
 .module-home .module-home-card[data-art="canvas"] .ledger-season-enter {
