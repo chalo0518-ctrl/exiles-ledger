@@ -1,6 +1,8 @@
 .module-home { display: grid; gap: 1.2rem; padding: clamp(.8rem, 3vw, 2rem); }
 
 .module-home .module-home-card[data-art="canvas"] {
+  --season-version-gap: .4rem;
+  --season-version-line-height: .9625rem;
   inline-size: 100%;
   max-inline-size: clamp(48rem, calc(106svh - 5.6rem), 72rem);
   justify-self: center;
@@ -35,6 +37,13 @@
   grid-row: 1;
   align-self: end;
   margin: 0 0 .75rem;
+}
+.module-home .module-home-card[data-art="canvas"] .ledger-season-version {
+  margin-block-start: var(--season-version-gap);
+  line-height: var(--season-version-line-height);
+}
+.module-home .module-home-card[data-art="canvas"] .module-home-recap-title {
+  margin-block-end: calc(.75rem + var(--season-version-gap) + var(--season-version-line-height));
 }
 .module-home .module-home-card[data-art="canvas"] .ledger-season-enter {
   grid-row: 2;
