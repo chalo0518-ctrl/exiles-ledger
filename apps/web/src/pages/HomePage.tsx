@@ -23,12 +23,7 @@ const modules = [
   },
   {
     path: "/endgame/waystones", zh: "終局玩法", en: "Endgame", theme: "endgame",
-    icons: [
-      "ritual", "breach", "abyss", "expedition", "delirium", "incursion",
-      "abyssal-depths", "verisium-remnant", "summoning-circle", "azmeri-spirit", "rogue-exile", "conquerors",
-      "strongbox", "shrine", "essence", "nameless-seer", "unique-map", "map-boss",
-      "deadly-map-boss", "corruption-nexus", "sanctification", "immured-fury", "burning-monolith", "simulacrum",
-    ],
+    icons: ["ritual", "breach", "abyss", "expedition", "delirium", "incursion"],
   },
 ];
 
@@ -36,7 +31,7 @@ export default function HomePage() {
   const english = useLocale().locale === "en";
   return <main className="module-home" aria-label={english ? "Home" : "首頁"}>
     {modules.map(module => {
-      const iconsPerRow = module.theme === "endgame" ? 6 : Math.ceil(module.icons.length / 2);
+      const iconsPerRow = Math.ceil(module.icons.length / 2);
       const rows = Array.from({ length: Math.ceil(module.icons.length / iconsPerRow) }, (_, row) =>
         module.icons.slice(row * iconsPerRow, (row + 1) * iconsPerRow));
       return <section className="module-home-card ledger-season-card" data-art="canvas" key={module.path}>
