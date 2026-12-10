@@ -77,11 +77,15 @@ main.module-home > .module-home-card[data-art="canvas"] :is(h2, .ledger-season-e
 }
 
 .module-home-art-gallery {
-  --icons-per-row: 8;
-  --overlap: .26;
-  --icon-size: min(6.5rem, calc((100cqi - 2px) / (1 + (var(--icons-per-row) - 1) * (1 - var(--overlap)))));
+  --icons-per-row: 6;
+  --icon-gap: clamp(.25rem, 1.4cqi, .45rem);
+  --overlap: 0;
+  --row-gaps-width: (var(--icons-per-row) - 1) * var(--icon-gap);
+  --row-icons-width: 1 + (var(--icons-per-row) - 1) * (1 - var(--overlap));
+  --icon-size: min(6.5rem, calc((100cqi - 2px - var(--row-gaps-width)) / (var(--row-icons-width))));
   display: flex;
   justify-content: center;
+  column-gap: var(--icon-gap);
 }
 
 .module-home-art-row {
@@ -93,6 +97,7 @@ main.module-home > .module-home-card[data-art="canvas"] :is(h2, .ledger-season-e
   flex: 0 0 var(--icon-size);
   aspect-ratio: 1;
   overflow: hidden;
+  isolation: isolate;
   border-radius: 50%;
   background: #201b1d;
   box-shadow: 0 .3rem .55rem #0009, 0 0 0 1px #8c694d66;
@@ -112,25 +117,32 @@ main.module-home > .module-home-card[data-art="canvas"] :is(h2, .ledger-season-e
   transform: scale(var(--icon-scale, .62));
 }
 
+.module-home-art[data-theme="recap"] {
+  inline-size: min(100%, 28rem);
+}
+
 .module-home-art[data-theme="recap"] .module-home-art-gallery {
   --icons-per-row: 6;
+  --icon-gap: 0px;
   --overlap: .24;
-  isolation: isolate;
+  --portrait-inset: 5%;
+}
+
+/* Fit the full rectangular source artwork inside the circular edge. */
+.module-home-art-icon[data-icon="master-at-arms"] {
+  --portrait-inset: 7%;
+}
+
+.module-home-art-icon[data-icon="infiltrator"] {
+  --portrait-inset: 14.75%;
 }
 
 .module-home-art[data-theme="recap"] img {
-  /* The 70% square fits inside the disc, including its corners. */
-  inset: 15%;
-  inline-size: 70%;
-  block-size: 70%;
-  z-index: 1;
-  object-fit: contain;
+  inset: var(--portrait-inset);
+  inline-size: calc(100% - 2 * var(--portrait-inset));
+  block-size: calc(100% - 2 * var(--portrait-inset));
   object-position: center;
   transform: none;
-}
-
-.module-home-art[data-theme="campaign"] .module-home-art-icon {
-  isolation: isolate;
 }
 
 .module-home-art[data-theme="campaign"] img {
@@ -151,10 +163,7 @@ main.module-home > .module-home-card[data-art="canvas"] :is(h2, .ledger-season-e
 .module-home-art[data-theme="campaign"] .module-home-art-row {
   display: flex;
   justify-content: center;
-}
-
-.module-home-art[data-theme="campaign"] .module-home-art-row + .module-home-art-row > .module-home-art-icon:first-child {
-  margin-inline-start: 0;
+  column-gap: var(--icon-gap);
 }
 
 @container (max-width: 18rem) {
@@ -171,6 +180,7 @@ main.module-home > .module-home-card[data-art="canvas"] :is(h2, .ledger-season-e
   .module-home-art-row {
     display: flex;
     justify-content: center;
+    column-gap: var(--icon-gap);
   }
 
   .module-home-art-row + .module-home-art-row > .module-home-art-icon:first-child {
