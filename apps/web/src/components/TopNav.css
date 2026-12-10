@@ -1,0 +1,57 @@
+.ledger-masthead .ledger-nav {
+  min-height: 2.65rem;
+  padding-block: .4rem;
+  gap: .35rem .9rem;
+}
+
+.ledger-masthead .ledger-brand {
+  font-size: .92rem;
+  gap: .4rem;
+  min-width: 0;
+}
+
+.ledger-masthead .ledger-brand-logo {
+  width: 1.7rem;
+  height: 1.7rem;
+}
+
+.ledger-module-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .15rem 1.05rem;
+  margin-inline-start: auto;
+}
+
+.ledger-module-links a {
+  color: #c6ad7a;
+  font-family: "Noto Serif TC", Cinzel, serif;
+  font-size: .8rem;
+  letter-spacing: .08em;
+  text-decoration: none;
+  padding: .15rem 0;
+  border-bottom: 1px solid transparent;
+}
+
+.ledger-module-links a:hover,
+.ledger-module-links a.is-active,
+.ledger-module-links a[aria-current="page"] {
+  color: #f6e7c8;
+  border-bottom-color: #c6a15a;
+}
+
+.ledger-module-links a:focus-visible {
+  outline: 2px solid #e5cb95;
+  outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .ledger-masthead .ledger-nav {
+    align-items: flex-start;
+  }
+
+  .ledger-module-links {
+    margin-inline-start: 0;
+    gap: .2rem .8rem;
+  }
+}
