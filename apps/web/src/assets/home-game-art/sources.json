@@ -15,6 +15,32 @@
   ],
   "crafting": [
     [
+      "exalted",
+      "https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyAddModToRare.webp"
+    ],
+    [
+      "divine",
+      "https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyModValues.webp"
+    ],
+    [
+      "chaos",
+      "https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyRerollRare.webp"
+    ],
+    [
+      "vaal",
+      "https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyVaal.webp"
+    ],
+    [
+      "alchemy",
+      "https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyUpgradeToRare.webp"
+    ],
+    [
+      "annulment",
+      "https://cdn.poe2db.tw/image/Art/2DItems/Currency/AnnullOrb.webp"
+    ]
+  ],
+  "campaign": [
+    [
       "occult",
       "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/GemcuttingNew/GemcuttingIconOccult.webp"
     ],
@@ -45,32 +71,6 @@
     [
       "primal",
       "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/GemcuttingNew/GemcuttingIconPrimal.webp"
-    ]
-  ],
-  "campaign": [
-    [
-      "renlys-tools",
-      "https://cdn.poe2db.tw/image/Art/2DItems/QuestItems/RenlysTools.webp"
-    ],
-    [
-      "maraketh-medallion",
-      "https://cdn.poe2db.tw/image/Art/2DItems/QuestItems/MedallionCombined.webp"
-    ],
-    [
-      "djinn-flask",
-      "https://cdn.poe2db.tw/image/Art/2DItems/QuestItems/DjinnFlaskFull.webp"
-    ],
-    [
-      "sacrificial-heart",
-      "https://cdn.poe2db.tw/image/Art/2DItems/QuestItems/SacrificialHeart.webp"
-    ],
-    [
-      "boat-charter",
-      "https://cdn.poe2db.tw/image/Art/2DItems/QuestItems/BoatCharterQuestItem.webp"
-    ],
-    [
-      "verisium-ingot",
-      "https://cdn.poe2db.tw/image/Art/2DItems/QuestItems/VerisiumIngot.webp"
     ]
   ],
   "endgame": [
