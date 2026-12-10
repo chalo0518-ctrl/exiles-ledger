@@ -52,3 +52,59 @@ main.module-home > .module-home-card[data-art="canvas"] h2 {
   padding-inline: .65em;
   font-size: clamp(.7rem, 1.1vw, 1.05rem);
 }
+
+main.module-home > .module-home-card[data-art="canvas"] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  column-gap: clamp(.55rem, 3vw, 2.5rem);
+}
+
+main.module-home > .module-home-card[data-art="canvas"]::before {
+  background: radial-gradient(ellipse at 76% 52%, #302219 0%, #171312 40%, #0b0d10 76%);
+}
+
+main.module-home > .module-home-card[data-art="canvas"] :is(h2, .ledger-season-enter) {
+  grid-column: 1;
+  max-inline-size: 100%;
+}
+
+.module-home-art {
+  grid-area: 1 / 2 / -1 / 3;
+  align-self: center;
+  justify-self: center;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  place-items: center;
+  gap: clamp(.35rem, 1.4vw, 1.1rem);
+  inline-size: min(100%, 24rem);
+  block-size: 70%;
+  max-block-size: 17rem;
+  pointer-events: none;
+}
+
+.module-home-art img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 .35rem .45rem #000a);
+}
+
+.module-home-art[data-theme="recap"] {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.module-home-art[data-theme="recap"] img {
+  aspect-ratio: 1;
+  block-size: auto;
+  border-radius: 50%;
+}
+
+@media (max-width: 600px) {
+  .module-home-art:not([data-theme="recap"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    max-inline-size: 8.5rem;
+  }
+}
