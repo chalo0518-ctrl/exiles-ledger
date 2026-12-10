@@ -115,50 +115,18 @@ main.module-home > .module-home-card[data-art="canvas"] :is(h2, .ledger-season-e
 .module-home-art[data-theme="recap"] .module-home-art-gallery {
   --icons-per-row: 6;
   --overlap: .24;
+  isolation: isolate;
 }
 
 .module-home-art[data-theme="recap"] img {
-  object-fit: cover;
-  transform: translate(var(--portrait-x, 0), var(--portrait-y, 0)) scale(var(--portrait-scale, 1));
-}
-
-.module-home-art-icon[data-icon="oracle"] {
-  --portrait-x: 6%;
-  --portrait-y: -5.5%;
-  --portrait-scale: 1.32;
-}
-
-.module-home-art-icon[data-icon="gemling-legionnaire"] {
-  --portrait-x: -3%;
-  --portrait-y: 4%;
-  --portrait-scale: 1.28;
-}
-
-.module-home-art-icon[data-icon="master-at-arms"] {
-  --portrait-y: 3%;
-  --portrait-scale: 1.06;
-}
-
-.module-home-art-icon[data-icon="master-at-arms"] img {
-  object-position: 64% center;
-}
-
-.module-home-art-icon[data-icon="infiltrator"] {
-  --portrait-x: 16%;
-  --portrait-y: 8%;
-  --portrait-scale: 1.34;
-}
-
-.module-home-art-icon[data-icon="spirit-walker"] {
-  --portrait-x: 5.5%;
-  --portrait-y: 3%;
-  --portrait-scale: 1.42;
-}
-
-.module-home-art-icon[data-icon="smith-of-kitava"] {
-  --portrait-x: 6%;
-  --portrait-y: 14.5%;
-  --portrait-scale: 1.38;
+  /* The 70% square fits inside the disc, including its corners. */
+  inset: 15%;
+  inline-size: 70%;
+  block-size: 70%;
+  z-index: 1;
+  object-fit: contain;
+  object-position: center;
+  transform: none;
 }
 
 .module-home-art[data-theme="campaign"] .module-home-art-icon {
