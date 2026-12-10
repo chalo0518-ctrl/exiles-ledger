@@ -1,16 +1,28 @@
 {
   "recap": [
     [
-      "assassin",
-      "https://vaal.tools/images/release-1-0/ascendancy-assassin.webp"
+      "oracle",
+      "https://vaal.tools/images/release-1-0/ascendancy-portraits/druid1.webp"
+    ],
+    [
+      "gemling-legionnaire",
+      "https://vaal.tools/images/release-1-0/ascendancy-portraits/mercenary3.webp"
+    ],
+    [
+      "master-at-arms",
+      "https://raiddex.com/assets/img/poe2/announce/master-at-arms.webp"
     ],
     [
       "infiltrator",
       "https://vaal.tools/images/release-1-0/ascendancy-infiltrator.webp"
     ],
     [
-      "knight",
-      "https://vaal.tools/images/release-1-0/ascendancy-knight.webp"
+      "spirit-walker",
+      "https://vaal.tools/images/release-1-0/ascendancy-portraits/huntress2.webp"
+    ],
+    [
+      "smith-of-kitava",
+      "https://vaal.tools/images/release-1-0/ascendancy-portraits/warrior3.webp"
     ]
   ],
   "crafting": [
@@ -41,20 +53,12 @@
   ],
   "campaign": [
     [
-      "occult",
-      "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/GemcuttingNew/GemcuttingIconOccult.webp"
-    ],
-    [
       "bow",
       "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/GemcuttingNew/GemcuttingIconBow.webp"
     ],
     [
       "mace",
       "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/GemcuttingNew/GemcuttingIconMace.webp"
-    ],
-    [
-      "elemental",
-      "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/GemcuttingNew/GemcuttingIconElemental.webp"
     ],
     [
       "spear",
@@ -71,6 +75,22 @@
     [
       "primal",
       "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/GemcuttingNew/GemcuttingIconPrimal.webp"
+    ],
+    [
+      "dagger",
+      "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/GemcuttingNew/GemcuttingIconDagger.webp"
+    ],
+    [
+      "sword",
+      "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/GemcuttingNew/GemcuttingIconSword.webp"
+    ],
+    [
+      "flail",
+      "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/GemcuttingNew/GemcuttingIconFlail.webp"
+    ],
+    [
+      "axe",
+      "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/GemcuttingNew/GemcuttingIconAxe.webp"
     ]
   ],
   "endgame": [
@@ -97,6 +117,78 @@
     [
       "incursion",
       "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentIncursion.webp"
+    ],
+    [
+      "abyssal-depths",
+      "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentAbyssalDepths.webp"
+    ],
+    [
+      "verisium-remnant",
+      "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentExpeditionRemnant.webp"
+    ],
+    [
+      "summoning-circle",
+      "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentStoneCircle.webp"
+    ],
+    [
+      "azmeri-spirit",
+      "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentAzmeriSpirit.webp"
+    ],
+    [
+      "rogue-exile",
+      "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentRogueExile.webp"
+    ],
+    [
+      "strongbox",
+      "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentStrongBox.webp"
+    ],
+    [
+      "shrine",
+      "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentShrine.webp"
+    ],
+    [
+      "essence",
+      "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentEssence.webp"
+    ],
+    [
+      "unique-map",
+      "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentUniqueMap.webp"
+    ],
+    [
+      "map-boss",
+      "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentMapBoss.webp"
+    ],
+    [
+      "deadly-map-boss",
+      "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentMapBossSpecial.webp"
+    ],
+    [
+      "corruption-nexus",
+      "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentCorruptionNexus.webp"
+    ],
+    [
+      "sanctification",
+      "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentSanctification.webp"
+    ],
+    [
+      "immured-fury",
+      "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentSanctificationBoss.webp"
+    ],
+    [
+      "nameless-seer",
+      "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/atlasscreen/atlasiconcontent/atlasiconcontentnamelessseer.webp"
+    ],
+    [
+      "burning-monolith",
+      "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/maplegend/monolith.webp"
+    ],
+    [
+      "conquerors",
+      "https://waypost.gg/_astro/conquerors-league-select.CCM2fzI-_1hUy4a.webp"
+    ],
+    [
+      "simulacrum",
+      "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/AtlasTrees/DeliriumNotable7.webp"
     ]
   ]
 }
