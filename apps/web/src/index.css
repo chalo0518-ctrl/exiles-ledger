@@ -883,22 +883,22 @@ header {
   color: #f5dfb6;
   font: 700 clamp(.95rem, 2.5vw, 1.65rem) var(--font-display);
 }
-.ledger-season-card:has(img) { min-height: clamp(15rem, 38vw, 33rem); }
-.ledger-season-card img,
-.ledger-season-card:has(img)::before {
+.ledger-season-card:has(> img) { min-height: clamp(15rem, 38vw, 33rem); }
+.ledger-season-card > img,
+.ledger-season-card:has(> img)::before {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
-.ledger-season-card img {
+.ledger-season-card > img {
   z-index: -2;
   object-fit: cover;
   object-position: 65% center;
   filter: saturate(.82) brightness(.93);
   background: #16130f;
 }
-.ledger-season-card:has(img)::before {
+.ledger-season-card:has(> img)::before {
   z-index: -1;
   background: linear-gradient(90deg, #100e0dfa, #100e0de0 25%, #100e0d22 72%),
     radial-gradient(ellipse at 72% 48%, transparent 44%, #08070688);
