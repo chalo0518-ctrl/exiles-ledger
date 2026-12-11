@@ -2,27 +2,27 @@
   "recap": [
     [
       "oracle",
-      "https://vaal.tools/images/release-1-0/ascendancy-portraits/druid1.webp"
+      "https://raw.githubusercontent.com/grindinggear/poe2-skilltree-export/1.0.0/assets/background-druid.webp"
     ],
     [
       "gemling-legionnaire",
-      "https://vaal.tools/images/release-1-0/ascendancy-portraits/mercenary3.webp"
+      "https://raw.githubusercontent.com/grindinggear/poe2-skilltree-export/1.0.0/assets/background-mercenary.webp"
     ],
     [
       "master-at-arms",
-      "https://raiddex.com/assets/img/poe2/announce/master-at-arms.webp"
+      "https://raw.githubusercontent.com/grindinggear/poe2-skilltree-export/1.0.0/assets/background-duelist.webp"
     ],
     [
       "infiltrator",
-      "https://vaal.tools/images/release-1-0/ascendancy-infiltrator.webp"
+      "https://raw.githubusercontent.com/grindinggear/poe2-skilltree-export/1.0.0/assets/background-shadow.webp"
     ],
     [
       "spirit-walker",
-      "https://vaal.tools/images/release-1-0/ascendancy-portraits/huntress2.webp"
+      "https://raw.githubusercontent.com/grindinggear/poe2-skilltree-export/1.0.0/assets/background-huntress.webp"
     ],
     [
       "smith-of-kitava",
-      "https://vaal.tools/images/release-1-0/ascendancy-portraits/warrior3.webp"
+      "https://raw.githubusercontent.com/grindinggear/poe2-skilltree-export/1.0.0/assets/background-warrior.webp"
     ]
   ],
   "crafting": [

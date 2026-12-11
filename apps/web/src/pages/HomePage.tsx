@@ -42,7 +42,7 @@ export default function HomePage() {
         <div className="module-home-art" data-theme={module.theme} aria-hidden="true">
           <div className="module-home-art-gallery">
             {rows.map(row => <div className="module-home-art-row" key={row[0]}>
-              {row.map(icon => <span className="module-home-art-icon" data-icon={module.theme === "recap" ? icon : undefined} key={icon}>
+              {row.map(icon => <span className="module-home-art-icon" key={icon}>
                 <img
                   src={illustrations[`../assets/home-game-art/${module.theme}/${icon}.webp`]}
                   alt=""

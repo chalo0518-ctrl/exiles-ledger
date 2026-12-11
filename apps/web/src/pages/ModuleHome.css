@@ -128,15 +128,6 @@ main.module-home > .module-home-card[data-art="canvas"] :is(h2, .ledger-season-e
   --portrait-inset: 5%;
 }
 
-/* Fit the full rectangular source artwork inside the circular edge. */
-.module-home-art-icon[data-icon="master-at-arms"] {
-  --portrait-inset: 7%;
-}
-
-.module-home-art-icon[data-icon="infiltrator"] {
-  --portrait-inset: 14.75%;
-}
-
 .module-home-art[data-theme="recap"] img {
   inset: var(--portrait-inset);
   inline-size: calc(100% - 2 * var(--portrait-inset));
