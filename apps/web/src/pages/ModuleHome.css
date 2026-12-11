@@ -77,16 +77,18 @@ main.module-home > .module-home-card[data-art="canvas"] :is(h2, .ledger-season-e
 }
 
 .module-home-art-gallery {
-  --icons-per-row: 6;
-  --overlap: .12;
-  --row-icons-width: 1 + (var(--icons-per-row) - 1) * (1 - var(--overlap));
+  --icons-per-row: 5;
+  --sizing-overlap: .12;
+  --overlap: var(--sizing-overlap);
+  --row-icons-width: 1 + (var(--icons-per-row) - 1) * (1 - var(--sizing-overlap));
   --icon-size: min(6.5rem, calc((100cqi - 2px) / (var(--row-icons-width))));
-  display: flex;
-  justify-content: center;
+  display: grid;
+  row-gap: .45rem;
 }
 
 .module-home-art-row {
-  display: contents;
+  display: flex;
+  justify-content: center;
 }
 
 .module-home-art-icon {
@@ -104,12 +106,6 @@ main.module-home > .module-home-card[data-art="canvas"] :is(h2, .ledger-season-e
   margin-inline-start: calc(-1 * var(--icon-size) * var(--overlap));
 }
 
-@container (width > 18rem) {
-  .module-home-art:not([data-theme="campaign"]) .module-home-art-row + .module-home-art-row > .module-home-art-icon:first-child {
-    margin-inline-start: calc(-1 * var(--icon-size) * var(--overlap));
-  }
-}
-
 .module-home-art-icon img {
   position: absolute;
   inset: 0;
@@ -119,12 +115,7 @@ main.module-home > .module-home-card[data-art="canvas"] :is(h2, .ledger-season-e
   transform: scale(var(--icon-scale, .62));
 }
 
-.module-home-art[data-theme="recap"] {
-  inline-size: min(100%, 28rem);
-}
-
 .module-home-art[data-theme="recap"] .module-home-art-gallery {
-  --icons-per-row: 6;
   --overlap: .24;
   --portrait-inset: 5%;
 }
@@ -146,30 +137,3 @@ main.module-home > .module-home-card[data-art="canvas"] :is(h2, .ledger-season-e
   --icon-scale: .82;
 }
 
-.module-home-art[data-theme="campaign"] .module-home-art-gallery {
-  --icons-per-row: 5;
-  display: grid;
-  row-gap: .45rem;
-}
-
-.module-home-art[data-theme="campaign"] .module-home-art-row {
-  display: flex;
-  justify-content: center;
-}
-
-@container (max-width: 18rem) {
-  .module-home-art-gallery {
-    --icons-per-row: 4;
-    display: grid;
-    row-gap: .45rem;
-  }
-
-  .module-home-art[data-theme="recap"] .module-home-art-gallery {
-    --icons-per-row: 3;
-  }
-
-  .module-home-art-row {
-    display: flex;
-    justify-content: center;
-  }
-}
