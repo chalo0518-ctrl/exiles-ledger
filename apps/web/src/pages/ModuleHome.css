@@ -78,14 +78,11 @@ main.module-home > .module-home-card[data-art="canvas"] :is(h2, .ledger-season-e
 
 .module-home-art-gallery {
   --icons-per-row: 6;
-  --icon-gap: clamp(.25rem, 1.4cqi, .45rem);
-  --overlap: 0;
-  --row-gaps-width: (var(--icons-per-row) - 1) * var(--icon-gap);
+  --overlap: .12;
   --row-icons-width: 1 + (var(--icons-per-row) - 1) * (1 - var(--overlap));
-  --icon-size: min(6.5rem, calc((100cqi - 2px - var(--row-gaps-width)) / (var(--row-icons-width))));
+  --icon-size: min(6.5rem, calc((100cqi - 2px) / (var(--row-icons-width))));
   display: flex;
   justify-content: center;
-  column-gap: var(--icon-gap);
 }
 
 .module-home-art-row {
@@ -103,9 +100,14 @@ main.module-home > .module-home-card[data-art="canvas"] :is(h2, .ledger-season-e
   box-shadow: 0 .3rem .55rem #0009, 0 0 0 1px #8c694d66;
 }
 
-.module-home-art-icon + .module-home-art-icon,
-.module-home-art-row + .module-home-art-row > .module-home-art-icon:first-child {
+.module-home-art-icon + .module-home-art-icon {
   margin-inline-start: calc(-1 * var(--icon-size) * var(--overlap));
+}
+
+@container (width > 18rem) {
+  .module-home-art:not([data-theme="campaign"]) .module-home-art-row + .module-home-art-row > .module-home-art-icon:first-child {
+    margin-inline-start: calc(-1 * var(--icon-size) * var(--overlap));
+  }
 }
 
 .module-home-art-icon img {
@@ -123,7 +125,6 @@ main.module-home > .module-home-card[data-art="canvas"] :is(h2, .ledger-season-e
 
 .module-home-art[data-theme="recap"] .module-home-art-gallery {
   --icons-per-row: 6;
-  --icon-gap: 0px;
   --overlap: .24;
   --portrait-inset: 5%;
 }
@@ -154,7 +155,6 @@ main.module-home > .module-home-card[data-art="canvas"] :is(h2, .ledger-season-e
 .module-home-art[data-theme="campaign"] .module-home-art-row {
   display: flex;
   justify-content: center;
-  column-gap: var(--icon-gap);
 }
 
 @container (max-width: 18rem) {
@@ -171,10 +171,5 @@ main.module-home > .module-home-card[data-art="canvas"] :is(h2, .ledger-season-e
   .module-home-art-row {
     display: flex;
     justify-content: center;
-    column-gap: var(--icon-gap);
-  }
-
-  .module-home-art-row + .module-home-art-row > .module-home-art-icon:first-child {
-    margin-inline-start: 0;
   }
 }
