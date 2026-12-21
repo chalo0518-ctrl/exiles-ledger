@@ -117,7 +117,7 @@ export default function SectionBookmarks() {
       <div className="ledger-bookmark-title">{english ? "Bookmarks" : "書籤"}</div>
       <div className="section-bookmark-group">
         <input type="search" aria-label={showcase ? (english ? "Search seasons" : "搜尋賽季") : (english ? "Search bookmarks" : "搜尋書籤")}
-          placeholder="Search" className="bookmark-search" value={query} onChange={event => setQuery(event.target.value)} />
+          placeholder={english ? "Search" : "搜尋手札…"} className="bookmark-search" value={query} onChange={event => setQuery(event.target.value)} />
         {showHome && <NavLink className="ledger-bookmark" end to="/">{homeLabel}</NavLink>}
         {visibleSections.map(({ id, label, links, seasonQuery }) => {
           const expanded = Boolean(search) || (groups[id] ?? id === activeGroup);

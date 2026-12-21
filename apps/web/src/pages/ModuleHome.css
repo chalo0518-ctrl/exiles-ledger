@@ -137,3 +137,39 @@ main.module-home > .module-home-card[data-art="canvas"] :is(h2, .ledger-season-e
   --icon-scale: .82;
 }
 
+
+/* Use the same slot as the version line on the season index. */
+.module-home-card .module-summary {
+  grid-area: 1 / 1;
+  align-self: end;
+  position: relative;
+  z-index: 1;
+  margin: 0 0 .65rem;
+  font: 400 clamp(.75rem, 1vw, .94rem)/1.1 system-ui, sans-serif;
+  color: #cbbba6;
+  letter-spacing: .045em;
+}
+
+main.module-home > .module-home-card[data-art="canvas"]::before {
+  background: radial-gradient(ellipse at 74% 50%, #241f20, #121115 65%);
+}
+
+.module-home-art-gallery { --icon-scale: .76; }
+.module-home-art[data-theme="endgame"] .module-home-art-gallery { --icon-scale: .82; }
+.module-home-art-icon {
+  pointer-events: auto;
+  box-shadow: 0 .2rem .4rem #0008, 0 0 0 1px #97744e99;
+}
+@media (hover: hover) {
+  .module-home-art-icon:hover {
+    z-index: 1;
+    transform: scale(1.08);
+    outline: 1px solid #deb982;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .module-home-art-icon { transition: transform 160ms ease-out; }
+}
+@media (max-width: 700px) {
+  .module-home-card .module-summary { display: none; }
+}
