@@ -34,6 +34,26 @@ function renderAt(path: string, locale: "zh-Hant" | "en" = "zh-Hant", snapshot?:
   );
 }
 
+it("shows the 1.0 tree and empty gear for both weapon sets", async () => {
+  const user = userEvent.setup();
+  renderAt("/showcase/memorial?season=release-1-0#season-build", "en");
+  const equipment = screen.getByRole("region", { name: "Equipment" });
+  const weaponTabs = within(equipment).getByRole("group", { name: "Weapon set" });
+  expect(within(weaponTabs).getByRole("button", { name: "I" })).toHaveAttribute("aria-pressed", "true");
+  for (const set of ["I", "II"]) {
+    await user.click(within(weaponTabs).getByRole("button", { name: set }));
+    expect(equipment.querySelectorAll('[data-rarity="empty"]').length).toBeGreaterThan(10);
+    expect(equipment.querySelector('[data-slot]:not([data-rarity="empty"])')).toBeNull();
+    expect(within(equipment).queryByRole("link")).not.toBeInTheDocument();
+  }
+  fireEvent.keyDown(window, { key: "Alt" });
+  expect(equipment.querySelector(".socket-stack")).toBeNull();
+  const tree = screen.getByRole("img", { name: "1.0 passive skill tree with Master at Arms at the center" });
+  const fullSize = screen.getByRole("link", { name: "Open the full-size 1.0 passive tree in a new tab" });
+  expect(fullSize).toHaveAttribute("href", tree.getAttribute("src"));
+  expect(fullSize).toHaveAttribute("target", "_blank");
+});
+
 function slotLink(name: RegExp) {
   return screen.getByRole("link", { name });
 }

@@ -1658,6 +1658,8 @@ header {
 .memorial-tree-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1rem; margin-top: 1rem; }
 .memorial-tree { border: 1px solid #5c4830; background: #13110e; padding: 1rem; color: #dec89d; }
 .memorial-tree h3 { font-weight: 650; margin-bottom: .55rem; }
+.memorial-tree-image { display: block; width: min(100%, 64rem); margin-inline: auto; }
+.memorial-tree-image img { display: block; width: 100%; height: auto; }
 .memorial-tree svg { height: 24rem; width: 100%; background: #090909; touch-action: none; cursor: grab; }
 .memorial-tree circle { cursor: pointer; }
 .memorial-tree-controls { display: flex; gap: .75rem; margin-bottom: .5rem; }
@@ -1670,6 +1672,7 @@ header {
   gap: clamp(.65rem, 2vw, 1.75rem);
 }
 .memorial-equipment { min-width: 0; container-type: inline-size; }
+.memorial-layout--empty .memorial-equipment { width: min(100%, 54rem); }
 .ledger-season-layout .ledger-archive .memorial-equipment .ninja-memorial-sheet {
   --cell: min(76px, calc((100cqw - 9 * var(--gap)) / 10));
 }

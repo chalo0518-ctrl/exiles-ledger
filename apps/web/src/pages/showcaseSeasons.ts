@@ -1,4 +1,5 @@
 import releaseUpdateArt from "../assets/season-1-0-announcement-4k.jpg";
+import releaseTreeArt from "../assets/season-1-0-passive-tree.svg";
 import { SEASON_BD_V1, type BdShowcase } from "@poe2-regex/data";
 
 export type ShowcaseSeason = {
@@ -6,6 +7,7 @@ export type ShowcaseSeason = {
   version: string;
   snapshot: BdShowcase;
   updateImage?: string;
+  memorialTreeImage?: string;
 };
 
 export const SHOWCASE_SEASONS: readonly ShowcaseSeason[] = [
@@ -20,6 +22,7 @@ export const SHOWCASE_SEASONS: readonly ShowcaseSeason[] = [
     id: "release-1-0",
     version: "1.0",
     updateImage: releaseUpdateArt,
+    memorialTreeImage: releaseTreeArt,
     snapshot: {
       id: "release-1-0",
       titleZh: "Conquerors of Wraeclast",

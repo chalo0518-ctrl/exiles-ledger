@@ -248,6 +248,13 @@ function DollCell({
 
   if (mode === "memorial") {
     const gear = memorialGear(snapshot, slot.id);
+    if (!gear && snapshot.memorial === null) {
+      return (
+        <span className="ninja-cell" data-slot={slot.id} data-rarity="empty" style={place}>
+          <span className="sr-only">{slotLabel} {t.showcaseMemorialEmpty}</span>
+        </span>
+      );
+    }
     const name = gear ? nameOf(gear, locale) : "";
     const src = gear ? showcaseImageUrl(gear.imageUrl) : null;
     return (
@@ -267,7 +274,7 @@ function DollCell({
       >
         <span className="ninja-art">
           {src ? <img src={src} alt={name || slotLabel} /> : null}
-          {socketsOn ? <SocketOverlay slotId={slot.id} locale={locale} /> : null}
+          {socketsOn && gear ? <SocketOverlay slotId={slot.id} locale={locale} /> : null}
         </span>
         <span className="sr-only">{name || t.showcaseMemorialEmpty}</span>
       </Link>
