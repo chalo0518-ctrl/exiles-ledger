@@ -72,6 +72,12 @@
 }
 
 @media (width < 1440px) {
+  .bookmark-curtain {
+    position: fixed;
+    inset: 0;
+    background: #07060599;
+  }
+
   .section-bookmarks {
     --section-bookmarks-width: min(19rem, 82vw);
     position: fixed;

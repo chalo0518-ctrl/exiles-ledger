@@ -79,17 +79,7 @@ export default function SectionBookmarks() {
     setDrawer(false);
   }, [location.key]);
 
-  useEffect(() => {
-    if (!drawer) return;
-    const panel = toggle.current?.closest("aside");
-    function dismiss(event: PointerEvent) {
-      if (event.target instanceof Node && !panel?.contains(event.target)) {
-        setDrawer(false);
-      }
-    }
-    document.addEventListener("pointerdown", dismiss);
-    return () => document.removeEventListener("pointerdown", dismiss);
-  }, [drawer]);
+
 
   const [params] = useSearchParams();
   const showcase = useMatch("/showcase/*");
@@ -145,6 +135,11 @@ export default function SectionBookmarks() {
         toggle.current?.focus({ preventScroll: true });
       }
     }}>
+    {compact && drawer && <div className="bookmark-curtain" aria-hidden="true"
+      onClick={() => {
+        setDrawer(false);
+        toggle.current?.focus({ preventScroll: true });
+      }} />}
     <button type="button" ref={toggle} className="ledger-bookmarks-toggle"
       aria-label={english ? (open ? "Hide bookmarks" : "Show bookmarks") : (open ? "收合書籤" : "展開書籤")}
       aria-expanded={open} aria-controls="section-bookmark-links" onClick={() => setOpen(value => !value)}>
