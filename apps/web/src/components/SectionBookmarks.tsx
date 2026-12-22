@@ -81,14 +81,14 @@ export default function SectionBookmarks() {
 
   useEffect(() => {
     if (!drawer) return;
-    const button = toggle.current;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    button?.focus({ preventScroll: true });
-    return () => {
-      document.body.style.overflow = previous;
-      button?.focus({ preventScroll: true });
-    };
+    const panel = toggle.current?.closest("aside");
+    function dismiss(event: PointerEvent) {
+      if (event.target instanceof Node && !panel?.contains(event.target)) {
+        setDrawer(false);
+      }
+    }
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
   }, [drawer]);
 
   const [params] = useSearchParams();
@@ -139,22 +139,12 @@ export default function SectionBookmarks() {
 
   return <aside className="section-bookmarks" data-open={open}
     onKeyDown={event => {
-      if (!drawer) return;
-      if (event.key === "Escape") {
+      if (open && event.key === "Escape") {
         event.preventDefault();
-        setDrawer(false);
-      }
-      if (event.key === "Tab") {
-        const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>("button,input,a[href]"))
-          .filter(item => item.getClientRects().length);
-        const first = items[0], last = items[items.length - 1];
-        if (first && last && event.target === (event.shiftKey ? first : last)) {
-          event.preventDefault();
-          (event.shiftKey ? last : first).focus();
-        }
+        setOpen(false);
+        toggle.current?.focus({ preventScroll: true });
       }
     }}>
-    {drawer && <div className="bookmark-curtain" aria-hidden="true" onClick={() => setDrawer(false)} />}
     <button type="button" ref={toggle} className="ledger-bookmarks-toggle"
       aria-label={english ? (open ? "Hide bookmarks" : "Show bookmarks") : (open ? "收合書籤" : "展開書籤")}
       aria-expanded={open} aria-controls="section-bookmark-links" onClick={() => setOpen(value => !value)}>

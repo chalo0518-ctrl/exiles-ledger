@@ -13,6 +13,8 @@ it("opens compact bookmarks on demand and dismisses on Escape and navigation", a
     const toggle = screen.getByRole("button", { name: "展開書籤" });
     await user.click(toggle);
     expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(document.body.style.overflow).not.toBe("hidden");
+    expect(document.querySelector(".bookmark-curtain")).toBeNull();
     await user.keyboard("{Escape}");
     expect(toggle).toHaveFocus();
     expect(toggle).toHaveAttribute("aria-expanded", "false");

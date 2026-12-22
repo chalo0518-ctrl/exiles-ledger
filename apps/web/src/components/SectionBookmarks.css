@@ -4,6 +4,8 @@
   position: sticky;
   top: 0;
   flex: none;
+  /* Keep the desktop column stable while the navigation is hidden. */
+  width: var(--section-bookmarks-width);
 }
 
 .section-bookmarks[data-open="true"] {
@@ -16,6 +18,7 @@
   box-sizing: border-box;
   min-height: 0;
   height: 100%;
+  box-shadow: inset -3px 0 #3e2c21;
   overflow-y: auto;
 }
 
@@ -75,12 +78,6 @@
     inset: 0 auto auto 0;
     z-index: 100;
     width: 0;
-  }
-
-  .bookmark-curtain {
-    position: fixed;
-    inset: 0;
-    background: #07060599;
   }
 
   .section-bookmarks .ledger-bookmarks {
