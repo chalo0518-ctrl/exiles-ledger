@@ -63,3 +63,40 @@
 .bookmark-folder-toggle { inline-size: 100%; text-align: start; }
 .home-bookmark-folder > .home-bookmark-scroll[hidden] { display: none; }
 .home-bookmark-scroll > .section-bookmark-group { margin-block: 0; }
+.section-bookmarks .ledger-bookmarks-toggle:focus-visible {
+  outline: 2px solid #ffe1a0;
+  outline-offset: 2px;
+}
+
+@media (width < 1440px) {
+  .section-bookmarks {
+    --section-bookmarks-width: min(19rem, 82vw);
+    position: fixed;
+    inset: 0 auto auto 0;
+    z-index: 100;
+    width: 0;
+  }
+
+  .bookmark-curtain {
+    position: fixed;
+    inset: 0;
+    background: #07060599;
+  }
+
+  .section-bookmarks .ledger-bookmarks {
+    position: relative;
+    background-color: #181310;
+    overscroll-behavior: contain;
+  }
+
+  .section-bookmarks .ledger-bookmarks-toggle {
+    width: 1.6rem;
+    inset-inline-start: 0;
+  }
+
+  /* Reserve the edge for the handle even while the drawer is closed. */
+  .section-layout > .section-bookmarks + div {
+    padding-inline-start: 1.6rem;
+    min-width: 0;
+  }
+}
