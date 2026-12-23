@@ -63,7 +63,7 @@ describe("season BD showcase", () => {
     const current = within(nav).getByRole("button", { name: "0.5" });
     const release = within(nav).getByRole("button", { name: "1.0" });
 
-    expect(within(nav).getByRole("searchbox", { name: "搜尋賽季" })).toHaveAttribute("placeholder", "Search");
+    expect(within(nav).getByRole("searchbox", { name: "搜尋賽季" })).toHaveAttribute("placeholder", "搜尋手札…");
     expect(current).toHaveAttribute("aria-expanded", "true");
     expect(release).toHaveAttribute("aria-expanded", "false");
     expect(within(nav).queryByRole("button", { name: /Early Access|Dawn of the Hunt|The Third Edict/ })).not.toBeInTheDocument();

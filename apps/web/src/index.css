@@ -1896,3 +1896,19 @@ header {
 }
 
 :root { --default-bookmarks-width: 16rem; }
+
+.ledger-nav .ledger-language {
+  margin-inline-start: auto;
+  padding: .55rem .85rem;
+  border: 1px solid #866947;
+  color: #e6c693;
+  background: #151210;
+  cursor: pointer;
+}
+.ledger-language:is(:hover, :focus-visible) { border-color: #e6c693; color: #fff1d5; }
+.ledger-app .section-bookmark-group a.ledger-bookmark[aria-current] {
+  box-shadow: inset 3px 0 #d8aa69;
+  background: linear-gradient(90deg, #50351f, #30231955);
+  color: #ffe5b7;
+}
+.ledger-app .bookmark-search::placeholder { color: #b6a795; opacity: 1; }
