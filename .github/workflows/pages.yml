@@ -41,26 +41,27 @@ jobs:
           grep -F "base href=\"/${repo}/\"" apps/web/dist/index.html
       - name: Keep open pull request previews
         run: bash .github/scripts/pages-site.sh overlay apps/web/dist
-      - name: Check out standing preview
-        uses: actions/checkout@v4
-        with:
-          ref: preview/site
-          path: standing-preview
-          persist-credentials: false
-      - name: Build standing preview
-        working-directory: standing-preview
+      - name: Build standing preview from this checkout
         run: |
-          pnpm install --frozen-lockfile
+          set -euo pipefail
+          # Same checkout as the official build. Move that dist aside so this
+          # second Vite build can write apps/web/dist without replacing it.
+          rm -rf official-site
+          mv apps/web/dist official-site
           PAGES_BASE="/${GITHUB_REPOSITORY#*/}/preview/" pnpm build
       - name: Add preview module entry points
-        working-directory: standing-preview/apps/web/dist
+        working-directory: apps/web/dist
         run: |
           for route in showcase early early/chapters endgame/waystones endgame/tablets endgame/crafting; do
             mkdir -p "$route"
             cp index.html "$route/index.html"
           done
       - name: Publish standing preview beside production
-        run: node scripts/place-standing-preview.mjs apps/web/dist standing-preview/apps/web/dist
+        run: |
+          set -euo pipefail
+          node scripts/place-standing-preview.mjs official-site apps/web/dist
+          rm -rf apps/web/dist
+          mv official-site apps/web/dist
       - name: Remember site tree
         run: bash .github/scripts/pages-site.sh publish apps/web/dist
         env:
