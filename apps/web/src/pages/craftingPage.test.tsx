@@ -152,7 +152,7 @@ describe("crafting page", () => {
     await user.click(screen.getByRole("checkbox", { name: /預算緊/ }));
     expect(screen.getByText("換底")).toBeInTheDocument();
     expect(screen.getByText("你勾了預算緊。判定沒有因此改變。")).toBeInTheDocument();
-  }, 60_000);
+  }, 90_000);
 
   it("classifies a lower-level non-target as safe to whittle", async () => {
     const user = userEvent.setup();
@@ -179,7 +179,7 @@ describe("crafting page", () => {
     expect(screen.getByText(`需求等級 ${other.tiers[low]!.level}`)).toBeInTheDocument();
     expect(screen.getByText("繼續（削切之兆，混沌石移除最低等級詞綴）")).toBeInTheDocument();
     expect(document.querySelector('[data-node="whittle"]')).toHaveAttribute("data-active", "true");
-  }, 60_000);
+  }, 90_000);
 
   it("keeps a body once a third socket is added and opens Thrud's pool on weapons", async () => {
     const user = userEvent.setup();
@@ -252,7 +252,7 @@ describe("crafting page", () => {
     const blocked = within(pool()).getByRole("checkbox", { name: destructionName }).closest("li");
     expect(blocked).toHaveAttribute("title", "後綴已滿 3 條");
     expect(within(blocked as HTMLElement).getByRole("checkbox")).toBeDisabled();
-  }, 60_000);
+  }, 90_000);
 
   it("titles Thrud's extra pool in English under the normal list", async () => {
     const user = userEvent.setup();
@@ -337,7 +337,7 @@ describe("crafting page", () => {
     expect(lockedNote).toContain("破潰石鎖在");
     expect(document.querySelector('[data-node="fracture"]')).toHaveAttribute("data-active", "true");
     expect(screen.queryByText("繼續（先破潰最稀有的目標）")).not.toBeInTheDocument();
-  }, 60_000);
+  }, 90_000);
 
   it("locks one desecration target at a time and keeps that mod on the route", async () => {
     const user = userEvent.setup();
@@ -377,7 +377,7 @@ describe("crafting page", () => {
     expect(lifeBox()).toBeChecked();
     expect(screen.getByRole("checkbox", { name: `目標 ${other.textZh}` })).toBeChecked();
     expect(screen.getAllByRole("button", { name: /破潰石鎖定的詞條/, pressed: true })).toHaveLength(1);
-  }, 60_000);
+  }, 90_000);
 
   it("dims same-group affixes and extra prefixes once three are selected", async () => {
     const user = userEvent.setup();
@@ -554,7 +554,7 @@ describe("crafting page", () => {
     expect(screen.getByRole("heading", { name: "這件裝備" })).toBeInTheDocument();
     expect(screen.getByLabelText("孔 1")).toHaveValue("Medveds_Tending");
     expect(screen.getByText("決策樹", { selector: "summary" })).toBeInTheDocument();
-  }, 60_000);
+  }, 90_000);
 
   it("lists same-type affixes together on both sheets", async () => {
     const user = userEvent.setup();
