@@ -36,6 +36,7 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
   const active = selectedSeason ?? seasons[0];
   const { snapshot, updateImage } = active;
   const showUpdate = Boolean(archiveOverview && location.hash === "#season-update");
+  const hasMemorial = snapshot.memorial !== null || Boolean(memorialOverview && active.memorialTreeImage);
   const seasonName = (item: BdShowcase) => {
     const name = (english ? item.leagueEn : item.leagueZh) || item.leagueEn || item.titleEn;
     return name.replace(/\s*聯盟\s*$/u, "");
@@ -88,7 +89,11 @@ export default function ShowcaseLayout({ snapshot: override, seasonPreviewUrl }:
           {inArchive && !showUpdate ? (
             <>
               <div className="ledger-archive" id="season-build-panel" role="tabpanel" aria-labelledby={recommended ? "showcase-tab-recommended" : "showcase-tab-memorial"}>
-                {active.snapshot.memorial === null ? <p>{english ? "No build has been recorded for this season yet." : "本賽季尚未記錄構築。"}</p> : <ShowcaseProvider key={active.id} snapshot={snapshot} storageKey={"exiles-ledger:recommendations:" + active.id + (override ? ":" + override.id : "")}><Outlet /></ShowcaseProvider>}
+                {hasMemorial ? (
+                  <ShowcaseProvider key={active.id} snapshot={snapshot} storageKey={"exiles-ledger:recommendations:" + active.id + (override ? ":" + override.id : "")}>
+                    <Outlet context={active.memorialTreeImage} />
+                  </ShowcaseProvider>
+                ) : <p>{english ? "No build has been recorded for this season yet." : "本賽季尚未記錄構築。"}</p>}
               </div>
             </>
           ) : null}
