@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import ledgerBrandMark from "../assets/ledger-brand-mark.png";
 import { Link, Outlet, useLocation } from "react-router-dom";
 
-import { MESSAGES } from "../i18n.tsx";
+import { MESSAGES, useLocale } from "../i18n.tsx";
 import { PREVIEW_SUFFIX, isPreviewBase, withPreviewMark } from "../siteBrand.ts";
 
 export default function AppLayout({
@@ -11,6 +11,7 @@ export default function AppLayout({
 }: {
   baseUrl?: string;
 } = {}) {
+  const { locale, setLocale } = useLocale();
   const { pathname } = useLocation();
   const visibleBrand = withPreviewMark(
     `${MESSAGES["zh-Hant"].brand} \u00b7 ${MESSAGES.en.brand}`,
@@ -44,6 +45,10 @@ export default function AppLayout({
               ) : null}
             </span>
           </Link>
+          <button type="button" className="ledger-language"
+            onClick={() => setLocale(locale === "en" ? "zh-Hant" : "en")}>
+            {locale === "en" ? "繁體中文" : "English"}
+          </button>
         </div>
       </header>
       <div className="section-layout"><SectionBookmarks /><div className="min-w-0 flex-1"><Outlet /></div></div>
