@@ -137,3 +137,46 @@ main.module-home > .module-home-card[data-art="canvas"] :is(h2, .ledger-season-e
   --icon-scale: .82;
 }
 
+@media (max-width: 768px), (max-width: 932px) and (max-height: 500px) {
+  .module-home {
+    gap: .65rem;
+    padding: .65rem .6rem 1rem;
+  }
+
+  .module-home .module-home-card[data-art="canvas"],
+  main.module-home > .module-home-card[data-art="canvas"] {
+    min-height: 0;
+    aspect-ratio: auto;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .95fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    padding: 1.05rem 1.15rem 1.1rem;
+  }
+
+  .module-home .module-home-card[data-art="canvas"] h2,
+  main.module-home > .module-home-card[data-art="canvas"] h2 {
+    align-self: end;
+    margin: 0 0 .45rem;
+    font-size: 1.15rem;
+  }
+
+  main.module-home > .module-home-card[data-art="canvas"] h2 {
+    margin-block-end: .45rem;
+  }
+
+  .module-home .module-home-card[data-art="canvas"] .ledger-season-enter {
+    width: min(100%, 9.6rem);
+    min-height: 44px;
+    font-size: .78rem;
+  }
+
+  .module-home-art {
+    inline-size: min(100%, 9.4rem);
+  }
+
+  .module-home-art-gallery {
+    --icon-size: min(2.55rem, calc((100cqi - 2px) / (var(--row-icons-width))));
+    row-gap: .28rem;
+  }
+}
+

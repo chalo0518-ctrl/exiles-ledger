@@ -64,7 +64,7 @@ export function RegexRail({
     <div
       className={
         dock
-          ? "fixed inset-x-0 bottom-0 z-20 border-t border-line bg-panel/95 backdrop-blur"
+          ? "regex-rail-dock fixed inset-x-0 bottom-0 z-20 border-t border-line bg-panel/95 backdrop-blur"
           : "mt-4 rounded-sm border border-line bg-panel"
       }
       role="region"

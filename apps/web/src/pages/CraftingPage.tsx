@@ -483,8 +483,9 @@ export default function CraftingPage() {
             </optgroup>
           </select>
         </label>
-        <a className="ledger-guide-jump" href="#craft-guide">
-          {locale === "en" ? "View next step" : "查看建議下一步"} <span aria-hidden="true">↓</span>
+        <a className="ledger-guide-jump craft-next-peek" href="#craft-guide">
+          <span>{locale === "en" ? "View next step" : "查看建議下一步"}</span>
+          <span aria-hidden="true">↓</span>
         </a>
 
         {blankStart && (
@@ -943,7 +944,7 @@ function SocketFilter({
   const { locale, t } = useLocale();
   const options = useMemo(() => poolAugmentsForSlot(slotId), [slotId]);
   return (
-    <section className="mb-4 rounded-sm border border-line bg-panel p-3" aria-label={t.craftingAugment}>
+    <section className="craft-socket-panel mb-4 rounded-sm border border-line bg-panel p-3" aria-label={t.craftingAugment}>
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs font-medium text-gold">{t.craftingAugment}</p>
         <div className="flex gap-1">
