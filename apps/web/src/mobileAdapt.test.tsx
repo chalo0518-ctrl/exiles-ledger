@@ -87,6 +87,23 @@ describe("iPhone mobile adaptation", () => {
     expect(within(bar).getByRole("link", { name: "賽季回顧" })).toHaveAttribute("href", "/showcase");
   });
 
+  it("marks only crafting active on /endgame/crafting", () => {
+    renderApp("/endgame/crafting");
+    const bar = screen.getByRole("navigation", { name: "主模組" });
+    expect(within(bar).getByRole("link", { name: "裝備製作" })).toHaveAttribute("aria-current", "page");
+    expect(within(bar).getByRole("link", { name: "終局玩法" })).not.toHaveAttribute("aria-current");
+    expect(within(bar).getByRole("link", { name: "裝備製作" }).className).toContain("is-active");
+    expect(within(bar).getByRole("link", { name: "終局玩法" }).className).not.toContain("is-active");
+  });
+
+  it("marks endgame active on waystones and tablets, not crafting", () => {
+    renderApp("/endgame/waystones");
+    const bar = screen.getByRole("navigation", { name: "主模組" });
+    expect(within(bar).getByRole("link", { name: "終局玩法" })).toHaveAttribute("aria-current", "page");
+    expect(within(bar).getByRole("link", { name: "裝備製作" })).not.toHaveAttribute("aria-current");
+  });
+
+
   it("keeps bilingual labels on the compact module bar", () => {
     renderApp("/", "en");
     const bar = screen.getByRole("navigation", { name: "Main modules" });
