@@ -28,6 +28,9 @@ export const HTML_LANG: Record<UiLocale, string> = {
 type Messages = {
   brand: string;
   navAria: string;
+  homeNav: string;
+  menuOpen: string;
+  menuClose: string;
   early: string;
   endgame: string;
   homeKicker: string;
@@ -279,6 +282,9 @@ type Messages = {
 const zhHant: Messages = {
   brand: "流放手札",
   navAria: "主模組",
+  homeNav: "首頁",
+  menuOpen: "開啟選單",
+  menuClose: "關閉選單",
   early: "開荒流程",
   endgame: "終局玩法",
   homeKicker: "PATH OF EXILE 2",
@@ -545,6 +551,9 @@ const en: Messages = {
   ...zhHant,
   brand: "Exile’s Ledger",
   navAria: "Main modules",
+  homeNav: "Home",
+  menuOpen: "Open menu",
+  menuClose: "Close menu",
   early: "Campaign",
   endgame: "Endgame",
   homeTitle: "Exile’s Ledger",

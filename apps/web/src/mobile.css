@@ -1,0 +1,395 @@
+/* Phone adaptation for iPhone 15 Pro and other compact viewports.
+   Desktop / split-screen rules stay in index.css and SectionBookmarks.css. */
+
+html {
+  overflow-x: clip;
+}
+
+.ledger-header-menu-slot {
+  display: none;
+}
+
+.mobile-thumb-nav {
+  display: none;
+}
+
+.ledger-header-menu {
+  display: none;
+}
+
+@media (max-width: 768px), (max-width: 932px) and (max-height: 500px) {
+  :root {
+    --phone-gutter: 0.7rem;
+    --phone-thumb: 3.35rem;
+    --phone-safe-top: env(safe-area-inset-top, 0px);
+    --phone-safe-bottom: env(safe-area-inset-bottom, 0px);
+    --phone-safe-left: env(safe-area-inset-left, 0px);
+    --phone-safe-right: env(safe-area-inset-right, 0px);
+  }
+
+  html,
+  body,
+  #root,
+  .ledger-app {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .ledger-app {
+    padding-bottom: calc(var(--phone-thumb) + var(--phone-safe-bottom));
+  }
+
+  .ledger-app:has([data-regex-rail="dock"]) {
+    padding-bottom: 0;
+  }
+
+  .ledger-masthead {
+    padding-top: var(--phone-safe-top);
+    padding-left: var(--phone-safe-left);
+    padding-right: var(--phone-safe-right);
+  }
+
+  .ledger-nav {
+    min-height: 3.35rem;
+    padding: 0.45rem 0.7rem;
+    gap: 0.45rem;
+    flex-wrap: nowrap;
+  }
+
+  .ledger-brand {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .ledger-brand span {
+    font-size: 0.92rem;
+    letter-spacing: 0.03em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ledger-brand-logo {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+
+  .ledger-header-menu-slot {
+    display: flex;
+    flex: none;
+  }
+
+  .ledger-header-menu {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #8b6a46;
+    border-radius: 4px;
+    background: linear-gradient(#3a2b1e, #17120f);
+    color: #f1d4a1;
+    box-shadow: inset 0 1px #f1c58533;
+  }
+
+  .ledger-header-menu[aria-expanded="true"] {
+    background: #533b27;
+    color: #ffe5ae;
+  }
+
+  .ledger-header-menu-bars,
+  .ledger-header-menu-bars::before,
+  .ledger-header-menu-bars::after {
+    display: block;
+    width: 1.15rem;
+    height: 2px;
+    background: currentColor;
+    border-radius: 1px;
+  }
+
+  .ledger-header-menu-bars {
+    position: relative;
+  }
+
+  .ledger-header-menu-bars::before,
+  .ledger-header-menu-bars::after {
+    position: absolute;
+    left: 0;
+    content: "";
+  }
+
+  .ledger-header-menu-bars::before { top: -6px; }
+  .ledger-header-menu-bars::after { top: 6px; }
+
+  .section-layout > .section-bookmarks + div {
+    padding-inline-start: 0;
+  }
+
+  .section-bookmarks .ledger-bookmarks-toggle {
+    display: none;
+  }
+
+  .section-bookmarks[data-open="true"] {
+    width: min(19rem, calc(100vw - 2.5rem));
+    height: 100dvh;
+    padding-top: var(--phone-safe-top);
+    padding-bottom: var(--phone-safe-bottom);
+  }
+
+  .mobile-thumb-nav {
+    position: fixed;
+    z-index: 25;
+    inset-inline: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.15rem;
+    padding: 0.28rem 0.3rem calc(0.28rem + var(--phone-safe-bottom));
+    border-top: 1px solid #6d5436;
+    background: linear-gradient(#1c1612f2, #100d0bf5);
+    box-shadow: 0 -8px 18px #0008;
+  }
+
+  .ledger-app:has([data-regex-rail="dock"]) .mobile-thumb-nav {
+    display: none;
+  }
+
+  .mobile-thumb-nav a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0.2rem 0.15rem;
+    color: #d8c3a0;
+    text-align: center;
+    text-decoration: none;
+    font-size: 0.72rem;
+    line-height: 1.2;
+    border: 1px solid transparent;
+  }
+
+  .mobile-thumb-nav a.is-active,
+  .mobile-thumb-nav a[aria-current="page"] {
+    color: #ffe3b6;
+    border-color: #ac8952;
+    background: #34291b;
+  }
+
+  .ledger-page,
+  .ledger-content,
+  .module-home,
+  .mx-auto {
+    max-width: 100%;
+  }
+
+  .ledger-content {
+    margin-top: 0.55rem;
+    padding-inline: var(--phone-gutter);
+  }
+
+  .ledger-page {
+    padding-bottom: 1.25rem;
+  }
+
+  .ledger-crafting .mx-auto,
+  .ledger-app .mx-auto {
+    padding-inline: var(--phone-gutter);
+    padding-block: 0.7rem 0.4rem;
+  }
+
+  .ledger-crafting h1,
+  .ledger-app h1 {
+    margin-bottom: 0.45rem;
+    font-size: 1.35rem;
+  }
+
+  .ledger-app header p.max-w-2xl,
+  .ledger-app .mb-4 > p.max-w-2xl {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .ledger-app header .text-xs.text-muted {
+    display: none;
+  }
+
+  .ledger-details,
+  .ledger-base-picker,
+  .ledger-workbench-inputs,
+  .ledger-next-step {
+    padding: 0.7rem 0.75rem;
+  }
+
+  .ledger-base-picker {
+    margin-bottom: 0.55rem;
+    gap: 0.45rem;
+  }
+
+  .ledger-base-picker select,
+  .ledger-app select,
+  .ledger-app input:not([type="checkbox"]):not([type="radio"]),
+  .ledger-app textarea {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .ledger-guide-jump.craft-next-peek,
+  .craft-next-peek {
+    position: sticky;
+    top: calc(0.4rem + var(--phone-safe-top));
+    z-index: 22;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    min-height: 44px;
+    margin: 0.4rem 0 0.7rem;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid #ac8952;
+    background: linear-gradient(#3a2a1c, #1a130f);
+    color: #ffe3b6;
+    text-decoration: none;
+    box-shadow: 0 8px 18px #0008;
+  }
+
+  .craft-socket-panel {
+    margin-bottom: 0.65rem;
+    padding: 0.55rem 0.65rem;
+  }
+
+  .craft-socket-panel > p {
+    display: none;
+  }
+
+  .ledger-crafting .ledger-content > .ledger-details {
+    margin-bottom: 0.55rem;
+  }
+
+  .ledger-workbench {
+    gap: 0.7rem;
+  }
+
+  .ledger-app :is(button, .tag-chip, .polarity-btn, .ledger-tab, .ledger-module-nav a, .ledger-craft-tabs button) {
+    min-height: 44px;
+  }
+
+  .tag-chip {
+    padding: 0.45rem 0.65rem;
+    font-size: 14px;
+  }
+
+  .polarity-btn {
+    min-width: 44px;
+    padding: 0.4rem 0.55rem;
+    font-size: 14px;
+  }
+
+  .regex-rail-dock {
+    padding-bottom: var(--phone-safe-bottom);
+  }
+
+  .regex-rail-dock > div {
+    gap: 0.35rem;
+    padding: 0.45rem 0.7rem 0.55rem;
+  }
+
+  .regex-rail-dock button {
+    min-height: 44px;
+  }
+
+  .ledger-crafting,
+  .ledger-page,
+  .module-home {
+    padding-bottom: calc(var(--phone-thumb) + 0.75rem + var(--phone-safe-bottom));
+  }
+
+  .ledger-app:has([data-regex-rail="dock"]) .pb-40,
+  .ledger-app:has([data-regex-rail="dock"]) .pb-72,
+  .ledger-app:has([data-regex-rail="dock"]) .pb-96 {
+    padding-bottom: calc(11.5rem + var(--phone-safe-bottom));
+  }
+
+  .tips-sheet {
+    overflow: visible;
+    border: 0;
+  }
+
+  .tips-sheet table {
+    min-width: 0;
+  }
+
+  .tips-sheet thead {
+    display: none;
+  }
+
+  .tips-sheet tbody,
+  .tips-sheet tr,
+  .tips-sheet td {
+    display: block;
+    width: 100%;
+  }
+
+  .tips-sheet tr {
+    margin-bottom: 0.65rem;
+    border: 1px solid #584633;
+    background: #161310;
+  }
+
+  .tips-sheet td {
+    white-space: normal;
+    border: 0;
+    border-bottom: 1px solid #2c261e;
+    padding: 0.45rem 0.7rem;
+  }
+
+  .tips-sheet td:last-child {
+    border-bottom: 0;
+  }
+
+  .ledger-app .tips-sheet td:nth-child(1),
+  .ledger-app .tips-sheet td:nth-child(2),
+  .ledger-app .tips-sheet td:nth-child(5) {
+    white-space: normal;
+  }
+
+  .tips-sheet td:nth-child(1)::before { content: "章節 · "; color: #a38d6d; }
+  .tips-sheet td:nth-child(2)::before { content: "地圖 · "; color: #a38d6d; }
+  .tips-sheet td:nth-child(5)::before { content: "優先 · "; color: #a38d6d; }
+
+  .ledger-app .memorial-layout,
+  .ledger-app .ledger-archive .memorial-layout,
+  .ledger-app .ledger-archive .memorial-layout--columns,
+  .ledger-app .memorial-tree-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .stats-col,
+  .memorial-layout--columns > .stats-col {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .stats-row {
+    font-size: 15px;
+    gap: 0.6rem;
+  }
+
+  .ninja-panel,
+  .ninja-sheet,
+  .ninja-jewels {
+    max-width: 100%;
+  }
+
+  .axis-range {
+    height: 2rem;
+  }
+
+  .axis-range::-webkit-slider-thumb {
+    width: 22px;
+    height: 22px;
+    margin-top: -9px;
+  }
+}

@@ -1,4 +1,5 @@
 import SectionBookmarks from "./SectionBookmarks.tsx";
+import MobileThumbNav from "./MobileThumbNav.tsx";
 import { useEffect } from "react";
 import ledgerBrandMark from "../assets/ledger-brand-mark.png";
 import { Link, Outlet, useLocation } from "react-router-dom";
@@ -44,9 +45,11 @@ export default function AppLayout({
               ) : null}
             </span>
           </Link>
+          <div className="ledger-header-menu-slot" />
         </div>
       </header>
       <div className="section-layout"><SectionBookmarks /><div className="min-w-0 flex-1"><Outlet /></div></div>
+      <MobileThumbNav />
     </div>
   );
 }

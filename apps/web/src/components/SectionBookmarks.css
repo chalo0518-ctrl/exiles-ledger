@@ -100,3 +100,13 @@
     min-width: 0;
   }
 }
+
+@media (max-width: 768px), (max-width: 932px) and (max-height: 500px) {
+  .section-layout > .section-bookmarks + div {
+    padding-inline-start: 0;
+  }
+
+  .section-bookmarks .ledger-bookmarks-toggle {
+    display: none;
+  }
+}

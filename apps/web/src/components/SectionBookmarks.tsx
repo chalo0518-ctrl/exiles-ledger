@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { Link, NavLink, useLocation, useMatch, useSearchParams } from "react-router-dom";
 import { useLocale } from "../i18n.tsx";
 import { SHOWCASE_SEASONS, seasonHref, type ShowcaseSeason } from "../pages/showcaseSeasons.ts";
@@ -56,8 +57,10 @@ export default function SectionBookmarks() {
   const { locale, t } = useLocale();
   const english = locale === "en";
   const [compact, setCompact] = useState(() => window.matchMedia?.("(width < 1440px)").matches ?? false);
+  const [phone, setPhone] = useState(() => window.matchMedia?.("(max-width: 768px)").matches ?? false);
   const [pinned, setPinned] = useState(true);
   const [drawer, setDrawer] = useState(false);
+  const [menuSlot, setMenuSlot] = useState<Element | null>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const open = compact ? drawer : pinned;
   const setOpen = compact ? setDrawer : setPinned;
@@ -66,13 +69,23 @@ export default function SectionBookmarks() {
   const location = useLocation();
   useEffect(() => {
     const media = window.matchMedia?.("(width < 1440px)");
-    if (!media) return;
+    const phoneMedia = window.matchMedia?.("(max-width: 768px)");
+    if (!media && !phoneMedia) return;
     const sync = () => {
-      setCompact(media.matches);
+      if (media) setCompact(media.matches);
+      if (phoneMedia) setPhone(phoneMedia.matches);
       setDrawer(false);
     };
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
+    media?.addEventListener("change", sync);
+    phoneMedia?.addEventListener("change", sync);
+    return () => {
+      media?.removeEventListener("change", sync);
+      phoneMedia?.removeEventListener("change", sync);
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    setMenuSlot(document.querySelector(".ledger-header-menu-slot"));
   }, []);
 
   useEffect(() => {
@@ -137,7 +150,7 @@ export default function SectionBookmarks() {
     return matchingLinks.length ? [{ id, label, links: matchingLinks, seasonQuery: "" }] : [];
   });
 
-  return <aside className="section-bookmarks" data-open={open}
+  return <aside className="section-bookmarks" data-open={open} data-phone={phone}
     onKeyDown={event => {
       if (!drawer) return;
       if (event.key === "Escape") {
@@ -155,6 +168,15 @@ export default function SectionBookmarks() {
       }
     }}>
     {drawer && <div className="bookmark-curtain" aria-hidden="true" onClick={() => setDrawer(false)} />}
+    {menuSlot && createPortal(
+      <button type="button" className="ledger-header-menu"
+        aria-label={open ? t.menuClose : t.menuOpen}
+        aria-expanded={open} aria-controls="section-bookmark-links"
+        onClick={() => setOpen(value => !value)}>
+        <span className="ledger-header-menu-bars" aria-hidden="true" />
+      </button>,
+      menuSlot,
+    )}
     <button type="button" ref={toggle} className="ledger-bookmarks-toggle"
       aria-label={english ? (open ? "Hide bookmarks" : "Show bookmarks") : (open ? "收合書籤" : "展開書籤")}
       aria-expanded={open} aria-controls="section-bookmark-links" onClick={() => setOpen(value => !value)}>
